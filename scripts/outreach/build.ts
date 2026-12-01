@@ -63,10 +63,10 @@ function collegeTarget(name: string, website: string): Target {
     name,
     website,
     why: "Featured on our Campus page; .ac.in links carry high trust. Ask for a listing on a student-resources, alumni or club page.",
-    linkTo: U("/campus"),
+    linkTo: U("/discover-stay/campus"),
     subject: `${name} is featured on Kanpur Ki Kahaani's student guide`,
     message:
-      `Hello,\n\n${name} is featured on our free student guide to Kanpur: ${U("/campus")}. It covers campuses, student areas, getting around and live city weather and events, aimed at students moving to Kanpur.\n\n` +
+      `Hello,\n\n${name} is featured on our free student guide to Kanpur: ${U("/discover-stay/campus")}. It covers campuses, student areas, getting around and live city weather and events, aimed at students moving to Kanpur.\n\n` +
       `If it would help your incoming students, we'd be grateful if you could add it to a student-resources, hostel, alumni or club page. ` +
       `A "Featured on Kanpur Ki Kahaani" badge and short descriptions are at ${PRESS}#badges-title.\n\nIf anything about ${name} on our page needs correcting, just reply and we'll fix it.` + SIGN,
   };

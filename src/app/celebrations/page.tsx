@@ -29,10 +29,11 @@ export default function CelebrationsPage() {
   return (
     <>
       <PageHero
+        tKey="pages.celebrations"
         eyebrow="Explore"
         title="Celebrations"
         subtitle="Kanpur celebrates loudly and lovingly — rivers of lamps, clouds of colour, and bazaars that stay awake all night."
-        crumbs={[{ name: "Explore", href: "/tourism" }, { name: "Celebrations" }]}
+        crumbs={[{ name: "Explore", href: "/tourism", tKey: "nav.explore" }, { name: "Celebrations", tKey: "nav.celebrations" }]}
       />
       <Section labelledBy="festivals-title">
         <SectionHeader

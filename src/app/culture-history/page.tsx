@@ -27,10 +27,11 @@ export default function CultureHistoryPage() {
   return (
     <>
       <PageHero
+        tKey="pages.culture"
         eyebrow="Explore"
         title="Culture & History"
         subtitle="Two millennia of stories live here — ancient mounds, sacred ghats, a siege that shook an empire, and the mills that clothed one."
-        crumbs={[{ name: "Explore", href: "/tourism" }, { name: "Culture & History" }]}
+        crumbs={[{ name: "Explore", href: "/tourism", tKey: "nav.explore" }, { name: "Culture & History", tKey: "nav.culture" }]}
       />
       <Section labelledBy="timeline-title">
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
@@ -56,7 +57,7 @@ export default function CultureHistoryPage() {
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {landmarks.map((l, i) => (
             <FadeUp as="li" key={l.slug} delay={(i % 3) * 0.06}>
-              <ImageCard image={l.image} alt={l.alt} imageLabel={l.name} imageSublabel={l.era} eyebrow={l.era} title={l.name} description={l.description} google={landmarkLinks(l)} />
+              <ImageCard image={l.image} alt={l.alt} imageLabel={l.name} imageSublabel={l.era} eyebrow={l.era} title={l.name} description={l.description} google={landmarkLinks(l)} anchorId={l.slug} metroRef={`landmarks:${l.slug}`} />
             </FadeUp>
           ))}
         </ul>

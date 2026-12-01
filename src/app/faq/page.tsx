@@ -41,7 +41,7 @@ export default function FaqPage() {
                   jsonLd={false}
                   anchorPrefix={`${g.key}-`}
                 />
-                <p className="mx-auto mt-4 max-w-[760px] text-right text-sm">
+                <p className="mx-auto mt-4 max-w-[760px] text-end text-sm">
                   <Link href={g.path} className="font-semibold text-primary hover:underline">
                     Go to the {g.label} page →
                   </Link>

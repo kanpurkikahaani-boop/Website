@@ -12,7 +12,7 @@ export function NewsCard({ item }: { item: NewsItem }) {
   return (
     <article className="flex h-full flex-col rounded-2xl border border-border bg-surface p-5 transition hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-18px_rgba(60,30,20,0.35)]">
       <div className="flex items-center justify-between gap-3">
-        <span className="inline-flex min-w-0 items-center gap-2 rounded-full border border-border bg-bg-alt py-1 pl-1 pr-3 text-xs font-semibold text-ink">
+        <span className="inline-flex min-w-0 items-center gap-2 rounded-full border border-border bg-bg-alt py-1 ps-1 pe-3 text-xs font-semibold text-ink">
           {/* eslint-disable-next-line @next/next/no-img-element -- tiny publisher favicon, not rehosted */}
           <img src={faviconUrl(host)} alt="" width={18} height={18} loading="lazy" className="h-[18px] w-[18px] shrink-0 rounded-full bg-white" />
           <span className="truncate">{item.sourceName}</span>

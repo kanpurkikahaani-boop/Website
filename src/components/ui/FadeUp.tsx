@@ -8,20 +8,23 @@ export function FadeUp({
   delay = 0,
   className,
   as = "div",
+  id,
 }: {
   children: React.ReactNode;
   delay?: number;
   className?: string;
   as?: "div" | "li" | "article";
+  id?: string;
 }) {
   const reduce = useReducedMotion();
   const Comp = motion[as];
   if (reduce) {
     const Tag = as;
-    return <Tag className={className}>{children}</Tag>;
+    return <Tag id={id} className={className}>{children}</Tag>;
   }
   return (
     <Comp
+      id={id}
       className={className}
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}

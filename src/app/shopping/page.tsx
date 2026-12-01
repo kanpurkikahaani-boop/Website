@@ -25,17 +25,18 @@ export default function ShoppingPage() {
   return (
     <>
       <PageHero
+        tKey="pages.shopping"
         eyebrow="Explore"
         title="Shopping Streets"
         subtitle="Kanpur shops like it lives — with gusto. Leather from Jajmau, bangles from Gumti, and bargains everywhere in between."
-        crumbs={[{ name: "Explore", href: "/tourism" }, { name: "Shopping Streets" }]}
+        crumbs={[{ name: "Explore", href: "/tourism", tKey: "nav.explore" }, { name: "Shopping Streets", tKey: "nav.shopping" }]}
       />
       <Section labelledBy="bazaars-title">
         <SectionHeader id="bazaars-title" eyebrow="Bazaars" title="Markets & High Streets" intro="Seven places to shop, haggle and people-watch — plus when to go." />
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {markets.map((m, i) => (
             <FadeUp as="li" key={m.slug} delay={(i % 3) * 0.06}>
-              <ImageCard image={m.image} alt={m.alt} imageLabel={m.name} imageSublabel={m.area} eyebrow={m.area} title={m.name} description={m.knownFor} chips={[m.bestTime]} google={shopLinks(m)} />
+              <ImageCard image={m.image} alt={m.alt} imageLabel={m.name} imageSublabel={m.area} eyebrow={m.area} title={m.name} description={m.knownFor} chips={[m.bestTime]} google={shopLinks(m)} anchorId={m.slug} metroRef={`shopping:${m.slug}`} />
             </FadeUp>
           ))}
         </ul>

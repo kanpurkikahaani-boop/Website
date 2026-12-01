@@ -28,7 +28,7 @@ export function WeatherWidget({
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full opacity-50 blur-3xl"
+        className="pointer-events-none absolute -end-20 -top-24 h-64 w-64 rounded-full opacity-50 blur-3xl"
         style={{ background: "radial-gradient(circle, rgba(200,144,46,0.45), transparent 70%)" }}
       />
       {w.status === "loading" && (
@@ -85,7 +85,7 @@ function Current({ data, compact, place }: { data: NonNullable<ReturnType<typeof
           </p>
         </div>
       </div>
-      <dl className="flex gap-6 sm:flex-col sm:gap-3 sm:text-right">
+      <dl className="flex gap-6 sm:flex-col sm:gap-3 sm:text-end">
         <div className="flex items-center gap-2 sm:justify-end">
           <Droplets size={17} className="text-accent" aria-hidden />
           <dt className="text-sm text-cream/70">Humidity</dt>

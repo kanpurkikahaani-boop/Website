@@ -26,10 +26,11 @@ export default async function NewsPage({ searchParams }: PageProps<"/news">) {
   return (
     <>
       <PageHero
+        tKey="pages.news"
         eyebrow="Live"
         title="Kanpur News"
         subtitle="Headlines and happenings from across the city and its neighbours, gathered every morning from the newspapers we trust."
-        crumbs={[{ name: "Live", href: "/events" }, { name: "News" }]}
+        crumbs={[{ name: "Live", href: "/events", tKey: "nav.live" }, { name: "News", tKey: "nav.news" }]}
       />
       <Section>
         <NewsView filters={filters} path="/news" pageTitle="Kanpur News" />

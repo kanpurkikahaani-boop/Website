@@ -82,6 +82,7 @@ The **Cover image** section on the right works the same way. After uploading, cl
 ### Google Map / Photos links
 Every place on the site has **Map** (opens Google Maps) and **Photos** (a Google Images search) buttons, built automatically.
 - In **Plan your visit** and **Glossary** rows, fill **Google Maps search text** only when the row is a place (e.g. “Bara Devi Temple, Kanpur”), then click **Test Maps link ↗** to check it. Places we already list (JK Temple, Bithoor Ghats…) get links automatically.
+- Events added here appear on the Live Events tab alongside the listings in `src/data/events.json` (see SETUP.md → Update v12). Their category maps to the tab's genres (e.g. Cultural/Festival → Spiritual & Cultural, Literature → Poetry & Storytelling, Expo → Exhibitions); without a BookMyShow link the buttons point to the city pages.
 - Events: the **Google Maps / Images search text** fields are optional — empty means “venue + city”. Use them when the venue name alone finds the wrong place.
 
 ### Views

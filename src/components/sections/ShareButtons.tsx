@@ -46,7 +46,7 @@ export function ShareButtons({
 
   return (
     <div className={cn("flex items-center gap-2", className)}>
-      <span className="mr-1 text-xs font-bold uppercase tracking-[0.18em] text-accent-ink">Share</span>
+      <span className="me-1 text-xs font-bold uppercase tracking-[0.18em] text-accent-ink">Share</span>
       {links.map(({ name, href, Icon }) => (
         <a
           key={name}

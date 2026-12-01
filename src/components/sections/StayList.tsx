@@ -7,6 +7,7 @@ import { stayTiers, bookingUrl } from "@/data/stays";
 import type { Stay } from "@/data/types";
 import { track } from "@/lib/analytics";
 import { useQueryState } from "@/lib/url-state";
+import { MetroChip } from "@/components/metro/MetroChip";
 import { GoogleLinks } from "@/components/GoogleLinks";
 import { stayLinks } from "@/lib/googleQueries";
 
@@ -54,7 +55,7 @@ function View({
             <select
               value={city}
               onChange={(e) => onCity?.(e.target.value)}
-              className="h-11 appearance-none rounded-full border border-border bg-surface pl-4 pr-10 text-sm font-medium text-ink focus:border-primary"
+              className="h-11 appearance-none rounded-full border border-border bg-surface ps-4 pe-10 text-sm font-medium text-ink focus:border-primary"
             >
               {cityOptions.map((c) => (
                 <option key={c.value} value={c.value}>
@@ -62,7 +63,7 @@ function View({
                 </option>
               ))}
             </select>
-            <ChevronDown size={16} aria-hidden className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-muted" />
+            <ChevronDown size={16} aria-hidden className="pointer-events-none absolute end-3.5 top-1/2 -translate-y-1/2 text-muted" />
           </span>
         </label>
       </div>
@@ -76,7 +77,7 @@ function View({
       ) : (
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((s) => (
-            <li key={s.slug} className="flex flex-col rounded-2xl border border-border bg-surface p-6 transition hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-18px_rgba(60,30,20,0.35)]">
+            <li key={s.slug} id={s.slug} className="flex scroll-mt-28 flex-col rounded-2xl border border-border bg-surface p-6 transition hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-18px_rgba(60,30,20,0.35)]">
               <p className="eyebrow text-[11px]">{tierLabel[s.tier]}</p>
               <h3 className="mt-1.5 text-xl font-semibold leading-snug">{s.name}</h3>
               <p className="mt-0.5 text-sm font-medium text-ink/80">
@@ -97,6 +98,7 @@ function View({
                 <ArrowUpRight size={15} aria-hidden className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 <span className="sr-only"> (opens a booking site in a new tab)</span>
               </a>
+              <MetroChip refId={`stays:${s.slug}`} className="mt-3" />
               <GoogleLinks item={stayLinks(s)} className="mt-3" />
             </li>
           ))}

@@ -56,7 +56,7 @@ export default function DistancesPage() {
       <Section labelledBy="table-title">
         <SectionHeader id="table-title" eyebrow={`Updated ${updatedLabel}`} title="Kanpur to five nearby cities" intro="Sorted from nearest to farthest. Road distances and times are typical for the usual routes and change with traffic, roadworks and the train you take." />
         <div className="overflow-x-auto rounded-2xl border border-border bg-surface">
-          <table className="w-full min-w-[920px] text-left text-sm">
+          <table className="w-full min-w-[920px] text-start text-sm">
             <caption className="sr-only">Distances and travel times from Kanpur to nearby cities</caption>
             <thead className="bg-dark text-[11px] uppercase tracking-[0.14em] text-accent">
               <tr>
@@ -121,7 +121,7 @@ export default function DistancesPage() {
       <Section labelledBy="method-title">
         <div className="max-w-[760px]">
           <SectionHeader id="method-title" eyebrow="Method" title="How these figures were worked out" className="mb-6" />
-          <ul className="list-disc space-y-2 pl-5 text-[15.5px]">
+          <ul className="list-disc space-y-2 ps-5 text-[15.5px]">
             <li><strong>By road</strong> is the approximate driving distance on the usual highway route between city centres, rounded to the nearest 10 km.</li>
             <li><strong>Straight line</strong> is the great-circle distance between city-centre coordinates (Kanpur {`${kanpurInfo.lat}° N, ${kanpurInfo.lon}° E`}), calculated, not estimated.</li>
             <li><strong>Drive and train times</strong> are typical door-to-door ranges for a weekday; check live traffic and the current train timetable before you travel.</li>

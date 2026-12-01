@@ -106,7 +106,7 @@ export default async function HomePage() {
       <Section id="about" labelledBy="about-title">
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <FadeUp>
-            <SectionHeader id="about-title" eyebrow="About Kanpur" title="The Manchester of the East" className="mb-6" />
+            <SectionHeader id="about-title" tKey="home.about" eyebrow="About Kanpur" title="The Manchester of the East" className="mb-6" />
             <div className="space-y-4 text-[15.5px] leading-relaxed">
               <p>
                 Kanpur grew from a riverside village into a British cantonment, then into north India&apos;s great mill
@@ -144,6 +144,7 @@ export default async function HomePage() {
       <Section tone="alt" id="reach" labelledBy="reach-title">
         <SectionHeader
           id="reach-title"
+          tKey="home.reach"
           eyebrow="Getting here"
           title="How to Reach Kanpur"
           intro="Sitting on the Delhi–Howrah rail line and two national highways, Kanpur is one of the best-connected cities in Uttar Pradesh."
@@ -155,6 +156,7 @@ export default async function HomePage() {
       <Section labelledBy="map-title">
         <SectionHeader
           id="map-title"
+          tKey="home.map"
           eyebrow="Location"
           title="Find Kanpur on the Map"
           intro="On the south bank of the Ganga, roughly midway between Agra and Varanasi — the heart of the Uttar Pradesh travel circuit."
@@ -165,7 +167,7 @@ export default async function HomePage() {
 
       {/* Videos */}
       <Section tone="dark" labelledBy="watch-title">
-        <SectionHeader id="watch-title" dark eyebrow="Watch" title="Kanpur in Motion" intro="Short films on the streets, flavours and stories of the city." />
+        <SectionHeader id="watch-title" tKey="home.watch" dark eyebrow="Watch" title="Kanpur in Motion" intro="Short films on the streets, flavours and stories of the city." />
         <ul className="grid gap-6 md:grid-cols-3">
           {videos.map((v) => (
             <li key={v.caption}>
@@ -180,6 +182,7 @@ export default async function HomePage() {
       <Section labelledBy="explore-title">
         <SectionHeader
           id="explore-title"
+          tKey="home.explore"
           eyebrow="Start exploring"
           title="Every Corner of the City"
           intro="Six ways into Kanpur — pick a thread and follow the story."
@@ -198,6 +201,7 @@ export default async function HomePage() {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SectionHeader
             id="beyond-title"
+            tKey="home.cities"
             eyebrow="Nearby cities"
             title="Five Cities, One Journey"
             intro="Weekend trips from Kanpur to Lucknow, Agra, Prayagraj, Varanasi and Ayodhya — each a train ride or highway drive away."
@@ -219,7 +223,7 @@ export default async function HomePage() {
       {posts.length > 0 && (
         <>
       <Section tone="alt" id="stories" labelledBy="stories-title">
-        <SectionHeader id="stories-title" eyebrow="Stories" title="From Our Blogs" intro="Journals, food crawls and histories from around the city." />
+        <SectionHeader id="stories-title" tKey="home.stories" eyebrow="Stories" title="From Our Blogs" intro="Journals, food crawls and histories from around the city." />
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((p, i) => (
             <FadeUp as="li" key={p.slug} delay={(i % 3) * 0.06}>

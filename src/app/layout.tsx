@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Noto_Serif_Devanagari, Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
+import { Noto_Nastaliq_Urdu, Noto_Sans_Devanagari, Noto_Serif_Devanagari, Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Logo } from "@/components/layout/Logo";
@@ -10,6 +10,9 @@ import { MobilePlanFab } from "@/components/layout/MobilePlanFab";
 import { AdminIsland } from "@/components/admin/AdminIsland";
 import { Analytics } from "@/components/seo/Analytics";
 import { site } from "@/data/site";
+import { LanguageProvider } from "@/i18n/LanguageProvider";
+import { LANG_BOOT_SCRIPT } from "@/i18n/config";
+import { LanguagePopup } from "@/components/layout/LanguageSwitcher";
 import "./globals.css";
 
 // Both are variable fonts: one file each covers every weight we use (fewer preloads → faster LCP).
@@ -29,6 +32,22 @@ const notoDeva = Noto_Serif_Devanagari({
   variable: "--font-noto-deva",
   subsets: ["devanagari"],
   weight: ["500", "600"],
+  display: "swap",
+  preload: false,
+});
+
+// Site languages (v12): Hindi/Bhojpuri UI text uses Noto Sans Devanagari, Urdu uses Noto Nastaliq Urdu.
+// Not preloaded: they download only when a visitor picks one of those languages.
+const notoSansDeva = Noto_Sans_Devanagari({
+  variable: "--font-noto-sans-deva",
+  subsets: ["devanagari"],
+  display: "swap",
+  preload: false,
+});
+
+const nastaliq = Noto_Nastaliq_Urdu({
+  variable: "--font-nastaliq",
+  subsets: ["arabic"],
   display: "swap",
   preload: false,
 });
@@ -66,8 +85,13 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${playfair.variable} ${jakarta.variable} ${notoDeva.variable}`}>
+    // lang/dir are switched in the browser for Hindi, Bhojpuri and Urdu (see LANG_BOOT_SCRIPT), hence suppressHydrationWarning.
+    <html lang="en-IN" dir="ltr" suppressHydrationWarning className={`${playfair.variable} ${jakarta.variable} ${notoDeva.variable} ${notoSansDeva.variable} ${nastaliq.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: LANG_BOOT_SCRIPT }} />
+      </head>
       <body className="flex min-h-screen flex-col">
+        <LanguageProvider>
         <SkipLink />
         <TopBar />
         <Navbar logo={<Logo />} />
@@ -79,6 +103,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Analytics />
         <DevaFontLoader />
         <AdminIsland />
+        <LanguagePopup />
+        </LanguageProvider>
       </body>
     </html>
   );

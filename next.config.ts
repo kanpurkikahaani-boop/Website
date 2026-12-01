@@ -40,6 +40,12 @@ const nextConfig: NextConfig = {
     return [
       { source: "/blog", destination: "/blogs", permanent: true },
       { source: "/blog/:slug*", destination: "/blogs", permanent: true },
+      // "Stay & Live" was renamed "Discover & Stay" (v12): old URLs keep working.
+      { source: "/accommodation", destination: "/discover-stay/accommodation", permanent: true },
+      { source: "/campus", destination: "/discover-stay/campus", permanent: true },
+      { source: "/stay-and-live", destination: "/discover-stay", permanent: true },
+      { source: "/stay-live", destination: "/discover-stay", permanent: true },
+      { source: "/metro", destination: "/discover-stay/metro-lines", permanent: true },
       // Old production domain → canonical custom domain (308, path and query preserved).
       // /api/* is excluded so Vercel Cron, which may call the deployment domain, keeps working.
       // Preview deployments use different *.vercel.app hosts and are unaffected.

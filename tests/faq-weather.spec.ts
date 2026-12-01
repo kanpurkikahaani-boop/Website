@@ -58,7 +58,7 @@ async function mockApis(page: Page, opts: Partial<Mocks> = {}): Promise<Mocks> {
   return m;
 }
 
-const FAQ_PAGES = ["/", "/tourism", "/culture-history", "/celebrations", "/food-nightlife", "/shopping", "/outdoor-sports", "/nearby", "/cities/varanasi", "/events", "/weather", "/news", "/accommodation", "/campus", "/blogs", "/team", "/playlist"];
+const FAQ_PAGES = ["/", "/tourism", "/culture-history", "/celebrations", "/food-nightlife", "/shopping", "/outdoor-sports", "/nearby", "/cities/varanasi", "/events", "/weather", "/news", "/discover-stay/accommodation", "/discover-stay/campus", "/blogs", "/team", "/playlist"];
 
 test.describe("FAQ sections", () => {
   test("every page has its FAQ in the server HTML, with matching FAQPage JSON-LD", async ({ request }) => {

@@ -12,6 +12,7 @@ import { FadeUp } from "@/components/ui/FadeUp";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { institutions, studentTips } from "@/data/campus";
 import { buildMetadata } from "@/lib/seo";
+import { MetroChip } from "@/components/metro/MetroChip";
 import { GoogleLinks } from "@/components/GoogleLinks";
 import { institutionLinks, tipLinks } from "@/lib/googleQueries";
 
@@ -19,7 +20,7 @@ export const metadata: Metadata = buildMetadata({
   title: "Campus Life in Kanpur – IIT Kanpur, HBTU, GSVM & More | Kanpur Ki Kahaani",
   description:
     "Student life in Kanpur: IIT Kanpur, HBTU, GSVM Medical College, CSJM University, Christ Church and DAV College, plus tips on budget food, transport, weekends.",
-  path: "/campus",
+  path: "/discover-stay/campus",
   ogImage: "/og/campus",
 });
 
@@ -27,16 +28,17 @@ export default function CampusPage() {
   return (
     <>
       <PageHero
-        eyebrow="Stay & Live"
+        tKey="pages.campus"
+        eyebrow="Discover & Stay"
         title="Campus Life"
         subtitle="Kanpur teaches as well as it trades — home to IIT Kanpur and a constellation of colleges that keep the city young."
-        crumbs={[{ name: "Stay & Live", href: "/accommodation" }, { name: "Campus Life" }]}
+        crumbs={[{ name: "Discover & Stay", href: "/discover-stay", tKey: "nav.discover" }, { name: "Campus Life", tKey: "nav.campus" }]}
       />
       <Section labelledBy="inst-title">
         <SectionHeader id="inst-title" eyebrow="Institutions" title="Colleges & Universities" intro="From a world-class IIT to colleges older than the mills." />
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {institutions.map((i, idx) => (
-            <FadeUp as="li" key={i.slug} delay={(idx % 3) * 0.06} className="flex flex-col rounded-2xl border border-border bg-surface p-6">
+            <FadeUp as="li" key={i.slug} id={i.slug} delay={(idx % 3) * 0.06} className="flex scroll-mt-28 flex-col rounded-2xl border border-border bg-surface p-6">
               <p className="eyebrow text-[11px]">{i.area}</p>
               <h3 className="mt-1.5 text-xl font-semibold leading-snug">{i.name}</h3>
               <p className="mt-2 text-sm leading-relaxed">{i.description}</p>
@@ -47,6 +49,7 @@ export default function CampusPage() {
                   </li>
                 ))}
               </ul>
+              <MetroChip refId={`campus:${i.slug}`} className="mt-4" />
               <GoogleLinks item={institutionLinks(i)} className="mt-auto pt-4" />
               {i.url && (
                 <InlineLink href={i.url} external className="pt-3">

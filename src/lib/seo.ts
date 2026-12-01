@@ -46,6 +46,8 @@ export function buildMetadata({ title, description, path, ogImage, ogImageSize, 
 }
 
 export interface Crumb {
+  /** Translation key for the visible label (JSON-LD keeps the English name). */
+  tKey?: string;
   name: string;
   href?: string;
 }

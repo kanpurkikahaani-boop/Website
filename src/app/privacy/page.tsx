@@ -19,7 +19,7 @@ const sections: { h: string; body: React.ReactNode }[] = [
   {
     h: "What we collect, and why",
     body: (
-      <ul className="list-disc space-y-2 pl-5">
+      <ul className="list-disc space-y-2 ps-5">
         <li>
           <strong>Newsletter:</strong> your email address, the cities you tick (optional), where you signed up (home page, popup or a blog post), the date, and
           the fact that you gave consent. We use these only to send you the Kahaani letter.

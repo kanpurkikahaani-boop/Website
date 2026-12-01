@@ -24,8 +24,8 @@ const PAGES: [string, number][] = [
   ["/news/kanpur", 1],
   // /news' newspaper directory only lists links verified to be online (needs network); covered by google:coverage.
   ["/news?city=lucknow", 1],
-  ["/accommodation", 6],
-  ["/campus", 10],
+  ["/discover-stay/accommodation", 6],
+  ["/discover-stay/campus", 10],
   ["/blogs/navaratri-in-kanpur", 2],
 ];
 
@@ -97,7 +97,7 @@ test.describe("Google Map + Photos links", () => {
     await settle(page);
     const chowk = await page.getByRole("link", { name: /^Open Chowk in Google Maps/ }).first().getAttribute("href");
     expect(decodeURIComponent(chowk!.replace(/\+/g, " "))).toContain("Lucknow, Uttar Pradesh");
-    await page.goto("/accommodation");
+    await page.goto("/discover-stay/accommodation");
     const stay = page.locator("[data-google-links] a").first();
     expect(decodeURIComponent((await stay.getAttribute("href"))!.replace(/\+/g, " "))).toMatch(/query=.+, Kanpur, Uttar Pradesh/);
   });
@@ -114,7 +114,7 @@ test.describe("Google Map + Photos links", () => {
     const ctx = await browser.newContext({ viewport: { width: 375, height: 800 } });
     const page = await ctx.newPage();
     await page.route(/open-meteo|bigdatacloud|rainviewer|openstreetmap|spotify|youtube/, (r) => r.abort());
-    for (const path of ["/", "/tourism", "/food-nightlife", "/cities/varanasi", "/accommodation", "/weather", "/news", "/campus", "/nearby"]) {
+    for (const path of ["/", "/tourism", "/food-nightlife", "/cities/varanasi", "/discover-stay/accommodation", "/weather", "/news", "/discover-stay/campus", "/nearby"]) {
       await page.goto(path);
       await settle(page);
       const heights = await page.locator("[data-google-links] a").evaluateAll((as) => as.filter((a) => (a as HTMLElement).offsetParent).map((a) => a.getBoundingClientRect().height));
@@ -141,7 +141,7 @@ test.describe("Google Map + Photos links", () => {
         ["tourism", "/tourism", "#sights-title"],
         ["food", "/food-nightlife", "#taste-title"],
         ["city", "/cities/varanasi", "#places-title"],
-        ["stays", "/accommodation", "#stays-title"],
+        ["stays", "/discover-stay/accommodation", "#stays-title"],
         ["weather", "/weather", "#now-title"],
         ["news", "/news?city=lucknow", "main"],
       ] as const) {

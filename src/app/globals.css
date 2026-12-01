@@ -97,7 +97,47 @@ h4 {
 }
 }
 
+/* ── Languages (v12) ───────────────────────────────────────────────
+   <html data-lang> is set by the language switcher (and before paint by LANG_BOOT_SCRIPT).
+   Latin text keeps Plus Jakarta / Playfair; Devanagari and Urdu glyphs fall through to Noto.
+   Line heights are raised so matras and Nastaliq's tall ascenders/descenders never clip. */
+:root[data-lang="hi"], :root[data-lang="bho"] {
+  --font-sans: var(--font-jakarta), var(--font-noto-sans-deva), system-ui, sans-serif;
+  --font-display: var(--font-playfair), var(--font-noto-sans-deva), Georgia, serif;
+}
+:root[data-lang="hi"] body, :root[data-lang="bho"] body { line-height: 1.65; font-family: var(--font-jakarta), var(--font-noto-sans-deva), system-ui, sans-serif; }
+:root[data-lang="hi"] :is(h1, h2, h3, h4, .font-display), :root[data-lang="bho"] :is(h1, h2, h3, h4, .font-display) { font-family: var(--font-playfair), var(--font-noto-sans-deva), Georgia, serif; }
+:root[data-lang="hi"] :is(h1, h2, h3, h4, .leading-none, .leading-tight, .leading-snug),
+:root[data-lang="bho"] :is(h1, h2, h3, h4, .leading-none, .leading-tight, .leading-snug) { line-height: 1.4; }
+:root[data-lang="hi"] .eyebrow, :root[data-lang="bho"] .eyebrow { letter-spacing: 0.04em; }
+
+:root[data-lang="ur"] {
+  --font-sans: var(--font-nastaliq), var(--font-jakarta), system-ui, sans-serif;
+  --font-display: var(--font-nastaliq), var(--font-playfair), Georgia, serif;
+}
+:root[data-lang="ur"] body { line-height: 2.1; }
+/* Beat utility classes (font-display, font-sans) so every UI string renders in Nastaliq. */
+:root[data-lang="ur"] body :not(code, kbd, svg, svg *, [lang="hi"], [lang="hi"] *, [lang="en"], [lang="en"] *, .font-deva) { font-family: var(--font-nastaliq), var(--font-jakarta), system-ui, sans-serif; }
+:root[data-lang="ur"] :is(h1, h2, h3, h4, p, li, a, button, span, summary, .leading-none, .leading-tight, .leading-snug):not([lang="en"], [lang="en"] *, [lang="hi"], [lang="hi"] *) { line-height: 2; }
+:root[data-lang="ur"] h1 { line-height: 1.9; }
+/* Arabic-script letters must join: no letter-spacing, no upper-casing. */
+:root[data-lang="ur"] :is(*, .eyebrow) { letter-spacing: 0 !important; text-transform: none !important; }
+:root[data-lang="ur"] .font-display { font-style: normal; }
+/* Station names, prices and codes stay left-to-right inside Urdu sentences. */
+:root[data-lang="ur"] :is(code, time, [dir="ltr"]) { unicode-bidi: isolate; }
+
+/* Directional icons point the other way in right-to-left (Urdu). */
+[dir="rtl"] :is(.lucide-chevron-right, .lucide-chevron-left, .lucide-arrow-right, .lucide-arrow-left, .lucide-arrow-up-right, .lucide-move-right) { scale: -1 1; }
+
 /* ── Utilities ─────────────────────────────────────────────────── */
+@utility font-urdu {
+  font-family: var(--font-nastaliq), serif;
+  line-height: 2;
+}
+@utility font-deva-ui {
+  font-family: var(--font-noto-sans-deva), var(--font-jakarta), sans-serif;
+}
+
 @utility container-site {
   width: 100%;
   max-width: 1140px;
@@ -157,12 +197,13 @@ h4 {
 .prose-kkk a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
 .prose-kkk a:hover { color: var(--primary-hover); }
 .prose-kkk strong { color: var(--ink); }
-.prose-kkk ul { list-style: disc; padding-left: 1.4em; }
-.prose-kkk ol { list-style: decimal; padding-left: 1.4em; }
+.prose-kkk ul { list-style: disc; padding-inline-start: 1.4em; }
+.prose-kkk ol { list-style: decimal; padding-inline-start: 1.4em; }
 .prose-kkk li + li { margin-top: 0.35em; }
 .prose-kkk blockquote {
-  border-left: 3px solid var(--accent);
-  padding: 0.2em 0 0.2em 1.1em;
+  border-inline-start: 3px solid var(--accent);
+  padding-block: 0.2em;
+  padding-inline: 1.1em 0;
   font-family: var(--font-display);
   font-style: italic;
   font-size: 1.1em;
@@ -186,7 +227,7 @@ h4 {
 .article-body #introduction > p:first-of-type { display: flow-root; }
 /* Drop cap on the first paragraph of the story */
 .article-body #introduction > p:first-of-type::first-letter {
-  float: left;
+  float: inline-start;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 4.1em;
@@ -197,7 +238,7 @@ h4 {
 .prose-kkk .day-badge {
   display: inline-block;
   vertical-align: 0.35em;
-  margin-right: 0.5rem;
+  margin-inline-end: 0.5rem;
   padding: 0.18rem 0.6rem;
   border-radius: 999px;
   background: var(--accent-soft);
@@ -212,8 +253,9 @@ h4 {
 .prose-kkk .pull-quote,
 .prose-kkk blockquote.pull-quote {
   margin: 2.2em 0;
-  border-left: 4px solid var(--accent);
-  padding: 0.3em 0 0.3em 1.3em;
+  border-inline-start: 4px solid var(--accent);
+  padding-block: 0.3em;
+  padding-inline: 1.3em 0;
 }
 .prose-kkk .pull-quote p {
   font-family: var(--font-display);
@@ -277,7 +319,7 @@ h4 {
 .article-links a.ext::after {
   content: "↗" / ""; /* empty alt text: decorative for screen readers */
   display: inline-block;
-  margin-left: 0.15em;
+  margin-inline-start: 0.15em;
   font-size: 0.75em;
   text-decoration: none;
 }

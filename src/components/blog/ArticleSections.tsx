@@ -112,7 +112,7 @@ export function FurtherReading({ items }: { items: ReadingItem[] }) {
   return (
     <section aria-labelledby="further-title" data-link-group="E" className="article-links mt-10">
       <h2 id="further-title" className={h}>Further reading &amp; sources</h2>
-      <ol className="mt-4 list-decimal space-y-2 pl-6 text-[15px] marker:font-semibold marker:text-accent-ink">
+      <ol className="mt-4 list-decimal space-y-2 ps-6 text-[15px] marker:font-semibold marker:text-accent-ink">
         {items.map((r) => (
           <li key={r.url}>
             <ArticleLink href={r.url}>{r.title}</ArticleLink>
@@ -221,7 +221,7 @@ export function PrevNext({ newer, older }: { newer: PostSummary | null; older: P
         </Link>
       ) : <span />}
       {newer && (
-        <Link href={`/blogs/${newer.slug}`} className={cn(card, "group block text-right hover:border-primary")}>
+        <Link href={`/blogs/${newer.slug}`} className={cn(card, "group block text-end hover:border-primary")}>
           <span className="flex items-center justify-end gap-1 text-xs font-bold uppercase tracking-[0.14em] text-accent-ink">Next story <ArrowRight size={14} aria-hidden /></span>
           <span className="mt-1 block font-display font-semibold text-ink group-hover:text-primary">{newer.title}</span>
         </Link>

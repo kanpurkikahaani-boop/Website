@@ -46,7 +46,7 @@ export const navaratriPost = {
     { group: "Places in this story", label: "Civil Lines", url: maps("Civil Lines, Kanpur") },
     { group: "Places in this story", label: "JK Temple", url: maps("JK Temple, Kanpur") },
     { group: "Places in this story", label: "Bithoor ghats", url: maps("Bithoor Ghat, Kanpur") },
-    { group: "On our site", label: "Where to stay in Kanpur", url: "/accommodation" },
+    { group: "On our site", label: "Where to stay in Kanpur", url: "/discover-stay/accommodation" },
     { group: "On our site", label: "Kanpur weather this week", url: "/weather" },
     { group: "On our site", label: "Upcoming events", url: "/events" },
     { group: "On our site", label: "Build your Kanpur itinerary", url: "/tourism#planner" },

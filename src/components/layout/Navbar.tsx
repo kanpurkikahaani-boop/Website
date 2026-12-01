@@ -8,8 +8,11 @@ import { blogsLink, navGroups, groupFor, playlistLink, teamLink, type NavGroup }
 import { SpotifyIcon } from "@/components/ui/BrandIcons";
 import { cn } from "@/lib/utils";
 import { MobileMenu } from "./MobileMenu";
+import { LanguageSwitcher } from "./LanguageSwitcher";
+import { useI18n } from "@/i18n/LanguageProvider";
 
 export function Navbar({ logo }: { logo: React.ReactNode }) {
+  const { t } = useI18n();
   const pathname = usePathname();
   const current = groupFor(pathname);
   const [open, setOpen] = useState<string | null>(null);
@@ -57,7 +60,7 @@ export function Navbar({ logo }: { logo: React.ReactNode }) {
                   pathname === "/" ? "bg-primary-soft text-primary" : "text-ink hover:text-primary",
                 )}
               >
-                Home
+                {t("nav.home")}
               </Link>
             </li>
             {navGroups.map((g) => (
@@ -79,7 +82,7 @@ export function Navbar({ logo }: { logo: React.ReactNode }) {
                   pathname.startsWith("/blogs") ? "bg-primary-soft text-primary" : "text-ink hover:text-primary",
                 )}
               >
-                {blogsLink.label}
+                {t(blogsLink.key, undefined, blogsLink.label)}
               </Link>
             </li>
             <li>
@@ -91,13 +94,13 @@ export function Navbar({ logo }: { logo: React.ReactNode }) {
                   pathname === teamLink.href ? "bg-primary-soft text-primary" : "text-ink hover:text-primary",
                 )}
               >
-                {teamLink.label}
+                {t(teamLink.key, undefined, teamLink.label)}
               </Link>
             </li>
             <li className="relative">
               <Link
                 href={playlistLink.href}
-                aria-label="City Playlist on Spotify"
+                aria-label={t("nav.playlistAria")}
                 aria-current={pathname === playlistLink.href ? "page" : undefined}
                 className={cn(
                   "peer inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-primary-soft",
@@ -108,23 +111,26 @@ export function Navbar({ logo }: { logo: React.ReactNode }) {
               </Link>
               <span
                 role="tooltip"
-                className="pointer-events-none absolute right-0 top-full z-50 mt-2 whitespace-nowrap rounded-md bg-dark px-2.5 py-1 text-xs font-medium text-cream opacity-0 shadow transition-opacity peer-hover:opacity-100 peer-focus-visible:opacity-100"
+                className="pointer-events-none absolute end-0 top-full z-50 mt-2 whitespace-nowrap rounded-md bg-dark px-2.5 py-1 text-xs font-medium text-cream opacity-0 shadow transition-opacity peer-hover:opacity-100 peer-focus-visible:opacity-100"
               >
-                City Playlist
+                {t("nav.playlist")}
               </span>
             </li>
           </ul>
         </nav>
+        <div className="flex items-center gap-1">
+        <LanguageSwitcher />
         <button
           type="button"
           className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink hover:bg-primary-soft lg:hidden"
-          aria-label="Open menu"
+          aria-label={t("nav.openMenu")}
           aria-expanded={mobileOpen}
           aria-controls="mobile-menu"
           onClick={() => setMobileOpen(true)}
         >
           <Menu size={24} aria-hidden />
         </button>
+        </div>
       </div>
     </header>
     {/* Rendered outside <header>: backdrop-filter would otherwise trap position:fixed */}
@@ -146,10 +152,11 @@ function NavDropdown({
   isOpen: boolean;
   setOpen: (v: boolean) => void;
 }) {
+  const { t } = useI18n();
   const btnRef = useRef<HTMLButtonElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const id = `nav-${group.label.toLowerCase().replace(/[^a-z]+/g, "-")}`;
+  const id = `nav-${group.id}`;
 
   const show = useCallback(() => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
@@ -212,7 +219,7 @@ function NavDropdown({
           isCurrent ? "bg-primary-soft text-primary" : isOpen ? "text-primary" : "text-ink hover:text-primary",
         )}
       >
-        {group.label}
+        {t(group.key, undefined, group.label)}
         <ChevronDown
           size={15}
           aria-hidden
@@ -221,7 +228,7 @@ function NavDropdown({
       </button>
       <div
         className={cn(
-          "absolute left-1/2 top-full z-50 -translate-x-1/2 pt-2 transition duration-150",
+          "absolute start-1/2 top-full z-50 -translate-x-1/2 pt-2 transition duration-150 rtl:translate-x-1/2",
           isOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0",
         )}
       >
@@ -244,7 +251,7 @@ function NavDropdown({
                     active ? "bg-primary-soft font-semibold text-primary" : "text-ink hover:bg-bg-alt hover:text-primary",
                   )}
                 >
-                  {item.label}
+                  {t(item.key, undefined, item.label)}
                 </Link>
               </li>
             );

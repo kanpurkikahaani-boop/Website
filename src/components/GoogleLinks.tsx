@@ -4,6 +4,7 @@ import { Images, MapPin } from "lucide-react";
 import { track } from "@/lib/analytics";
 import type { GoogleItem } from "@/lib/googleQueries";
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/i18n/LanguageProvider";
 
 /**
  * "Map" + "Photos" buttons for an item (v9 Google links). Links only — they open Google Maps (the
@@ -11,6 +12,7 @@ import { cn } from "@/lib/utils";
  * Sits above a card's stretched link (relative z-10) and is never nested inside another link.
  */
 export function GoogleLinks({ item, variant = "compact", className, tone = "light" }: { item: GoogleItem; variant?: "compact" | "large"; className?: string; tone?: "light" | "dark" }) {
+  const { t } = useI18n();
   const large = variant === "large";
   const page = () => (typeof location === "undefined" ? "" : location.pathname);
   const base = large
@@ -27,23 +29,23 @@ export function GoogleLinks({ item, variant = "compact", className, tone = "ligh
         href={item.mapsUrl}
         target="_blank"
         rel="noopener noreferrer nofollow"
-        aria-label={`Open ${item.name} in Google Maps (new tab)`}
+        aria-label={t("google.mapsAria", { name: item.name })}
         onClick={() => track("google_maps_click", { item: item.name, type: item.type, page: page() })}
         className={cn(base, look)}
       >
         <MapPin size={large ? 16 : 14} aria-hidden className={icon} />
-        {large ? "Open in Google Maps ↗" : "Map"}
+        {large ? t("google.mapsLarge") : t("google.map")}
       </a>
       <a
         href={item.imagesUrl}
         target="_blank"
         rel="noopener noreferrer nofollow"
-        aria-label={`See photos of ${item.name} on Google Images (new tab)`}
+        aria-label={t("google.photosAria", { name: item.name })}
         onClick={() => track("google_images_click", { item: item.name, type: item.type, page: page() })}
         className={cn(base, look)}
       >
         <Images size={large ? 16 : 14} aria-hidden className={icon} />
-        {large ? "See photos on Google ↗" : "Photos"}
+        {large ? t("google.photosLarge") : t("google.photos")}
       </a>
     </div>
   );

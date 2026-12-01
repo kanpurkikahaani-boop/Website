@@ -36,10 +36,11 @@ export default function WeatherPage() {
   return (
     <>
       <PageHero
+        tKey="pages.weather"
         eyebrow="Live"
         title="Kanpur Weather"
         subtitle="Live conditions on the banks of the Ganga, refreshed from the Open-Meteo service."
-        crumbs={[{ name: "Live", href: "/events" }, { name: "Weather" }]}
+        crumbs={[{ name: "Live", href: "/events", tKey: "nav.live" }, { name: "Weather", tKey: "nav.weather" }]}
       />
       <Section labelledBy="now-title">
         <SectionHeader id="now-title" eyebrow="Live" title="Kanpur weather right now" intro="Switch cities, or use your location, to check conditions before you head out." />

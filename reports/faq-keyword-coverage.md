@@ -12,17 +12,17 @@ None.
 
 | Keyword | Uses | Pages | Example question |
 |---|---|---|---|
-| kanpur | 82 | `/`, `/tourism`, `/culture-history`, `/celebrations`, `/food-nightlife`, `/shopping`, `/outdoor-sports`, `/nearby`, `/events`, `/weather`, `/news`, `/accommodation`, `/campus`, `/blogs`, `/team`, `/playlist`, `/cities/lucknow`, `/cities/agra`, `/cities/prayagraj`, `/cities/varanasi`, `/cities/ayodhya` | Where is Kanpur, India, and why is it called the “Manchester of the East”? |
+| kanpur | 82 | `/`, `/tourism`, `/culture-history`, `/celebrations`, `/food-nightlife`, `/shopping`, `/outdoor-sports`, `/nearby`, `/events`, `/weather`, `/news`, `/discover-stay/accommodation`, `/discover-stay/campus`, `/blogs`, `/team`, `/playlist`, `/cities/lucknow`, `/cities/agra`, `/cities/prayagraj`, `/cities/varanasi`, `/cities/ayodhya` | Where is Kanpur, India, and why is it called the “Manchester of the East”? |
 | itinerary | 14 | `/`, `/tourism`, `/nearby`, `/weather`, `/cities/lucknow`, `/cities/agra`, `/cities/prayagraj`, `/cities/varanasi`, `/cities/ayodhya` | How do I plan a 1–3 day Kanpur itinerary? |
 | culture | 11 | `/`, `/culture-history`, `/news`, `/blogs`, `/playlist`, `/cities/lucknow`, `/cities/agra`, `/cities/prayagraj`, `/cities/varanasi`, `/cities/ayodhya` | Where is Kanpur, India, and why is it called the “Manchester of the East”? |
-| map | 12 | `/`, `/tourism`, `/culture-history`, `/shopping`, `/nearby`, `/weather`, `/accommodation`, `/cities/lucknow`, `/cities/agra`, `/cities/prayagraj`, `/cities/varanasi`, `/cities/ayodhya` | Is there a map of the top places to visit in Kanpur? |
+| map | 12 | `/`, `/tourism`, `/culture-history`, `/shopping`, `/nearby`, `/weather`, `/discover-stay/accommodation`, `/cities/lucknow`, `/cities/agra`, `/cities/prayagraj`, `/cities/varanasi`, `/cities/ayodhya` | Is there a map of the top places to visit in Kanpur? |
 | weather | 12 | `/`, `/tourism`, `/outdoor-sports`, `/nearby`, `/news`, `/cities/lucknow`, `/cities/agra`, `/cities/prayagraj`, `/cities/varanasi`, `/cities/ayodhya` | What's the weather like in Kanpur today? |
-| events | 12 | `/`, `/celebrations`, `/food-nightlife`, `/outdoor-sports`, `/campus`, `/cities/lucknow`, `/cities/agra`, `/cities/prayagraj`, `/cities/varanasi`, `/cities/ayodhya` | What events and upcoming festivals are happening in Kanpur? |
+| events | 12 | `/`, `/celebrations`, `/food-nightlife`, `/outdoor-sports`, `/discover-stay/campus`, `/cities/lucknow`, `/cities/agra`, `/cities/prayagraj`, `/cities/varanasi`, `/cities/ayodhya` | What events and upcoming festivals are happening in Kanpur? |
 | news | 1 | `/` | Where can I read the latest Kanpur news? |
-| kanpur city | 4 | `/`, `/tourism`, `/shopping`, `/accommodation` | What is Kanpur city famous for? |
+| kanpur city | 4 | `/`, `/tourism`, `/shopping`, `/discover-stay/accommodation` | What is Kanpur city famous for? |
 | kanpur india | 2 | `/`, `/culture-history` | Where is Kanpur, India, and why is it called the “Manchester of the East”? |
-| kanpur iit | 3 | `/`, `/accommodation`, `/campus` | Where is IIT Kanpur and how far is it from the city centre? |
-| night out | 4 | `/`, `/food-nightlife`, `/events`, `/campus` | Where can I go for a good night out in Kanpur? |
+| kanpur iit | 3 | `/`, `/discover-stay/accommodation`, `/discover-stay/campus` | Where is IIT Kanpur and how far is it from the city centre? |
+| night out | 4 | `/`, `/food-nightlife`, `/events`, `/discover-stay/campus` | Where can I go for a good night out in Kanpur? |
 | upcoming festival | 9 | `/`, `/celebrations`, `/events`, `/blogs`, `/cities/lucknow`, `/cities/agra`, `/cities/prayagraj`, `/cities/varanasi`, `/cities/ayodhya` | What events and upcoming festivals are happening in Kanpur? |
 | weather tomorrow | 1 | `/weather` | What is the weather forecast for tomorrow in Kanpur? |
 | weather radar | 1 | `/weather` | Is there a live weather radar for Kanpur? |
@@ -33,7 +33,7 @@ None.
 | live weather radar | 1 | `/weather` | Is there a live weather radar for Kanpur? |
 | forecast | 4 | `/`, `/outdoor-sports`, `/nearby`, `/news` | What's the weather like in Kanpur today? |
 | weather report | 1 | `/weather` | What are today's weather conditions in Kanpur? |
-| the weather | 12 | `/`, `/outdoor-sports`, `/nearby`, `/weather`, `/news`, `/campus`, `/cities/lucknow`, `/cities/agra`, `/cities/prayagraj`, `/cities/varanasi`, `/cities/ayodhya` | What's the weather like in Kanpur today? |
+| the weather | 12 | `/`, `/outdoor-sports`, `/nearby`, `/weather`, `/news`, `/discover-stay/campus`, `/cities/lucknow`, `/cities/agra`, `/cities/prayagraj`, `/cities/varanasi`, `/cities/ayodhya` | What's the weather like in Kanpur today? |
 | local weather forecast | 1 | `/weather` | How far ahead does the local weather forecast go? |
 | rain radar | 4 | `/`, `/nearby`, `/weather`, `/news` | What's the weather like in Kanpur today? |
 | live weather | 1 | `/weather` | How often is the weather updated, and where does the weather information come from? |
@@ -79,11 +79,11 @@ None.
 | `/shopping` | 4 | kanpur 9, map 3, kanpur city 2 |
 | `/outdoor-sports` | 5 | kanpur 7, events 2, weather 2, rain forecast 1, radar 1, rain today 1, the weather 1, forecast 1 |
 | `/nearby` | 5 | kanpur 12, map 3, itinerary 2, the weather 1, weather 1, weather forecast 1, rain radar 1, forecast 1 |
-| `/events` | 6 | kanpur 9, events 3, night out 2, upcoming festival 1 |
+| `/events` | 6 | kanpur 9, events 2, night out 2, upcoming festival 1 |
 | `/weather` | 19 | kanpur 22, rain radar 3, the weather 3, radar 3, weather today 2, forecast 2, weather now 2, current temperature 2, rain today 2, weather right now 2, weather conditions 2, rain forecast 2, weather information 2, weather news 2, weather 1, temperature now 1, live temperature 1, temperature today 1, weather today rain 1, weather rain 1, current weather 1, weather report today 1, weather report 1, weather forecast for tomorrow 1, weather tomorrow 1, weather tomorrow rain 1, live weather radar 1, weather radar 1, map 1, weather today at my location 1, local weather 1, weather near me 1, weather in my location 1, temperature today at my location 1, rain weather today at my location 1, weather report today in my location 1, weather tomorrow at my location 1, my weather 1, weather location 1, local weather forecast 1, weather forecast 1, weather update today 1, weather update 1, live weather 1, weather temperature 1, itinerary 1 |
 | `/news` | 5 | kanpur 10, news 3, weather news 2, weather 2, culture 2, the weather 1, weather update 1, forecast 1, rain radar 1 |
-| `/accommodation` | 4 | kanpur 12, map 3, kanpur city 1, kanpur iit 1 |
-| `/campus` | 5 | kanpur 15, events 2, night out 2, the weather 2, kanpur iit 1 |
+| `/discover-stay/accommodation` | 4 | kanpur 12, map 3, kanpur city 1, kanpur iit 1 |
+| `/discover-stay/campus` | 5 | kanpur 15, events 2, night out 2, the weather 2, kanpur iit 1 |
 | `/blogs` | 3 | kanpur 7, culture 1, upcoming festival 1 |
 | `/team` | 3 | kanpur 5 |
 | `/playlist` | 3 | kanpur 8, culture 3, kanpur city 1 |

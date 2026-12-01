@@ -1,0 +1,163 @@
+{
+  "_readme": "Kanpur Metro data: one source for the map (SVG/PNG downloads) and the traveller guide. Station order is the order along the line. status: 'operational' or 'coming-soon'. nearby[].ref points at a card that already exists on our site ('<collection>:<slug>'; collections: places, landmarks, shopping, food, outdoor, campus, stays); distances are approximate road distances, mode 'walk' or 'auto'. Station names you couldn't verify must not be added. When a section opens, change its stations' status and update lastChecked. See SETUP.md → Metro.",
+  "lastChecked": "2026-12-01",
+  "official": {
+    "home": "https://kanpur.upmetrorail.com/",
+    "planner": "https://kanpur.upmetrorail.com/map",
+    "timings": "https://kanpur.upmetrorail.com/pages/kanpur-metro-timings",
+    "faqs": "https://kanpur.upmetrorail.com/pages/faqs",
+    "project": "https://kanpur.upmetrorail.com/pages/project-overview",
+    "appName": "Kanpur Metro",
+    "customerCare": "0512-2246200"
+  },
+  "facts": {
+    "firstTrain": "06:00",
+    "lastTrain": "22:00",
+    "minFare": 10,
+    "goSmartDiscountPct": 10,
+    "goSmartCardPrice": 100,
+    "peakHeadwayMin": 6,
+    "motiJheelToIitMin": 15.5,
+    "maxJourneyMin": 120
+  },
+  "routes": [
+    { "id": "arriving-by-train", "stops": ["kanpur-central", "nayaganj", "bada-chauraha"] },
+    { "id": "heritage-markets", "stops": ["kanpur-central", "nayaganj", "bada-chauraha", "naveen-market", "chunniganj", "moti-jheel"] },
+    { "id": "campus-north", "stops": ["iit-kanpur", "kalyanpur", "spm-hospital", "vishwavidyalaya", "gurudev-chauraha"] }
+  ],
+  "lines": [
+    {
+      "id": "orange",
+      "number": 1,
+      "color": "#E8772E",
+      "from": "iit-kanpur",
+      "to": "naubasta",
+      "lengthKm": 23.8,
+      "note": "IIT Kanpur–Kanpur Central open; Kanpur Central–Naubasta not yet on the official network map (checked 1 Dec 2026)."
+    },
+    {
+      "id": "blue",
+      "number": 2,
+      "color": "#2F6FB5",
+      "from": "csa",
+      "to": "barra-8",
+      "lengthKm": 8.6,
+      "totalStations": 8,
+      "underConstruction": true,
+      "note": "Under construction. 8 stations (5 elevated, 3 underground) per UPMRC; only the names below could be verified."
+    }
+  ],
+  "stations": [
+    { "id": "iit-kanpur", "name": "IIT Kanpur", "hindi": "आईआईटी कानपुर", "line": "orange", "status": "operational", "nearby": [{ "ref": "campus:iit-kanpur", "km": 0.5, "mode": "walk" }], "tip": true },
+    { "id": "kalyanpur", "name": "Kalyanpur", "hindi": "कल्याणपुर", "line": "orange", "status": "operational", "nearby": [], "tip": true },
+    { "id": "spm-hospital", "name": "SPM Hospital", "hindi": "एसपीएम अस्पताल", "line": "orange", "status": "operational", "nearby": [] },
+    { "id": "vishwavidyalaya", "name": "Vishwavidyalaya (CSJM University)", "hindi": "विश्वविद्यालय", "line": "orange", "status": "operational", "nearby": [{ "ref": "campus:csjmu", "km": 0.4, "mode": "walk" }], "tip": true },
+    { "id": "gurudev-chauraha", "name": "Gurudev Chauraha", "hindi": "गुरुदेव चौराहा", "line": "orange", "status": "operational", "nearby": [], "tip": true },
+    { "id": "geeta-nagar", "name": "Geeta Nagar", "hindi": "गीता नगर", "line": "orange", "status": "operational", "nearby": [] },
+    {
+      "id": "rawatpur",
+      "name": "Rawatpur",
+      "hindi": "रावतपुर",
+      "line": "orange",
+      "status": "operational",
+      "interchange": "blue",
+      "nearby": [
+        { "ref": "places:jk-temple", "km": 1.5, "mode": "auto" },
+        { "ref": "places:allen-forest-zoo", "km": 2.5, "mode": "auto" },
+        { "ref": "stays:kanpur-kakadeo-hostel", "km": 1.5, "mode": "auto" }
+      ],
+      "tip": true
+    },
+    {
+      "id": "llr-hospital",
+      "name": "Lala Lajpat Rai Hospital",
+      "hindi": "लाला लाजपत राय अस्पताल",
+      "line": "orange",
+      "status": "operational",
+      "nearby": [
+        { "ref": "campus:gsvm", "km": 0.3, "mode": "walk" },
+        { "ref": "stays:kanpur-swaroop-nagar-suites", "km": 1, "mode": "auto" }
+      ],
+      "tip": true
+    },
+    {
+      "id": "moti-jheel",
+      "name": "Moti Jheel",
+      "hindi": "मोती झील",
+      "line": "orange",
+      "status": "operational",
+      "nearby": [
+        { "ref": "places:moti-jheel", "km": 0.3, "mode": "walk" },
+        { "ref": "outdoor:moti-jheel-promenade", "km": 0.3, "mode": "walk" }
+      ],
+      "tip": true
+    },
+    {
+      "id": "chunniganj",
+      "name": "Chunniganj",
+      "hindi": "चुन्नीगंज",
+      "line": "orange",
+      "status": "operational",
+      "nearby": [
+        { "ref": "places:arya-nagar-food-lane", "km": 1, "mode": "auto" },
+        { "ref": "shopping:arya-nagar-market", "km": 1, "mode": "auto" }
+      ]
+    },
+    {
+      "id": "naveen-market",
+      "name": "Naveen Market",
+      "hindi": "नवीन मार्केट",
+      "line": "orange",
+      "status": "operational",
+      "nearby": [
+        { "ref": "places:naveen-market", "km": 0.2, "mode": "walk" },
+        { "ref": "shopping:naveen-market", "km": 0.2, "mode": "walk" }
+      ],
+      "tip": true
+    },
+    {
+      "id": "bada-chauraha",
+      "name": "Bada Chauraha",
+      "hindi": "बड़ा चौराहा",
+      "line": "orange",
+      "status": "operational",
+      "nearby": [
+        { "ref": "shopping:bada-chauraha", "km": 0.1, "mode": "walk" },
+        { "ref": "food:thaggu-ke-laddu", "km": 0.2, "mode": "walk" },
+        { "ref": "places:phool-bagh", "km": 1, "mode": "walk" },
+        { "ref": "places:kanpur-sangrahalaya", "km": 1, "mode": "walk" },
+        { "ref": "places:nana-rao-park", "km": 1.2, "mode": "auto" },
+        { "ref": "shopping:z-square-mall", "km": 1.2, "mode": "auto" },
+        { "ref": "stays:kanpur-mall-road-grand", "km": 1, "mode": "auto" }
+      ],
+      "tip": true
+    },
+    { "id": "nayaganj", "name": "Nayaganj", "hindi": "नयागंज", "line": "orange", "status": "operational", "nearby": [], "tip": true },
+    {
+      "id": "kanpur-central",
+      "name": "Kanpur Central",
+      "hindi": "कानपुर सेंट्रल",
+      "line": "orange",
+      "status": "operational",
+      "nearby": [
+        { "ref": "stays:kanpur-central-comfort", "km": 0.3, "mode": "walk" },
+        { "ref": "places:kanpur-memorial-church", "km": 2, "mode": "auto" }
+      ],
+      "tip": true
+    },
+    { "id": "jhakarkati", "name": "Jhakarkati Bus Terminal", "hindi": "झकरकटी बस अड्डा", "line": "orange", "status": "coming-soon", "nearby": [], "tip": true },
+    { "id": "transport-nagar", "name": "Transport Nagar", "hindi": "ट्रांसपोर्ट नगर", "line": "orange", "status": "coming-soon", "nearby": [] },
+    { "id": "baradevi", "name": "Baradevi", "hindi": "बारादेवी", "line": "orange", "status": "coming-soon", "nearby": [], "tip": true },
+    { "id": "kidwai-nagar", "name": "Kidwai Nagar", "hindi": "किदवई नगर", "line": "orange", "status": "coming-soon", "nearby": [] },
+    { "id": "vasant-vihar", "name": "Vasant Vihar", "hindi": "वसंत विहार", "line": "orange", "status": "coming-soon", "nearby": [] },
+    { "id": "baudh-nagar", "name": "Baudh Nagar", "hindi": "बौद्ध नगर", "line": "orange", "status": "coming-soon", "nearby": [] },
+    { "id": "naubasta", "name": "Naubasta", "hindi": "नौबस्ता", "line": "orange", "status": "coming-soon", "nearby": [], "tip": true },
+
+    { "id": "csa", "name": "Agriculture University (CSA)", "hindi": "कृषि विश्वविद्यालय", "line": "blue", "status": "coming-soon", "nearby": [] },
+    { "id": "rawatpur-blue", "name": "Rawatpur", "hindi": "रावतपुर", "line": "blue", "status": "coming-soon", "interchange": "orange", "nearby": [] },
+    { "id": "kakadeo", "name": "Kakadeo", "hindi": "काकादेव", "line": "blue", "status": "coming-soon", "nearby": [] },
+    { "id": "double-pulia", "name": "Double Pulia", "hindi": "डबल पुलिया", "line": "blue", "status": "coming-soon", "nearby": [] },
+    { "id": "vijay-nagar", "name": "Vijay Nagar", "hindi": "विजय नगर", "line": "blue", "status": "coming-soon", "nearby": [] },
+    { "id": "barra-8", "name": "Barra-8", "hindi": "बर्रा-8", "line": "blue", "status": "coming-soon", "nearby": [] }
+  ]
+}

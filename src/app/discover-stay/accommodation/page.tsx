@@ -15,7 +15,7 @@ export const metadata: Metadata = buildMetadata({
   title: "Where to Stay in Kanpur – Hotels, Homestays & Budget Stays | Kanpur Ki Kahaani",
   description:
     "Where to stay in Kanpur and nearby cities: luxury hotels in Civil Lines, mid-range stays in Swaroop Nagar and budget homestays by the Bithoor ghats, by price.",
-  path: "/accommodation",
+  path: "/discover-stay/accommodation",
   ogImage: "/og/accommodation",
 });
 
@@ -24,10 +24,11 @@ export default function AccommodationPage() {
   return (
     <>
       <PageHero
-        eyebrow="Stay & Live"
+        tKey="pages.accommodation"
+        eyebrow="Discover & Stay"
         title="Accommodation"
         subtitle="Sleep easy — from heritage havelis in Civil Lines to homestays by the ghats of Bithoor."
-        crumbs={[{ name: "Stay & Live", href: "/accommodation" }, { name: "Accommodation" }]}
+        crumbs={[{ name: "Discover & Stay", href: "/discover-stay", tKey: "nav.discover" }, { name: "Accommodation", tKey: "nav.accommodation" }]}
       />
       <Section labelledBy="stays-title">
         <div className="flex flex-col justify-between gap-2 md:flex-row md:items-start">

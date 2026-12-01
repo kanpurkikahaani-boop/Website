@@ -58,7 +58,7 @@ export default function CreditsPage() {
                 <div className="space-y-1 p-4 text-sm">
                   <p className="font-semibold text-ink">
                     {p.subject}
-                    {p.representative && <span className="ml-1.5 rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-semibold text-accent-ink">Representative image</span>}
+                    {p.representative && <span className="ms-1.5 rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-semibold text-accent-ink">Representative image</span>}
                   </p>
                   <p>
                     Photo:{" "}

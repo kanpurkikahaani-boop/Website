@@ -168,7 +168,7 @@ function Planner({ preselected, initialDays }: { preselected: NearbyCitySlug[]; 
                   onClick={() => setChosen((l) => toggle(l, c.slug))}
                   className={cn(pillBase, on ? "border-primary bg-primary text-white" : "border-border bg-bg text-ink hover:border-primary")}
                 >
-                  {c.name} <span className="ml-1 text-xs opacity-75">~{c.distanceKm} km</span>
+                  {c.name} <span className="ms-1 text-xs opacity-75">~{c.distanceKm} km</span>
                 </button>
               );
             })}
@@ -224,10 +224,10 @@ function Planner({ preselected, initialDays }: { preselected: NearbyCitySlug[]; 
                 </div>
               </div>
 
-              <ol className="relative mt-8 ml-2 border-l border-accent/50 pl-8">
+              <ol className="relative mt-8 ms-2 border-s border-accent/50 ps-8">
                 {plan.days.map((d) => (
                   <li key={d.day} className="relative pb-10 last:pb-0">
-                    <span aria-hidden className="absolute -left-[49px] top-0 flex h-8 w-8 items-center justify-center rounded-full bg-accent text-sm font-bold text-dark ring-4 ring-surface">
+                    <span aria-hidden className="absolute -start-[49px] top-0 flex h-8 w-8 items-center justify-center rounded-full bg-accent text-sm font-bold text-dark ring-4 ring-surface">
                       {d.day}
                     </span>
                     <p className="eyebrow">Day {d.day}</p>

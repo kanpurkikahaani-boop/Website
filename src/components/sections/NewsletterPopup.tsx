@@ -8,6 +8,7 @@ import { LogoMark } from "@/components/layout/Logo";
 import { cities } from "@/data/cities";
 import { SUBSCRIBED_KEY, useSubscribe } from "@/lib/newsletter/use-subscribe";
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/i18n/LanguageProvider";
 import { EMAIL_RE, Honeypot } from "./NewsletterBand";
 
 export const DISMISSED_KEY = "kkk-nl-dismissed-at";
@@ -39,6 +40,8 @@ export function NewsletterPopup() {
 
   const show = useCallback(() => {
     if (triggered.current || suppressed()) return;
+    // Never stack on top of the first-visit language card; try again on the next trigger.
+    if (document.querySelector("[data-lang-popup]")) return;
     triggered.current = true;
     lastFocus.current = document.activeElement as HTMLElement | null;
     setOpen(true);
@@ -95,6 +98,7 @@ export function NewsletterPopup() {
 }
 
 function PopupDialog({ onClose, reduce }: { onClose: (r: "dismiss" | "done") => void; reduce: boolean }) {
+  const { t } = useI18n();
   const titleId = useId();
   const descId = useId();
   const ref = useRef<HTMLDivElement>(null);
@@ -135,7 +139,7 @@ function PopupDialog({ onClose, reduce }: { onClose: (r: "dismiss" | "done") => 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!EMAIL_RE.test(email.trim())) {
-      setError("Please enter a valid email address.");
+      setError(t("newsletter.invalidEmail"));
       return;
     }
     setError(null);
@@ -155,7 +159,7 @@ function PopupDialog({ onClose, reduce }: { onClose: (r: "dismiss" | "done") => 
       exit={reduce ? undefined : { y: 24, opacity: 0 }}
       transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
       className={cn(
-        "relative w-full overflow-y-auto bg-bg text-left shadow-2xl",
+        "relative w-full overflow-y-auto bg-bg text-start shadow-2xl",
         // mobile: bottom sheet (≤40% of the screen); desktop: centred card
         "max-h-[40vh] rounded-t-2xl px-5 pb-5 pt-4",
         "sm:max-h-[90vh] sm:max-w-[440px] sm:rounded-2xl sm:p-8",
@@ -164,8 +168,8 @@ function PopupDialog({ onClose, reduce }: { onClose: (r: "dismiss" | "done") => 
       <button
         type="button"
         onClick={() => onClose(done ? "done" : "dismiss")}
-        aria-label="Close newsletter signup"
-        className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full text-ink hover:bg-primary-soft"
+        aria-label={t("newsletter.close")}
+        className="absolute end-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full text-ink hover:bg-primary-soft"
       >
         <X size={18} aria-hidden />
       </button>
@@ -177,33 +181,33 @@ function PopupDialog({ onClose, reduce }: { onClose: (r: "dismiss" | "done") => 
             {message}
           </h2>
           <p id={descId} className="mt-2 text-sm">
-            The next Kahaani letter is on its way.
+            {t("newsletter.onItsWay")}
           </p>
           <button
             type="button"
             onClick={() => onClose("done")}
             className="mt-5 rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-white hover:bg-primary-hover"
           >
-            Back to the stories
+            {t("newsletter.back")}
           </button>
         </div>
       ) : (
         <>
-          <div className="flex items-center gap-3 pr-9 sm:block sm:pr-0 sm:text-center">
+          <div className="flex items-center gap-3 pe-9 sm:block sm:pe-0 sm:text-center">
             <LogoMark size={56} decorative={false} className="sm:mx-auto max-sm:h-10! max-sm:w-10!" />
             <div className="sm:mt-3">
-              <p className="eyebrow text-[10.5px]">The Kahaani Letter</p>
+              <p className="eyebrow text-[10.5px]">{t("newsletter.eyebrow")}</p>
               <h2 id={titleId} className="mt-1 text-[22px] font-bold leading-tight text-primary sm:text-[26px]">
-                Get Kanpur&apos;s stories in your inbox
+                {t("newsletter.title")}
               </h2>
             </div>
           </div>
           <p id={descId} className="mt-2 text-sm sm:text-center">
-            Hidden gems, food trails, festivals and weekend trips from Kanpur — once a week, no spam.
+            {t("newsletter.body")}
           </p>
           <form onSubmit={onSubmit} noValidate className="relative mt-4">
             <label htmlFor="popup-email" className="sr-only">
-              Email address
+              {t("newsletter.emailLabel")}
             </label>
             <div className="flex gap-2">
               <input
@@ -223,15 +227,15 @@ function PopupDialog({ onClose, reduce }: { onClose: (r: "dismiss" | "done") => 
                 disabled={state === "loading"}
                 className="h-11 shrink-0 rounded-full bg-primary px-5 text-sm font-semibold text-white hover:bg-primary-hover disabled:opacity-70"
               >
-                {state === "loading" ? "…" : "Subscribe"}
+                {state === "loading" ? "…" : t("newsletter.subscribe")}
               </button>
             </div>
             <Honeypot value={website} onChange={setWebsite} id="popup-website" />
-            <p id="popup-error" role="alert" className="mt-1.5 min-h-4 pl-1 text-xs text-primary">
+            <p id="popup-error" role="alert" className="mt-1.5 min-h-4 ps-1 text-xs text-primary">
               {error ?? (state === "error" ? message : "")}
             </p>
             <fieldset className="mt-1">
-              <legend className="text-xs font-semibold text-ink">Which cities interest you?</legend>
+              <legend className="text-xs font-semibold text-ink">{t("newsletter.cities")}</legend>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {CITY_CHIPS.map((c) => {
                   const on = picked.includes(c.slug);
@@ -246,20 +250,20 @@ function PopupDialog({ onClose, reduce }: { onClose: (r: "dismiss" | "done") => 
                         on ? "border-accent bg-accent text-dark" : "border-border bg-white text-ink hover:border-accent",
                       )}
                     >
-                      {c.name}
+                      {t(`cities.${c.slug}`, undefined, c.name)}
                     </button>
                   );
                 })}
               </div>
             </fieldset>
             <p className="mt-3 text-[11px] leading-snug text-muted">
-              By subscribing you agree to receive emails from Kanpur Ki Kahaani. Unsubscribe anytime.{" "}
+              {t("newsletter.consent")}{" "}
               <Link href="/privacy" className="underline hover:text-primary">
-                Privacy notice
+                {t("newsletter.privacy")}
               </Link>
             </p>
             <button type="button" onClick={() => onClose("dismiss")} className="mt-2 text-xs font-semibold text-muted underline hover:text-primary">
-              No thanks
+              {t("newsletter.noThanks")}
             </button>
           </form>
         </>

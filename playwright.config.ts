@@ -16,5 +16,7 @@ export default defineConfig({
     baseURL: process.env.E2E_BASE_URL ?? "http://localhost:3100",
     ...devices["Desktop Chrome"],
     trace: "retain-on-failure",
+    // Visitors who already answered the first-visit language card (tests that need a first visit pass an empty storageState).
+    storageState: "tests/support/storage.json",
   },
 });

@@ -326,3 +326,29 @@ The feed is at `/rss.xml` (also `/feed` and the old `/blogs/rss.xml`), linked fr
 - **Database:** run `supabase/migrations/0011_event_google_links.sql` once in the Supabase SQL editor (adds two optional columns to `events`). Until then, events still show Map/Photos links built from their venue and city; only the admin form's override fields can't be saved.
 - **Checks:** `npm run google:coverage` runs before every build and fails if any item is missing a link or a query is missing its city. `npm run google:export` writes `reports/google-links.csv` and `reports/google-links.html` (every link, clickable, filterable).
 - **Optional — exact place IDs:** `npm run google:place-ids` with `GOOGLE_MAPS_API_KEY` in `.env.local` looks up each place once with Google's Places API and saves `src/data/placeIds.json`, so Map links open the exact listing. This needs a Google Cloud project **with billing enabled** (Places API Text Search is billed beyond Google's monthly free usage; ~250 requests per run — VERIFY current pricing). Without a key nothing changes and the search links keep working. Matches in the wrong city or with a different name are saved as `flagged` and not used until you review them.
+
+## Update v12 — Live Events, four languages, Discover & Stay + Metro Lines
+
+Nothing to set up: no new accounts, keys or migrations. Day-to-day edits are below.
+
+### Events (`src/data/events.json`)
+- Every event on the Live Events tab comes from this one file (plus any event the team adds in **admin → Events**, which is merged in automatically).
+- **Add an event:** copy an existing block inside `"events"`, give it a new unique `id`, and fill in the fields. Dates are India time: `date`/`endDate` as `YYYY-MM-DD`, `time` as 24-hour `HH:MM`. `priceFrom` is the lowest ticket price in rupees (`0` = free).
+- **Booking links:** paste the exact event page from BookMyShow and District. If the event isn't on one platform, use that platform's city page instead (`https://in.bookmyshow.com/explore/events-<city>` or `https://www.district.in/events/`); the button then reads "Browse on …" by itself.
+- **Offers:** `"offers": []` shows nothing. To add one: `{ "platform": "BookMyShow" | "District" | "Both", "text": "…", "code": "OPTIONAL", "validTill": "YYYY-MM-DD" }`.
+- **Genres:** must be one of the values in `"genres"` at the top of the file. To add a genre, add it there and add its name to the four translation files (`events.genres.<value>`).
+- Past events hide themselves. Set `"lastVerified"` to the day you checked the listing.
+- `npm run events:check` checks the file (it also runs before every build, so a typo can't break the live site). `npm run events:check -- --live` opens every link; BookMyShow blocks automated visits, so click its links by hand.
+
+### Languages (`src/i18n/en.json`, `hi.json`, `bho.json`, `ur.json`)
+- English is the source. To change a sentence, edit the same key in all four files. To add a new one, add the key to `en.json` first, then to the other three.
+- Keep `{placeholders}` exactly as they are; proper names (events, venues, stations, places) stay in their original form.
+- `npm run i18n:check` fails if a key or placeholder is missing in any language (it runs before every build).
+- `bho.json` and `ur.json` are marked **Pending native-speaker review**: please have a Bhojpuri speaker and an Urdu speaker read them.
+- The chosen language is stored only in the visitor's browser (`localStorage`). Long-form content (place descriptions, blog posts, FAQs) stays in English for now; menus, headings, buttons, filters, event cards, footer, popups and the whole Metro guide are translated.
+
+### Discover & Stay and Metro Lines (`src/data/metro.json`)
+- "Stay & Live" is now **Discover & Stay** at `/discover-stay`. Old links redirect permanently: `/accommodation` → `/discover-stay/accommodation`, `/campus` → `/discover-stay/campus`.
+- **When a metro section opens:** change those stations' `"status"` from `"coming-soon"` to `"operational"`, update `"lastChecked"`, and update the `metro.lineNote` / `metro.facts.status` sentences in the four language files. The map, downloads, guide and chips all update from this one file.
+- **Blue Line:** only six station names could be verified. Add the other two (in order) once UPMRC publishes them, and remove the "+2 more stations" line (`metro.map.moreStations`).
+- **Nearby places:** `nearby[].ref` points at a card that already exists on the site (`places:`, `landmarks:`, `shopping:`, `food:`, `outdoor:`, `campus:`, `stays:` + its slug). The build fails if a ref doesn't match a card. Distances are approximate road distances.

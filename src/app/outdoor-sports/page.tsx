@@ -25,17 +25,18 @@ export default function OutdoorPage() {
   return (
     <>
       <PageHero
+        tKey="pages.outdoor"
         eyebrow="Explore"
         title="Outdoor & Sports"
         subtitle="River mornings, forest trails and roaring cricket stands — Kanpur's outdoors has a pace for everyone."
-        crumbs={[{ name: "Explore", href: "/tourism" }, { name: "Outdoor & Sports" }]}
+        crumbs={[{ name: "Explore", href: "/tourism", tKey: "nav.explore" }, { name: "Outdoor & Sports", tKey: "nav.outdoor" }]}
       />
       <Section labelledBy="outdoor-title">
         <SectionHeader id="outdoor-title" eyebrow="Open air" title="Parks, Ghats & Arenas" intro="Where Kanpur goes to breathe, play and cheer." />
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {outdoor.map((o, i) => (
             <FadeUp as="li" key={o.slug} delay={(i % 3) * 0.06}>
-              <ImageCard image={o.image} alt={o.alt} imageLabel={o.name} imageSublabel={o.type} eyebrow={o.type} title={o.name} description={o.description} chips={[o.area]} google={outdoorLinks(o)} />
+              <ImageCard image={o.image} alt={o.alt} imageLabel={o.name} imageSublabel={o.type} eyebrow={o.type} title={o.name} description={o.description} chips={[o.area]} google={outdoorLinks(o)} anchorId={o.slug} metroRef={`outdoor:${o.slug}`} />
             </FadeUp>
           ))}
         </ul>

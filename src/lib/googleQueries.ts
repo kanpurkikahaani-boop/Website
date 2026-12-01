@@ -255,7 +255,7 @@ export function newspaperLinks(d: { name: string; group: string }): GoogleItem {
   return make({ name: d.name, type: "newspaper", city, maps: `${d.name} office, ${city}`, images: `${d.name} ${city}`, kind: "search", needsReview: true, note: "Searches for the paper's office in the city." });
 }
 
-/* ── Stay & Live ────────────────────────────────────────────────────────────── */
+/* ── Discover & Stay ────────────────────────────────────────────────────────────── */
 
 /** Sample listings: always the AREA, never the made-up hotel name. */
 export const stayLinks = (s: Stay): GoogleItem => {

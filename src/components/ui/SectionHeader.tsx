@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { T } from "@/i18n/T";
 
 interface Props {
   eyebrow: string;
@@ -9,13 +10,16 @@ interface Props {
   id?: string;
   className?: string;
   as?: "h2" | "h1";
+  /** Translation key prefix: `${tKey}.eyebrow|title|intro` (props are the English fallback; a non-string intro is kept as is). */
+  tKey?: string;
 }
 
 /** Eyebrow → H2 → one-line intro. Used by every section. */
-export function SectionHeader({ eyebrow, title, intro, align = "left", dark, id, className, as: Tag = "h2" }: Props) {
+export function SectionHeader({ eyebrow, title, intro, align = "left", dark, id, className, as: Tag = "h2", tKey }: Props) {
+  const tx = (part: string, fb: React.ReactNode) => (tKey && typeof fb === "string" ? <T k={`${tKey}.${part}`} fallback={fb} /> : fb);
   return (
     <div className={cn("mb-10", align === "center" && "mx-auto text-center", className)}>
-      <p className={cn("eyebrow", dark && "text-accent")}>{eyebrow}</p>
+      <p className={cn("eyebrow", dark && "text-accent")}>{tx("eyebrow", eyebrow)}</p>
       <Tag
         id={id}
         className={cn(
@@ -23,7 +27,7 @@ export function SectionHeader({ eyebrow, title, intro, align = "left", dark, id,
           dark ? "text-white" : "text-primary",
         )}
       >
-        {title}
+        {tx("title", title)}
       </Tag>
       {intro && (
         <p
@@ -33,7 +37,7 @@ export function SectionHeader({ eyebrow, title, intro, align = "left", dark, id,
             dark ? "text-cream/80" : "text-muted",
           )}
         >
-          {intro}
+          {tx("intro", intro)}
         </p>
       )}
     </div>

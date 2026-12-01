@@ -5,7 +5,7 @@
   "scripts": {
     "predev": "node scripts/scan-assets.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/scan-assets.mjs && tsx scripts/images/verify.ts && tsx scripts/seo/faq-coverage.ts --warn-only && tsx scripts/google/coverage.ts",
+    "prebuild": "node scripts/scan-assets.mjs && tsx scripts/images/verify.ts && tsx scripts/seo/faq-coverage.ts --warn-only && tsx scripts/google/coverage.ts && tsx scripts/i18n/check.ts && tsx scripts/events/check.ts",
     "google:coverage": "tsx scripts/google/coverage.ts",
     "google:export": "tsx scripts/google/export.ts",
     "google:place-ids": "tsx scripts/google/resolve-place-ids.ts",
@@ -31,7 +31,9 @@
     "test:images": "tsx scripts/images/test-candidates.ts",
     "images:process": "tsx scripts/images/process.ts",
     "images:report": "tsx scripts/images/report.ts",
-    "outreach:kit": "tsx scripts/outreach/build.ts"
+    "outreach:kit": "tsx scripts/outreach/build.ts",
+    "i18n:check": "tsx scripts/i18n/check.ts",
+    "events:check": "tsx scripts/events/check.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

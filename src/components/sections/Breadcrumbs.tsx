@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd, type Crumb } from "@/lib/seo";
+import { T } from "@/i18n/T";
 
 /** Visible breadcrumb row + BreadcrumbList JSON-LD. Last crumb is the current page. */
 export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
@@ -15,11 +16,11 @@ export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
               <li key={`${c.name}-${i}`} className="inline-flex items-center gap-1.5">
                 {last || !c.href ? (
                   <span aria-current={last ? "page" : undefined} className={last ? "font-semibold text-primary" : "text-muted"}>
-                    {c.name}
+                    {c.tKey ? <T k={c.tKey} fallback={c.name} /> : c.name}
                   </span>
                 ) : (
                   <Link href={c.href} className="text-muted hover:text-primary">
-                    {c.name}
+                    {c.tKey ? <T k={c.tKey} fallback={c.name} /> : c.name}
                   </Link>
                 )}
                 {!last && <ChevronRight size={13} className="text-muted/70" aria-hidden />}

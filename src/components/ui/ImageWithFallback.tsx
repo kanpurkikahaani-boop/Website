@@ -54,7 +54,7 @@ export function ImageWithFallback({ src, alt, label, sublabel, tone, hideLabel, 
         role="img"
         aria-label={alt}
         className={cn(
-          "flex items-end overflow-hidden bg-gradient-to-br p-5 text-left",
+          "flex items-end overflow-hidden bg-gradient-to-br p-5 text-start",
           t,
           fill ? "absolute inset-0 h-full w-full" : "",
           className,

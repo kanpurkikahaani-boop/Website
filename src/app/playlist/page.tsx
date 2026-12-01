@@ -21,10 +21,11 @@ export default function PlaylistPage() {
   return (
     <>
       <PageHero
+        tKey="pages.playlist"
         eyebrow="City Playlist"
         title="City Playlist"
         subtitle="Kanpur's on aux. Hit play — main character energy, Kanpur edition. 🎧"
-        crumbs={[{ name: "City Playlist" }]}
+        crumbs={[{ name: "City Playlist", tKey: "nav.playlist" }]}
       />
       <Section labelledBy="listen-title">
         <div className="mx-auto max-w-3xl">

@@ -9,6 +9,7 @@ for port in 3100 54400; do
   if curl -s -o /dev/null "http://127.0.0.1:$port/"; then echo "Port $port is already in use — stop the old server first." >&2; exit 1; fi
 done
 bash tests/support/setup-db.sh
+node tests/support/make-events-fixture.mjs
 node tests/support/fake-supabase.mjs > /tmp/kkk-fake-supabase.log 2>&1 &
 FAKE=$!
 # `npx next start` spawns a child next-server: stop the whole process group, not just npx.

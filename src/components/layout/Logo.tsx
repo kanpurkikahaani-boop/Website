@@ -41,7 +41,7 @@ export function Logo({ tone = "light", size = 42 }: { tone?: "light" | "dark"; s
   return (
     <Link href="/" className="group inline-flex items-center gap-2.5" aria-label="Kanpur Ki Kahaani — home">
       <LogoMark size={size} decorative={false} />
-      <span
+      <span lang="en" dir="ltr"
         className={cn(
           "font-display text-[19px] font-bold leading-none tracking-tight sm:text-[21px]",
           tone === "light" ? "text-ink" : "text-cream",

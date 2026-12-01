@@ -52,10 +52,11 @@ export default function TeamPage() {
   return (
     <>
       <PageHero
+        tKey="pages.team"
         eyebrow="The Storytellers"
         title="Meet the Team"
         subtitle="Seven people, one city's story — the writers, designers, strategists and storytellers bringing Kanpur and its neighbours to your screen."
-        crumbs={[{ name: "Team" }]}
+        crumbs={[{ name: "Team", tKey: "nav.team" }]}
       />
 
       <section aria-label="About the team" className="bg-bg py-12 md:py-16">

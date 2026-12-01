@@ -9,6 +9,7 @@ import { useCallback, useEffect, useState } from "react";
 import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
 import type { Slide } from "@/data/images";
 import { track } from "@/lib/analytics";
+import { T } from "@/i18n/T";
 import { cn } from "@/lib/utils";
 import { buttonClass } from "@/components/ui/Button";
 
@@ -72,18 +73,20 @@ export function HeroCarousel({ slides }: { slides: Slide[] }) {
           ))}
         </div>
       </div>
-      {/* left-heavy gradient for legibility */}
+      {/* start-heavy gradient for legibility */}
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-r from-dark/90 via-dark/55 to-dark/10" />
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-dark/70 to-transparent" />
 
       <div className="container-site relative flex h-full flex-col justify-center">
         <div className="max-w-2xl">
-          <p className="eyebrow text-accent">Kanpur · Uttar Pradesh · India</p>
+          <p className="eyebrow text-accent">
+            <T k="home.hero.eyebrow" fallback="Kanpur · Uttar Pradesh · India" />
+          </p>
           <h1 className="mt-4 text-[44px] font-bold leading-[1.02] tracking-tight text-white sm:text-[56px] md:text-[68px]">
-            Kanpur Ki Kahaani
+            <T k="home.hero.title" fallback="Kanpur Ki Kahaani" />
           </h1>
           <p className="mt-4 max-w-lg font-display text-lg italic text-cream/85 md:text-2xl">
-            The Stories of the Manchester of the East
+            <T k="home.hero.tagline" fallback="The Stories of the Manchester of the East" />
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
@@ -91,14 +94,14 @@ export function HeroCarousel({ slides }: { slides: Slide[] }) {
               className={buttonClass("primary", "px-7")}
               onClick={() => track("hero_cta_click", { cta: "explore_kanpur" })}
             >
-              Explore Kanpur
+              <T k="home.hero.explore" fallback="Explore Kanpur" />
             </Link>
             <Link
               href="/tourism#planner"
               className={buttonClass("outline-light", "px-7")}
               onClick={() => track("hero_cta_click", { cta: "plan_your_trip" })}
             >
-              Plan Your Trip
+              <T k="home.hero.plan" fallback="Plan Your Trip" />
             </Link>
           </div>
           <p className="mt-10 text-xs uppercase tracking-[0.18em] text-cream/70" aria-live="polite">
@@ -111,7 +114,7 @@ export function HeroCarousel({ slides }: { slides: Slide[] }) {
         type="button"
         onClick={() => embla?.scrollPrev()}
         aria-label="Previous slide"
-        className="absolute left-3 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-dark/30 text-white backdrop-blur transition hover:bg-white hover:text-ink md:inline-flex lg:left-6"
+        className="absolute start-3 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-dark/30 text-white backdrop-blur transition hover:bg-white hover:text-ink md:inline-flex lg:start-6"
       >
         <ChevronLeft aria-hidden />
       </button>
@@ -119,7 +122,7 @@ export function HeroCarousel({ slides }: { slides: Slide[] }) {
         type="button"
         onClick={() => embla?.scrollNext()}
         aria-label="Next slide"
-        className="absolute right-3 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-dark/30 text-white backdrop-blur transition hover:bg-white hover:text-ink md:inline-flex lg:right-6"
+        className="absolute end-3 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-dark/30 text-white backdrop-blur transition hover:bg-white hover:text-ink md:inline-flex lg:end-6"
       >
         <ChevronRight aria-hidden />
       </button>

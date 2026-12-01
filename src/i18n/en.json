@@ -1,0 +1,350 @@
+{
+  "_comment": "Source of truth for every translation key. Add new keys here first, then to hi.json, bho.json and ur.json. {name} placeholders are filled in by the code. Proper names (events, venues, stations, places) stay in their original form.",
+  "common": {
+    "newTab": "opens in a new tab",
+    "close": "Close",
+    "skip": "Skip to content",
+    "open": "Open"
+  },
+  "lang": {
+    "title": "Choose your language",
+    "change": "Change language"
+  },
+  "nav": {
+    "home": "Home",
+    "explore": "Explore",
+    "tourism": "Tourism & Itinerary Planner",
+    "culture": "Culture & History",
+    "celebrations": "Celebrations",
+    "food": "Food & Night Life",
+    "shopping": "Shopping Streets",
+    "outdoor": "Outdoor & Sports",
+    "nearby": "Nearby Cities",
+    "nearbyOverview": "Overview",
+    "live": "Live",
+    "events": "Upcoming Events",
+    "weather": "Weather",
+    "news": "News",
+    "discover": "Discover & Stay",
+    "discoverOverview": "Overview",
+    "accommodation": "Accommodation",
+    "campus": "Campus Life",
+    "metro": "Metro Lines",
+    "blogs": "Blogs",
+    "team": "Team",
+    "playlist": "City Playlist",
+    "playlistAria": "City Playlist on Spotify",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "siteMenu": "Site menu",
+    "mobileNav": "Mobile",
+    "planTrip": "Plan your trip"
+  },
+  "cities": {
+    "kanpur": "Kanpur",
+    "lucknow": "Lucknow",
+    "agra": "Agra",
+    "prayagraj": "Prayagraj",
+    "varanasi": "Varanasi",
+    "ayodhya": "Ayodhya"
+  },
+  "topbar": {
+    "cities": "Kanpur · Lucknow · Agra · Prayagraj · Varanasi · Ayodhya",
+    "follow": "Follow us"
+  },
+  "footer": {
+    "description": "The stories of the Manchester of the East — a curated guide to Kanpur's heritage, food, festivals and everyday life, and the cities around it.",
+    "reach": "How to Reach",
+    "team": "Meet the Team",
+    "newsletter": "Newsletter",
+    "academic": "Created for an academic digital marketing project",
+    "press": "Press & link to us",
+    "faqs": "FAQs",
+    "credits": "Photo credits",
+    "privacy": "Privacy",
+    "login": "Team login"
+  },
+  "google": {
+    "map": "Map",
+    "photos": "Photos",
+    "mapsLarge": "Open in Google Maps ↗",
+    "photosLarge": "See photos on Google ↗",
+    "mapsAria": "Open {name} in Google Maps (new tab)",
+    "photosAria": "See photos of {name} on Google Images (new tab)"
+  },
+  "newsletter": {
+    "eyebrow": "The Kahaani Letter",
+    "title": "Get Kanpur's stories in your inbox",
+    "body": "Hidden gems, food trails, festivals and weekend trips from Kanpur — once a week, no spam.",
+    "emailLabel": "Email address",
+    "subscribe": "Subscribe",
+    "cities": "Which cities interest you?",
+    "consent": "By subscribing you agree to receive emails from Kanpur Ki Kahaani. Unsubscribe anytime.",
+    "privacy": "Privacy notice",
+    "noThanks": "No thanks",
+    "close": "Close newsletter signup",
+    "invalidEmail": "Please enter a valid email address.",
+    "onItsWay": "The next Kahaani letter is on its way.",
+    "back": "Back to the stories"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Kanpur · Uttar Pradesh · India",
+      "title": "Kanpur Ki Kahaani",
+      "tagline": "The Stories of the Manchester of the East",
+      "explore": "Explore Kanpur",
+      "plan": "Plan Your Trip"
+    },
+    "about": { "eyebrow": "About Kanpur", "title": "The Manchester of the East" },
+    "reach": {
+      "eyebrow": "Getting here",
+      "title": "How to Reach Kanpur",
+      "intro": "Sitting on the Delhi–Howrah rail line and two national highways, Kanpur is one of the best-connected cities in Uttar Pradesh."
+    },
+    "map": {
+      "eyebrow": "Location",
+      "title": "Find Kanpur on the Map",
+      "intro": "On the south bank of the Ganga, roughly midway between Agra and Varanasi — the heart of the Uttar Pradesh travel circuit."
+    },
+    "watch": { "eyebrow": "Watch", "title": "Kanpur in Motion", "intro": "Short films on the streets, flavours and stories of the city." },
+    "explore": { "eyebrow": "Start exploring", "title": "Every Corner of the City", "intro": "Six ways into Kanpur — pick a thread and follow the story." },
+    "cities": {
+      "eyebrow": "Nearby cities",
+      "title": "Five Cities, One Journey",
+      "intro": "Weekend trips from Kanpur to Lucknow, Agra, Prayagraj, Varanasi and Ayodhya — each a train ride or highway drive away."
+    },
+    "stories": { "eyebrow": "Stories", "title": "From Our Blogs", "intro": "Journals, food crawls and histories from around the city." }
+  },
+  "pages": {
+    "tourism": {
+      "eyebrow": "Explore",
+      "title": "Tourism in Kanpur",
+      "subtitle": "From ancient ghats to mill-town landmarks, here are the places that tell Kanpur's story — plus a planner to stitch them into your perfect trip."
+    },
+    "culture": {
+      "eyebrow": "Explore",
+      "title": "Culture & History",
+      "subtitle": "Two millennia of stories live here — ancient mounds, sacred ghats, a siege that shook an empire, and the mills that clothed one."
+    },
+    "celebrations": {
+      "eyebrow": "Explore",
+      "title": "Celebrations",
+      "subtitle": "Kanpur celebrates loudly and lovingly — rivers of lamps, clouds of colour, and bazaars that stay awake all night."
+    },
+    "food": {
+      "eyebrow": "Explore",
+      "title": "Food & Night Life",
+      "subtitle": "Kanpur eats well — from handi biryani at midnight carts to slow coffee in mill-town cafes and rooftop evenings."
+    },
+    "shopping": {
+      "eyebrow": "Explore",
+      "title": "Shopping Streets",
+      "subtitle": "Kanpur shops like it lives — with gusto. Leather from Jajmau, bangles from Gumti, and bargains everywhere in between."
+    },
+    "outdoor": {
+      "eyebrow": "Explore",
+      "title": "Outdoor & Sports",
+      "subtitle": "River mornings, forest trails and roaring cricket stands — Kanpur's outdoors has a pace for everyone."
+    },
+    "nearby": {
+      "eyebrow": "Nearby Cities",
+      "title": "Beyond Kanpur",
+      "subtitle": "Kanpur sits at the heart of Uttar Pradesh's great travel circuit. Five legendary cities are a train ride or a highway drive away."
+    },
+    "events": {
+      "eyebrow": "Live",
+      "title": "Upcoming Events",
+      "subtitle": "Concerts, comedy, workshops and festivals in Kanpur and its neighbours. Filter by city, genre and date, then book in a tap."
+    },
+    "weather": { "eyebrow": "Live", "title": "Kanpur Weather", "subtitle": "Live conditions on the banks of the Ganga, refreshed from the Open-Meteo service." },
+    "news": {
+      "eyebrow": "Live",
+      "title": "Kanpur News",
+      "subtitle": "Headlines and happenings from across the city and its neighbours, gathered every morning from the newspapers we trust."
+    },
+    "discover": {
+      "eyebrow": "Discover & Stay",
+      "title": "Discover & Stay",
+      "subtitle": "Find a place to stay, settle in as a student and get around by metro: the practical side of Kanpur."
+    },
+    "accommodation": {
+      "eyebrow": "Discover & Stay",
+      "title": "Accommodation",
+      "subtitle": "Sleep easy — from heritage havelis in Civil Lines to homestays by the ghats of Bithoor."
+    },
+    "campus": {
+      "eyebrow": "Discover & Stay",
+      "title": "Campus Life",
+      "subtitle": "Kanpur teaches as well as it trades — home to IIT Kanpur and a constellation of colleges that keep the city young."
+    },
+    "metro": {
+      "eyebrow": "Discover & Stay",
+      "title": "Kanpur Metro Lines",
+      "subtitle": "A traveller's guide to the Kanpur Metro: the map, timings, tickets and what to see near every station."
+    },
+    "blogs": { "eyebrow": "Stories", "title": "From Our Blogs", "subtitle": "Travel journals and deep-dives from writers who love this city" },
+    "team": {
+      "eyebrow": "The Storytellers",
+      "title": "Meet the Team",
+      "subtitle": "Seven people, one city's story — the writers, designers, strategists and storytellers bringing Kanpur and its neighbours to your screen."
+    },
+    "playlist": { "eyebrow": "City Playlist", "title": "City Playlist", "subtitle": "Kanpur's on aux. Hit play — main character energy, Kanpur edition. 🎧" }
+  },
+  "events": {
+    "section": {
+      "eyebrow": "What's on",
+      "title": "Find an Event",
+      "intro": "Every listing links to its booking page. Prices and times are from the ticketing sites; always confirm before you go."
+    },
+    "bmsSection": { "eyebrow": "More on BookMyShow", "title": "Browse by City", "intro": "BookMyShow keeps these city pages current: tap a city to see everything on today." },
+    "disclaimer": "Listings from BookMyShow and District by Zomato. Kanpur Ki Kahaani isn't affiliated with either and earns nothing from bookings.",
+    "seeWhatsOn": "See what's on in {city}",
+    "filters": { "city": "City", "genre": "Genre", "when": "When", "allCities": "All Cities", "allGenres": "All Genres" },
+    "when": { "all": "All dates", "weekend": "This Weekend", "week": "This Week", "month": "This Month" },
+    "genres": {
+      "movies": "Movies",
+      "music": "Music & Concerts",
+      "comedy": "Comedy",
+      "dance": "Dance Shows",
+      "theatre": "Theatre & Plays",
+      "poetry": "Poetry & Storytelling",
+      "workshops": "Workshops",
+      "kids": "Kids & Family",
+      "spiritual": "Spiritual & Cultural",
+      "sports": "Sports",
+      "exhibitions": "Exhibitions",
+      "food-nightlife": "Food & Nightlife"
+    },
+    "count_one": "{count} event",
+    "count_other": "{count} events",
+    "countIn_one": "{count} event in {filters}",
+    "countIn_other": "{count} events in {filters}",
+    "reset": "Reset filters",
+    "empty": {
+      "title": "Nothing matches these filters yet",
+      "body": "Try another city, genre or date, or browse everything that's on directly on BookMyShow or District."
+    },
+    "bookBms": "Book on BookMyShow",
+    "bookDistrict": "Book on District",
+    "browseBms": "Browse on BookMyShow",
+    "browseDistrict": "Browse on District",
+    "free": "Free entry",
+    "from": "From {price}",
+    "offers_one": "{count} offer",
+    "offers_other": "{count} offers",
+    "offersNote": "Offers change often. Confirm on the booking site.",
+    "offerCode": "Code",
+    "validTill": "valid till {date}",
+    "platforms": { "both": "Both" },
+    "posterAlt": "Poster for {title}",
+    "language": "Language",
+    "lastVerified": "Listing last checked on {date}.",
+    "sample": "Sample"
+  },
+  "discover": {
+    "section": { "eyebrow": "Start here", "title": "Plan Your Stay" },
+    "cards": {
+      "accommodation": "Sample stays by budget across Kanpur and the nearby cities, with booking-site searches.",
+      "campus": "IIT Kanpur, CSJMU, HBTU and more, plus practical tips for students new to the city.",
+      "metro": "A downloadable map, timings, tickets and what to see near every Kanpur Metro station."
+    }
+  },
+  "metro": {
+    "chip": { "nearest": "Nearest metro" },
+    "lines": { "orange": "Orange Line", "blue": "Blue Line" },
+    "lineRoute": { "orange": "IIT Kanpur → Naubasta", "blue": "Agriculture University (CSA) → Barra-8" },
+    "lineNote": {
+      "orange": "Running from IIT Kanpur to Kanpur Central. The Kanpur Central–Naubasta section had its safety inspection in mid-2026 but is not yet on the official network map (checked {date}).",
+      "blue": "Under construction, with 8 stations planned. We show only the station names we could verify; the other two will be added once confirmed."
+    },
+    "status": { "operational": "Operational", "coming-soon": "Coming soon" },
+    "stationCount": "{count} stations",
+    "interchange": "Interchange",
+    "nearbyTitle": "Places to visit nearby",
+    "noNearby": "None of the places in our guides is close to this station yet.",
+    "tipLabel": "Tip",
+    "walk": "~{min} min walk",
+    "auto": "~{km} km by auto",
+    "seeOn": "see on {page}",
+    "lastChecked": "Last checked against the official UP Metro website on {date}.",
+    "how": {
+      "eyebrow": "How it works",
+      "title": "Riding the Kanpur Metro",
+      "intro": "Today the Orange Line runs from IIT Kanpur to Kanpur Central, through the heart of the city. Moti Jheel to IIT Kanpur takes about {min} minutes. The rest of the Orange Line and the new Blue Line are being built."
+    },
+    "facts": {
+      "timingsTitle": "Timings",
+      "timings": "First train {first}, last train {last}. At peak times trains run about every {headway} minutes.",
+      "faresTitle": "Fares",
+      "fares": "Fares depend on distance and start at ₹{min}. Check the exact fare in the official journey planner.",
+      "ticketsTitle": "Tickets",
+      "tickets": "QR paper tickets from station counters and ticket machines, or QR tickets in the official app. A ticket is valid for the whole day from the station where you bought it.",
+      "cardTitle": "GoSmart card",
+      "card": "The GoSmart card (a National Common Mobility Card from SBI) costs ₹{price} and gives {pct}% off every journey. See the official site for how to get one.",
+      "appTitle": "Official app",
+      "app": "The official \"{app}\" app has the route map and timings, and sells QR tickets.",
+      "statusTitle": "What's open",
+      "status": "Open: IIT Kanpur to Kanpur Central (14 stations). Coming soon: Kanpur Central to Naubasta, and the Blue Line."
+    },
+    "map": {
+      "eyebrow": "Map",
+      "heading": "Kanpur Metro Map",
+      "title": "Kanpur Metro",
+      "subtitle": "Schematic map · Orange Line and Blue Line",
+      "legendOperational": "Orange Line – running",
+      "legendBlue": "Blue Line – under construction",
+      "legendInterchange": "Interchange",
+      "moreStations": "+2 more stations (names to be confirmed)",
+      "note": "Schematic map for travellers. Refer to the official UP Metro map for exact details.",
+      "download": "Download Metro Map",
+      "pdf": "PDF (print)"
+    },
+    "routes": {
+      "eyebrow": "Suggested routes",
+      "title": "Three Easy Rides",
+      "intro": "Short trips that link the station, the bazaars and the campuses. Each stop lists what to see nearby.",
+      "arriving-by-train": { "title": "Arriving by train: Kanpur Central → city centre", "intro": "From the railway station to the old city centre in three stops." },
+      "heritage-markets": { "title": "Heritage & markets: Kanpur Central ↔ Moti Jheel", "intro": "Bazaars, famous sweets and a lakeside walk along the underground section." },
+      "campus-north": { "title": "Campus & north Kanpur: IIT Kanpur ↔ Gurudev Chauraha", "intro": "The elevated northern stretch past the universities." }
+    },
+    "see": {
+      "kanpur-central": "Arrive by train; the metro station is next to the railway station.",
+      "nayaganj": "Old wholesale bazaars in narrow, busy lanes.",
+      "bada-chauraha": "Thaggu Ke Laddu, the Bada Chauraha markets, and Phool Bagh and the museum a short auto ride along Mall Road.",
+      "naveen-market": "Clothes, footwear and wedding shopping in Naveen Market.",
+      "chunniganj": "Arya Nagar's evening chaat lane and market, a short auto ride away.",
+      "moti-jheel": "The lake and its promenade, Kanpur's favourite walk.",
+      "iit-kanpur": "IIT Kanpur's campus.",
+      "kalyanpur": "Kalyanpur's local markets.",
+      "spm-hospital": "A quick stop between Kalyanpur and the university.",
+      "vishwavidyalaya": "CSJM University's campus.",
+      "gurudev-chauraha": "A busy junction for north Kanpur's neighbourhoods."
+    },
+    "stations": {
+      "eyebrow": "Station by station",
+      "title": "Every Station, and What's Near It",
+      "intro": "Open a station to see the places from our guides that are close by, with rough walking or auto distances."
+    },
+    "tips": {
+      "iit-kanpur": "The northern end of the line. If you plan to visit IIT Kanpur, check the institute's visitor rules first.",
+      "kalyanpur": "A handy stop for Kalyanpur's markets and the neighbourhoods around them.",
+      "vishwavidyalaya": "The closest stop for CSJM University; busiest at the start and end of the college day.",
+      "gurudev-chauraha": "A busy road junction: shared autos and e-rickshaws wait outside for the nearby neighbourhoods.",
+      "rawatpur": "Change here for the Blue Line once it opens. Rawatpur railway station is close by.",
+      "llr-hospital": "Serves LLR (Hallett) Hospital and GSVM Medical College; expect crowds in the morning.",
+      "moti-jheel": "The lakeside lawns are a short walk away, at their best at sunrise and in the evening.",
+      "naveen-market": "Get off here for Naveen Market's clothes and footwear shops; the market is busiest in the evening.",
+      "bada-chauraha": "The old city centre. Walk to Thaggu Ke Laddu, or take an auto along Mall Road to Phool Bagh and the museum.",
+      "nayaganj": "The lanes around Nayaganj's wholesale markets are narrow and crowded, so keep your bags close.",
+      "kanpur-central": "Next to Kanpur Central railway station. Leave extra time for security checks if you have luggage.",
+      "jhakarkati": "Will serve Jhakarkati, Kanpur's main bus terminal, when this section opens.",
+      "baradevi": "Will serve the Baradevi temple area when this section opens.",
+      "naubasta": "The southern end of the Orange Line, once the Kanpur Central–Naubasta section opens."
+    },
+    "official": {
+      "title": "Book Tickets & Plan Your Journey",
+      "body": "Fares, the journey planner and service updates are on the official UP Metro (UPMRC) website. You can also buy QR tickets in the official \"{app}\" app. Kanpur Metro helpline: {phone}.",
+      "cta": "Book tickets / plan journey on the official UP Metro website"
+    }
+  }
+}

@@ -14,7 +14,7 @@ export function PhotoCreditBadge({ imageKey, className }: { imageKey: string; cl
   if (!p) return null;
   const text = `${p.representative ? "Representative image. " : ""}${p.credit}`;
   return (
-    <span className={cn("absolute right-2 top-2 z-20", className)}>
+    <span className={cn("absolute end-2 top-2 z-20", className)}>
       <button
         type="button"
         aria-describedby={id}
@@ -26,7 +26,7 @@ export function PhotoCreditBadge({ imageKey, className }: { imageKey: string; cl
       <span
         id={id}
         role="tooltip"
-        className="pointer-events-none absolute right-0 top-7 w-max max-w-[240px] rounded-md bg-dark px-2.5 py-1.5 text-[11px] leading-snug text-cream opacity-0 shadow transition-opacity peer-hover:opacity-100 peer-focus-visible:opacity-100"
+        className="pointer-events-none absolute end-0 top-7 w-max max-w-[240px] rounded-md bg-dark px-2.5 py-1.5 text-[11px] leading-snug text-cream opacity-0 shadow transition-opacity peer-hover:opacity-100 peer-focus-visible:opacity-100"
       >
         {text}
       </span>

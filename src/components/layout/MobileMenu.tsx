@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { ChevronDown, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useI18n } from "@/i18n/LanguageProvider";
 import { blogsLink, navGroups, groupFor, playlistLink, teamLink } from "@/data/nav";
 import { SpotifyIcon } from "@/components/ui/BrandIcons";
 import { cn } from "@/lib/utils";
 
 export function MobileMenu({ open, onClose, pathname }: { open: boolean; onClose: () => void; pathname: string }) {
+  const { t } = useI18n();
   const [expanded, setExpanded] = useState<string | null>(() => groupFor(pathname)?.label ?? null);
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -51,10 +53,10 @@ export function MobileMenu({ open, onClose, pathname }: { open: boolean; onClose
         id="mobile-menu"
         role="dialog"
         aria-modal="true"
-        aria-label="Site menu"
+        aria-label={t("nav.siteMenu")}
         className={cn(
-          "absolute right-0 top-0 flex h-full w-[86%] max-w-sm flex-col overflow-y-auto bg-bg shadow-2xl transition-transform duration-300 ease-out",
-          open ? "translate-x-0" : "translate-x-full",
+          "absolute end-0 top-0 flex h-full w-[86%] max-w-sm flex-col overflow-y-auto bg-bg shadow-2xl transition-transform duration-300 ease-out",
+          open ? "translate-x-0" : "translate-x-full rtl:-translate-x-full",
         )}
       >
         <div className="flex h-[72px] items-center justify-between border-b border-border px-5">
@@ -65,13 +67,13 @@ export function MobileMenu({ open, onClose, pathname }: { open: boolean; onClose
             ref={closeRef}
             type="button"
             onClick={onClose}
-            aria-label="Close menu"
+            aria-label={t("nav.closeMenu")}
             className="inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-primary-soft"
           >
             <X size={22} aria-hidden />
           </button>
         </div>
-        <nav aria-label="Mobile" className="flex-1 px-3 py-4">
+        <nav aria-label={t("nav.mobileNav")} className="flex-1 px-3 py-4">
           <Link
             href="/"
             className={cn(
@@ -79,11 +81,11 @@ export function MobileMenu({ open, onClose, pathname }: { open: boolean; onClose
               pathname === "/" ? "bg-primary-soft text-primary" : "text-ink",
             )}
           >
-            Home
+            {t("nav.home")}
           </Link>
           {navGroups.map((g) => {
             const isExp = expanded === g.label;
-            const pid = `m-${g.label.replace(/\W+/g, "-")}`;
+            const pid = `m-${g.id}`;
             return (
               <div key={g.label} className="border-b border-border/70 last:border-0">
                 <button
@@ -92,14 +94,14 @@ export function MobileMenu({ open, onClose, pathname }: { open: boolean; onClose
                   aria-controls={pid}
                   onClick={() => setExpanded(isExp ? null : g.label)}
                   className={cn(
-                    "flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-base font-semibold",
+                    "flex w-full items-center justify-between rounded-xl px-4 py-3 text-start text-base font-semibold",
                     groupFor(pathname)?.label === g.label ? "text-primary" : "text-ink",
                   )}
                 >
-                  {g.label}
+                  {t(g.key, undefined, g.label)}
                   <ChevronDown size={18} aria-hidden className={cn("transition-transform", isExp && "rotate-180")} />
                 </button>
-                <ul id={pid} hidden={!isExp} className="pb-2 pl-3">
+                <ul id={pid} hidden={!isExp} className="pb-2 ps-3">
                   {g.items.map((i) => (
                     <li key={i.href}>
                       <Link
@@ -110,7 +112,7 @@ export function MobileMenu({ open, onClose, pathname }: { open: boolean; onClose
                           pathname === i.href ? "bg-primary-soft font-semibold text-primary" : "text-muted hover:text-primary",
                         )}
                       >
-                        {i.label}
+                        {t(i.key, undefined, i.label)}
                       </Link>
                     </li>
                   ))}
@@ -126,7 +128,7 @@ export function MobileMenu({ open, onClose, pathname }: { open: boolean; onClose
               pathname.startsWith("/blogs") ? "bg-primary-soft text-primary" : "text-ink",
             )}
           >
-            {blogsLink.label}
+            {t(blogsLink.key, undefined, blogsLink.label)}
           </Link>
           <Link
             href={teamLink.href}
@@ -136,7 +138,7 @@ export function MobileMenu({ open, onClose, pathname }: { open: boolean; onClose
               pathname === teamLink.href ? "bg-primary-soft text-primary" : "text-ink",
             )}
           >
-            {teamLink.label}
+            {t(teamLink.key, undefined, teamLink.label)}
           </Link>
           <Link
             href={playlistLink.href}
@@ -147,12 +149,12 @@ export function MobileMenu({ open, onClose, pathname }: { open: boolean; onClose
             )}
           >
             <SpotifyIcon size={20} className="text-[#1DB954]" />
-            {playlistLink.label}
+            {t(playlistLink.key, undefined, playlistLink.label)}
           </Link>
         </nav>
         <div className="border-t border-border p-5">
           <Link href="/tourism#planner" className="block rounded-full bg-primary py-3 text-center text-sm font-semibold text-white">
-            Plan your trip
+            {t("nav.planTrip")}
           </Link>
         </div>
       </div>

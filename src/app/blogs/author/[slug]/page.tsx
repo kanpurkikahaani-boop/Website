@@ -40,7 +40,7 @@ export default async function AuthorPage({ params }: PageProps<"/blogs/author/[s
     <>
       <Breadcrumbs crumbs={[{ name: "Home", href: "/" }, { name: "Blogs", href: "/blogs" }, { name: author.name }]} />
       <section className="bg-dark">
-        <div className="container-site flex flex-col items-center gap-5 py-14 text-center md:flex-row md:text-left">
+        <div className="container-site flex flex-col items-center gap-5 py-14 text-center md:flex-row md:text-start">
           <AuthorAvatar author={author} name={author.name} size={96} />
           <div>
             <p className="eyebrow text-accent">{author.title?.replace(/, Kanpur Ki Kahaani$/, "") || "Writer"}</p>

@@ -129,7 +129,7 @@ export default async function PressPage() {
         {posts.length > 0 && (
           <div className="mt-10">
             <h3 className="font-display text-xl font-bold text-primary">Latest stories</h3>
-            <ul className="mt-3 list-disc space-y-1.5 pl-5">
+            <ul className="mt-3 list-disc space-y-1.5 ps-5">
               {posts.slice(0, 5).map((p) => (
                 <li key={p.slug}>
                   <Link href={`/blogs/${p.slug}`} className="font-semibold text-primary underline">{p.title}</Link>
@@ -151,7 +151,7 @@ export default async function PressPage() {
                 <Download size={15} aria-hidden /> Logo (PNG, 512 × 512)
               </a>
             </div>
-            <ul className="mt-5 list-disc space-y-1.5 pl-5 text-[15px]">
+            <ul className="mt-5 list-disc space-y-1.5 ps-5 text-[15px]">
               <li>Use the logo and badges as they are — don&apos;t recolour, stretch or crop them.</li>
               <li>Link them to {absoluteUrl("/").replace(/\/$/, "")} (or the page you&apos;re mentioning).</li>
               <li>Photos on the site aren&apos;t covered here: ask us before reusing any photo. Our data tables (e.g. <Link href={DISTANCES_PATH} className="text-primary underline">distances</Link>) are CC BY 4.0.</li>

@@ -45,7 +45,7 @@ export function LiteYouTube({ id, title }: { id: string; title: string }) {
       )}
       <span className="absolute inset-0 flex items-center justify-center">
         <span className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-white shadow-xl transition group-hover:scale-110">
-          <Play size={26} fill="currentColor" aria-hidden className="ml-1" />
+          <Play size={26} fill="currentColor" aria-hidden className="ms-1" />
         </span>
       </span>
     </>

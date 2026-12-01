@@ -90,10 +90,10 @@ export function collect(): Row[] {
   for (const s of CITY_SLUGS) add(`/news/${s}`, "City header", newsCityLinks(s));
   for (const d of directoryCandidates) add("/news", "Newspaper directory", newspaperLinks(d));
 
-  // Stay & Live
-  for (const s of stays) add("/accommodation", "Stays (area)", stayLinks(s));
-  for (const i of institutions) add("/campus", "Institutions", institutionLinks(i));
-  for (const t of studentTips) add("/campus", "Student tips", tipLinks(t));
+  // Discover & Stay
+  for (const s of stays) add("/discover-stay/accommodation", "Stays (area)", stayLinks(s));
+  for (const i of institutions) add("/discover-stay/campus", "Institutions", institutionLinks(i));
+  for (const t of studentTips) add("/discover-stay/campus", "Student tips", tipLinks(t));
 
   // Blog (source file of the published Navaratri post; other posts are built at render time)
   const post = navaratriPost as unknown as { slug: string; city: string | null; planVisit?: { label: string; mapsQuery?: string; imagesQuery?: string }[]; glossary?: { term: string; mapsQuery?: string; imagesQuery?: string }[] };

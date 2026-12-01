@@ -54,7 +54,7 @@ export function NewsletterBand() {
           </label>
           <div className="flex flex-col gap-3 sm:flex-row">
             <div className="relative flex-1">
-              <Mail size={18} aria-hidden className="absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
+              <Mail size={18} aria-hidden className="absolute start-4 top-1/2 -translate-y-1/2 text-muted" />
               <input
                 id="newsletter-email"
                 type="email"
@@ -65,7 +65,7 @@ export function NewsletterBand() {
                 onChange={(e) => setEmail(e.target.value)}
                 aria-invalid={!!error}
                 aria-describedby={error ? "newsletter-error" : undefined}
-                className="h-12 w-full rounded-full border-0 bg-white pl-11 pr-4 text-[15px] text-ink placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-coral"
+                className="h-12 w-full rounded-full border-0 bg-white ps-11 pe-4 text-[15px] text-ink placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-coral"
               />
             </div>
             <button
@@ -77,10 +77,10 @@ export function NewsletterBand() {
             </button>
           </div>
           <Honeypot value={website} onChange={setWebsite} id="newsletter-website" />
-          <p id="newsletter-error" role="alert" className="mt-2 min-h-5 pl-4 text-sm text-[#ffd9d2]">
+          <p id="newsletter-error" role="alert" className="mt-2 min-h-5 ps-4 text-sm text-[#ffd9d2]">
             {error}
           </p>
-          <p className="pl-4 text-xs text-cream/75">
+          <p className="ps-4 text-xs text-cream/75">
             By subscribing you agree to receive emails from Kanpur Ki Kahaani. Unsubscribe anytime.{" "}
             <Link href="/privacy" className="underline hover:text-white">
               Privacy
@@ -96,7 +96,7 @@ export function NewsletterBand() {
 /** Off-screen field that only bots fill in. Hidden from people and screen readers. */
 export function Honeypot({ value, onChange, id }: { value: string; onChange: (v: string) => void; id: string }) {
   return (
-    <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+    <div aria-hidden="true" className="absolute -start-[9999px] h-px w-px overflow-hidden">
       <label htmlFor={id}>Leave this field empty</label>
       <input id={id} name="website" type="text" tabIndex={-1} autoComplete="off" value={value} onChange={(e) => onChange(e.target.value)} />
     </div>

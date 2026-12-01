@@ -5,6 +5,7 @@ import { TagChip } from "./TagChip";
 import { cn } from "@/lib/utils";
 import { GoogleLinks } from "@/components/GoogleLinks";
 import type { GoogleItem } from "@/lib/googleQueries";
+import { MetroChip } from "@/components/metro/MetroChip";
 
 export interface ImageCardProps {
   image: string;
@@ -23,6 +24,10 @@ export interface ImageCardProps {
   footer?: React.ReactNode;
   /** Google "Map" + "Photos" buttons (v9), shown in the footer outside the card's own link. */
   google?: GoogleItem;
+  /** id on the card (so other pages can link straight to it) */
+  anchorId?: string;
+  /** Metro guide reference ("places:moti-jheel") → "Nearest metro" chip when the guide matches it. */
+  metroRef?: string;
   headingLevel?: "h2" | "h3";
   sizes?: string;
   priority?: boolean;
@@ -53,10 +58,14 @@ export function ImageCard({
   priority,
   className,
   onClick,
+  anchorId,
+  metroRef,
 }: ImageCardProps) {
   return (
     <article
+      id={anchorId}
       className={cn(
+        anchorId && "scroll-mt-28",
         "group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-18px_rgba(60,30,20,0.35)]",
         className,
       )}
@@ -87,7 +96,7 @@ export function ImageCard({
             title
           )}
           {hindi && (
-            <span lang="hi" className="ml-2 font-deva text-base font-medium text-primary">
+            <span lang="hi" className="ms-2 font-deva text-base font-medium text-primary">
               {hindi}
             </span>
           )}
@@ -102,6 +111,7 @@ export function ImageCard({
             ))}
           </ul>
         )}
+        {metroRef && <MetroChip refId={metroRef} className="mt-3" />}
         {google && <GoogleLinks item={google} className="mt-auto pt-4" />}
         {footer && <div className={cn("relative z-10 pt-4", !google && "mt-auto")}>{footer}</div>}
       </div>

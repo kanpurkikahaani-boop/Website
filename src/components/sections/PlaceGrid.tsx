@@ -78,6 +78,7 @@ function PlaceGridView({ places, cityLabel, filter, onChange }: Props & { filter
                 description={p.description}
                 chips={[p.area, p.duration]}
                 google={placeLinks(p)}
+                metroRef={`places:${p.slug}`}
               />
             </motion.li>
           ))}

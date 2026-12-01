@@ -23,10 +23,11 @@ export default function TourismPage() {
   return (
     <>
       <PageHero
+        tKey="pages.tourism"
         eyebrow="Explore"
         title="Tourism in Kanpur"
         subtitle="From ancient ghats to mill-town landmarks, here are the places that tell Kanpur's story — plus a planner to stitch them into your perfect trip."
-        crumbs={[{ name: "Explore", href: "/tourism" }, { name: "Tourism & Itinerary Planner" }]}
+        crumbs={[{ name: "Explore", href: "/tourism", tKey: "nav.explore" }, { name: "Tourism & Itinerary Planner", tKey: "nav.tourism" }]}
       />
       <Section labelledBy="sights-title">
         <SectionHeader

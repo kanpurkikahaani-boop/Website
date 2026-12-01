@@ -57,10 +57,11 @@ export default async function BlogsPage({ searchParams }: PageProps<"/blogs">) {
   return (
     <>
       <PageHero
+        tKey="pages.blogs"
         eyebrow="Stories"
         title="From Our Blogs"
         subtitle="Travel journals and deep-dives from writers who love this city"
-        crumbs={[{ name: "Blogs" }]}
+        crumbs={[{ name: "Blogs", tKey: "nav.blogs" }]}
       />
       {/* Empty mount point: the admin's "+ New post" button is added here in the browser, for the admin only. */}
       <div id="admin-slot-blogs" className="container-site empty:hidden" />
@@ -96,8 +97,8 @@ export default async function BlogsPage({ searchParams }: PageProps<"/blogs">) {
             {tag && <input type="hidden" name="tag" value={tag} />}
             <label htmlFor="blog-q" className="sr-only">Search stories</label>
             <div className="relative flex-1">
-              <Search size={16} aria-hidden className="absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
-              <input id="blog-q" name="q" defaultValue={q} placeholder="Search stories" className="h-11 w-full rounded-full border border-border bg-bg pl-10 pr-4 text-sm text-ink focus:border-primary focus:outline-none" />
+              <Search size={16} aria-hidden className="absolute start-4 top-1/2 -translate-y-1/2 text-muted" />
+              <input id="blog-q" name="q" defaultValue={q} placeholder="Search stories" className="h-11 w-full rounded-full border border-border bg-bg ps-10 pe-4 text-sm text-ink focus:border-primary focus:outline-none" />
             </div>
             <button className="rounded-full bg-primary px-5 text-sm font-semibold text-white hover:bg-primary-hover">Search</button>
           </form>
@@ -198,7 +199,7 @@ function EmptyBlog() {
         Our first stories are on their way — subscribe to get them first
       </h3>
       <p className="mt-3">Travel journals, food trails and deep-dives on Kanpur and its neighbours, written by people who love the city.</p>
-      <div className="text-left">
+      <div className="text-start">
         <InlineSignup title="Be the first to read them" />
       </div>
       <p className="text-sm">

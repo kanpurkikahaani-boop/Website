@@ -149,7 +149,7 @@ export function TeamCard({ member, hasPhoto, index }: { member: TeamMember; hasP
             ))}
             {textLinks.map((l) =>
               l.kind === "text" ? (
-                <Link key={l.href} href={l.href} className="ml-1 rounded text-sm font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral">
+                <Link key={l.href} href={l.href} className="ms-1 rounded text-sm font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral">
                   {l.label} →
                 </Link>
               ) : null,

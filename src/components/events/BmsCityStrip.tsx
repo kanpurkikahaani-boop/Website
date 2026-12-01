@@ -6,6 +6,7 @@ import { track } from "@/lib/analytics";
 import { CITY_LABELS, NEWS_CITIES } from "@/lib/news/taxonomy";
 import { GoogleLinks } from "@/components/GoogleLinks";
 import { cityLinks } from "@/lib/googleQueries";
+import { T } from "@/i18n/T";
 
 /** Six always-current BookMyShow city pages (BookMyShow maintains them; we only link out). */
 export function BmsCityStrip() {
@@ -18,8 +19,8 @@ export function BmsCityStrip() {
           </span>
           <div className="min-w-0 flex-1">
             <p className="font-display text-lg font-semibold leading-tight text-ink">
-              {CITY_LABELS[c].en}
-              <span lang="hi" className="ml-2 font-deva text-sm font-medium text-primary">
+              <T k={`cities.${c}`} fallback={CITY_LABELS[c].en} />
+              <span lang="hi" className="ms-2 font-deva text-sm font-medium text-primary">
                 {CITY_LABELS[c].hi}
               </span>
             </p>
@@ -30,9 +31,9 @@ export function BmsCityStrip() {
               onClick={() => track("bms_city_click", { city: c })}
               className="group mt-1 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:text-primary-hover"
             >
-              See what&apos;s on in {CITY_LABELS[c].en}
-              <ArrowUpRight size={15} aria-hidden className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              <span className="sr-only"> on BookMyShow (opens in a new tab)</span>
+              <T k="events.seeWhatsOn" vars={{ city: CITY_LABELS[c].en }} fallback={`See what's on in ${CITY_LABELS[c].en}`} />
+              <ArrowUpRight size={15} aria-hidden className="transition-transform group-hover:-translate-y-0.5" />
+              <span className="sr-only"> — BookMyShow (<T k="common.newTab" />)</span>
             </a>
             <GoogleLinks item={cityLinks({ slug: c as never, name: CITY_LABELS[c].en, imagesQuery: `${CITY_LABELS[c].en} events` })} className="mt-2" />
           </div>

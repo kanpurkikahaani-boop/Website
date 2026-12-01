@@ -33,10 +33,11 @@ export default function NearbyPage() {
   return (
     <>
       <PageHero
+        tKey="pages.nearby"
         eyebrow="Nearby Cities"
         title="Beyond Kanpur"
         subtitle="Kanpur sits at the heart of Uttar Pradesh's great travel circuit. Five legendary cities are a train ride or a highway drive away."
-        crumbs={[{ name: "Nearby Cities", href: "/nearby" }, { name: "Overview" }]}
+        crumbs={[{ name: "Nearby Cities", href: "/nearby", tKey: "nav.nearby" }, { name: "Overview", tKey: "nav.nearbyOverview" }]}
       />
 
       <Section labelledBy="hub-title">
@@ -55,7 +56,7 @@ export default function NearbyPage() {
       <Section tone="alt" labelledBy="compare-title">
         <SectionHeader id="compare-title" eyebrow="Compare" title="Which City Next?" intro="Kanpur to Lucknow, Agra, Varanasi, Prayagraj and Ayodhya at a glance." />
         <div className="overflow-x-auto rounded-2xl border border-border bg-surface">
-          <table className="w-full min-w-[760px] text-left text-sm">
+          <table className="w-full min-w-[760px] text-start text-sm">
             <caption className="sr-only">Comparison of nearby cities from Kanpur</caption>
             <thead className="bg-dark text-[11px] uppercase tracking-[0.16em] text-accent">
               <tr>
@@ -73,7 +74,7 @@ export default function NearbyPage() {
                     <Link href={`/cities/${c.slug}`} className="font-display text-base font-semibold text-ink hover:text-primary">
                       {c.name}
                     </Link>
-                    <span lang="hi" className="ml-2 font-deva text-primary">
+                    <span lang="hi" className="ms-2 font-deva text-primary">
                       {c.hindi}
                     </span>
                     <GoogleLinks item={cityLinks(c)} className="mt-2" />
