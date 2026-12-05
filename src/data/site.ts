@@ -30,7 +30,7 @@ export const site = {
   year: 2026,
 } as const;
 
-export type SocialPlatform = "instagram" | "facebook" | "x" | "medium" | "reddit";
+export type SocialPlatform = "instagram" | "facebook" | "x" | "medium" | "reddit" | "substack";
 
 /** Official profiles — single source for the top bar, footer, JSON-LD sameAs and blog follow links. */
 export const socials: { platform: SocialPlatform; label: string; url: string }[] = [
@@ -39,6 +39,7 @@ export const socials: { platform: SocialPlatform; label: string; url: string }[]
   { platform: "x", label: "X", url: "https://x.com/kanpurkikahaani" },
   { platform: "medium", label: "Medium", url: "https://medium.com/@kanpurkikahaani" },
   { platform: "reddit", label: "Reddit", url: "https://www.reddit.com/user/KanpurkiKahaani/" },
+  { platform: "substack", label: "Substack", url: "https://open.substack.com/pub/kanpurkikahaani" },
 ];
 
 /**

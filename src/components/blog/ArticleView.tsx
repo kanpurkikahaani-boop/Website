@@ -155,7 +155,7 @@ export function ArticleView({
           <div className="min-w-0">
             {toc.length > 2 && <MobileToc items={toc} />}
             <div id="article-body" data-link-group="A" className="prose-kkk article-body mt-6 lg:mt-0">
-              <div id="introduction" className="scroll-mt-28" dangerouslySetInnerHTML={{ __html: intro }} />
+              <div id="introduction" className="scroll-mt-32" dangerouslySetInnerHTML={{ __html: intro }} />
               {post.pullQuote && (
                 <blockquote className="pull-quote">
                   <p>&ldquo;{post.pullQuote}&rdquo;</p>
@@ -184,7 +184,7 @@ export function ArticleView({
           </div>
 
           <aside className="hidden lg:block" aria-label="Article tools">
-            <div className="sticky top-24 space-y-6">
+            <div className="sticky top-32 space-y-6">
               {toc.length > 2 && <ArticleToc items={toc} />}
               <PlanVisitCard title={planTitle} items={post.planVisit} city={post.city} />
             </div>

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useId, useLayoutEffect, useRef, useState } from "react";
-import { FacebookIcon, InstagramIcon, MediumIcon, RedditIcon, XIcon } from "@/components/ui/BrandIcons";
+import { FacebookIcon, InstagramIcon, MediumIcon, RedditIcon, SubstackIcon, XIcon } from "@/components/ui/BrandIcons";
 import type { SocialPlatform } from "@/data/site";
 import { portraitAlt, socialLabel, socialUrl, type TeamMember } from "@/data/team";
 import { cn } from "@/lib/utils";
@@ -14,6 +14,7 @@ const ICONS: Record<SocialPlatform, typeof InstagramIcon> = {
   medium: MediumIcon,
   reddit: RedditIcon,
   x: XIcon,
+  substack: SubstackIcon,
 };
 
 const initials = (name: string) =>

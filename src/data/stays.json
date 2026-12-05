@@ -1,0 +1,1519 @@
+{
+  "_readme": "Accommodation page data (Discover & Stay → Accommodation). SAMPLE listings: names are illustrative and prices, ratings and distances approximate; booking buttons open a search for the AREA and dates on each site, never a made-up hotel. Edit freely: pricePerNight in ₹; starRating 1–5; guestRating out of 10; type one of 'types'; amenities from 'amenities'; unavailableDates are booked NIGHTS (inclusive, YYYY-MM-DD) — a stay only shows when every night of the search is free; offer: null or {text, validTill}; bookingLinks: optional direct listing URLs {booking, makemytrip, airbnb} that replace the generic search. photos: image keys from src/data/photos.json (photos of the AREA, not the property). metro: null where the city has no metro or none is near. currentOffers: the strip at the top; each hides itself after validTill. They are curated pointers, not live prices.",
+  "types": [
+    "Hotel Room",
+    "Service Apartment",
+    "Villa",
+    "Resort",
+    "Lodge",
+    "Homestay",
+    "Guest House",
+    "Hostel"
+  ],
+  "amenities": {
+    "wifi": "Free Wi-Fi",
+    "ac": "Air conditioning",
+    "parking": "Parking",
+    "breakfast": "Breakfast",
+    "pool": "Pool",
+    "gym": "Gym",
+    "restaurant": "Restaurant",
+    "spa": "Spa",
+    "kitchen": "Kitchen",
+    "laundry": "Laundry",
+    "river-view": "River view",
+    "family": "Family rooms",
+    "shuttle": "Temple shuttle"
+  },
+  "citiesWithMetro": [
+    "kanpur",
+    "lucknow",
+    "agra"
+  ],
+  "currentOffers": [
+    {
+      "id": "booking-deals",
+      "partner": "Booking.com",
+      "title": "Deals for the season",
+      "details": "Booking.com's deals page lists discounted stays across Uttar Pradesh; Genius members often see extra savings.",
+      "validTill": "2027-03-31",
+      "url": "https://www.booking.com/dealspage.html"
+    },
+    {
+      "id": "mmt-bank",
+      "partner": "MakeMyTrip",
+      "title": "Bank card discounts",
+      "details": "MakeMyTrip regularly runs instant discounts on hotels with selected bank cards; check the offers page for current banks and codes.",
+      "validTill": "2027-03-31",
+      "url": "https://www.makemytrip.com/offers/"
+    },
+    {
+      "id": "long-stay",
+      "partner": "Airbnb",
+      "title": "Weekly and monthly stays",
+      "details": "Many Airbnb hosts set lower prices for stays of 7 nights or more; the discount shows in the price breakdown.",
+      "validTill": "2027-06-30",
+      "url": "https://www.airbnb.co.in/s/Lucknow/homes"
+    },
+    {
+      "id": "wedding-season",
+      "partner": "Booking.com",
+      "title": "Wedding-season planning",
+      "details": "Winter wedding dates fill up fast in Kanpur and Lucknow: compare free-cancellation rates early.",
+      "validTill": "2027-02-28",
+      "url": "https://www.booking.com/searchresults.html?ss=Kanpur"
+    },
+    {
+      "id": "magh-mela",
+      "partner": "MakeMyTrip",
+      "title": "Magh Mela 2027, Prayagraj",
+      "details": "Tent camps and hotels near the Sangam sell out for the Mela; book early and check the camp's dates.",
+      "validTill": "2027-02-28",
+      "url": "https://www.makemytrip.com/hotels/prayagraj_allahabad/best-hotels-in-prayagraj_allahabad.html"
+    }
+  ],
+  "stays": [
+    {
+      "id": "kanpur-civil-lines-haveli",
+      "name": "Civil Lines Heritage Haveli",
+      "city": "kanpur",
+      "type": "Villa",
+      "area": "Civil Lines",
+      "description": "Restored colonial bungalow with lawns, a library bar and suites with four-poster beds.",
+      "pricePerNight": 9500,
+      "starRating": 5,
+      "guestRating": 9.1,
+      "reviewCount": 212,
+      "photos": [
+        "/images/kanpur/phool-bagh.jpg",
+        "/images/kanpur/nana-rao-park.jpg",
+        "/images/kanpur/hero-memorial-church.jpg"
+      ],
+      "metro": {
+        "station": "Bada Chauraha",
+        "line": "Orange Line",
+        "distanceKm": 2.5
+      },
+      "airport": {
+        "name": "Kanpur Airport, Chakeri (KNU)",
+        "distanceKm": 11
+      },
+      "railwayStation": {
+        "name": "Kanpur Central (CNB)",
+        "distanceKm": 3
+      },
+      "distanceFromCentreKm": 2,
+      "mapQuery": "Civil Lines, Kanpur, Uttar Pradesh",
+      "amenities": [
+        "wifi",
+        "ac",
+        "parking",
+        "breakfast",
+        "restaurant",
+        "spa"
+      ],
+      "freeCancellation": true,
+      "breakfastIncluded": true,
+      "payAtProperty": false,
+      "unavailableDates": [
+        {
+          "from": "2026-12-12",
+          "to": "2026-12-14"
+        },
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-31"
+        }
+      ],
+      "offer": {
+        "text": "Long stay: 10% off 4+ nights",
+        "validTill": "2027-01-31"
+      },
+      "bookingLinks": {},
+      "sample": true
+    },
+    {
+      "id": "kanpur-mall-road-grand",
+      "name": "The Mall Road Grand",
+      "city": "kanpur",
+      "type": "Hotel Room",
+      "area": "Mall Road",
+      "description": "Business-class tower with a pool, spa and rooftop dining near Phool Bagh.",
+      "pricePerNight": 8200,
+      "starRating": 5,
+      "guestRating": 8.7,
+      "reviewCount": 540,
+      "photos": [
+        "/images/kanpur/z-square.jpg",
+        "/images/kanpur/phool-bagh.jpg",
+        "/images/kanpur/hero-phool-bagh.jpg"
+      ],
+      "metro": {
+        "station": "Bada Chauraha",
+        "line": "Orange Line",
+        "distanceKm": 1
+      },
+      "airport": {
+        "name": "Kanpur Airport, Chakeri (KNU)",
+        "distanceKm": 11
+      },
+      "railwayStation": {
+        "name": "Kanpur Central (CNB)",
+        "distanceKm": 2.5
+      },
+      "distanceFromCentreKm": 1,
+      "mapQuery": "Mall Road, Kanpur, Uttar Pradesh",
+      "amenities": [
+        "wifi",
+        "ac",
+        "parking",
+        "breakfast",
+        "pool",
+        "gym",
+        "restaurant",
+        "spa"
+      ],
+      "freeCancellation": true,
+      "breakfastIncluded": false,
+      "payAtProperty": false,
+      "unavailableDates": [
+        {
+          "from": "2026-12-06",
+          "to": "2026-12-08"
+        }
+      ],
+      "offer": null,
+      "bookingLinks": {},
+      "sample": true
+    },
+    {
+      "id": "kanpur-swaroop-nagar-suites",
+      "name": "Swaroop Nagar Suites",
+      "city": "kanpur",
+      "type": "Service Apartment",
+      "area": "Swaroop Nagar",
+      "description": "Smart rooms a short walk from Moti Jheel and the Arya Nagar food lane.",
+      "pricePerNight": 3600,
+      "starRating": 4,
+      "guestRating": 8.4,
+      "reviewCount": 318,
+      "photos": [
+        "/images/kanpur/moti-jheel.jpg",
+        "/images/kanpur/arya-nagar-chaat.jpg",
+        "/images/kanpur/arya-nagar-market.jpg"
+      ],
+      "metro": {
+        "station": "Lala Lajpat Rai Hospital",
+        "line": "Orange Line",
+        "distanceKm": 1
+      },
+      "airport": {
+        "name": "Kanpur Airport, Chakeri (KNU)",
+        "distanceKm": 14
+      },
+      "railwayStation": {
+        "name": "Kanpur Central (CNB)",
+        "distanceKm": 4.5
+      },
+      "distanceFromCentreKm": 3.5,
+      "mapQuery": "Swaroop Nagar, Kanpur, Uttar Pradesh",
+      "amenities": [
+        "wifi",
+        "ac",
+        "kitchen",
+        "laundry",
+        "parking"
+      ],
+      "freeCancellation": true,
+      "breakfastIncluded": false,
+      "payAtProperty": true,
+      "unavailableDates": [],
+      "offer": {
+        "text": "Free airport pickup on 3+ nights",
+        "validTill": "2027-02-28"
+      },
+      "bookingLinks": {},
+      "sample": true
+    },
+    {
+      "id": "kanpur-central-comfort",
+      "name": "Central Station Comfort Inn",
+      "city": "kanpur",
+      "type": "Hotel Room",
+      "area": "Near Kanpur Central",
+      "description": "Practical stay for early trains, with 24-hour check-in and a good breakfast.",
+      "pricePerNight": 3000,
+      "starRating": 3,
+      "guestRating": 8.0,
+      "reviewCount": 764,
+      "photos": [
+        "/images/kanpur/bada-chauraha.jpg",
+        "/images/kanpur/naveen-market.jpg",
+        "/images/kanpur/thaggu-ke-laddu.jpg"
+      ],
+      "metro": {
+        "station": "Kanpur Central",
+        "line": "Orange Line",
+        "distanceKm": 0.3
+      },
+      "airport": {
+        "name": "Kanpur Airport, Chakeri (KNU)",
+        "distanceKm": 10
+      },
+      "railwayStation": {
+        "name": "Kanpur Central (CNB)",
+        "distanceKm": 0.3
+      },
+      "distanceFromCentreKm": 2.5,
+      "mapQuery": "Near Kanpur Central, Kanpur, Uttar Pradesh",
+      "amenities": [
+        "wifi",
+        "ac",
+        "breakfast",
+        "restaurant"
+      ],
+      "freeCancellation": false,
+      "breakfastIncluded": true,
+      "payAtProperty": true,
+      "unavailableDates": [
+        {
+          "from": "2026-12-20",
+          "to": "2026-12-22"
+        }
+      ],
+      "offer": null,
+      "bookingLinks": {},
+      "sample": true
+    },
+    {
+      "id": "kanpur-bithoor-homestay",
+      "name": "Bithoor Ghat Homestay",
+      "city": "kanpur",
+      "type": "Homestay",
+      "area": "Bithoor",
+      "description": "Family-run rooms by the ghats: wake up to temple bells and river mist.",
+      "pricePerNight": 1600,
+      "starRating": 2,
+      "guestRating": 9.0,
+      "reviewCount": 96,
+      "photos": [
+        "/images/kanpur/bithoor-ghats.jpg",
+        "/images/kanpur/brahmavart-ghat.jpg",
+        "/images/kanpur/hero-bithoor-ghats.jpg"
+      ],
+      "metro": {
+        "station": "IIT Kanpur",
+        "line": "Orange Line",
+        "distanceKm": 16
+      },
+      "airport": {
+        "name": "Kanpur Airport, Chakeri (KNU)",
+        "distanceKm": 33
+      },
+      "railwayStation": {
+        "name": "Kanpur Central (CNB)",
+        "distanceKm": 25
+      },
+      "distanceFromCentreKm": 24,
+      "mapQuery": "Bithoor, Kanpur, Uttar Pradesh",
+      "amenities": [
+        "wifi",
+        "breakfast",
+        "parking",
+        "river-view",
+        "family"
+      ],
+      "freeCancellation": true,
+      "breakfastIncluded": true,
+      "payAtProperty": true,
+      "unavailableDates": [
+        {
+          "from": "2026-12-05",
+          "to": "2026-12-07"
+        }
+      ],
+      "offer": null,
+      "bookingLinks": {},
+      "sample": true
+    },
+    {
+      "id": "kanpur-kakadeo-hostel",
+      "name": "Kakadeo Backpackers",
+      "city": "kanpur",
+      "type": "Hostel",
+      "area": "Kakadeo",
+      "description": "Dorms and private rooms in the student quarter, with a common kitchen.",
+      "pricePerNight": 900,
+      "starRating": 1,
+      "guestRating": 8.2,
+      "reviewCount": 402,
+      "photos": [
+        "/images/kanpur/jk-temple.jpg",
+        "/images/kanpur/kulhad-chai.jpg",
+        "/images/kanpur/sisamau-bazaar.jpg"
+      ],
+      "metro": {
+        "station": "Rawatpur",
+        "line": "Orange Line",
+        "distanceKm": 1.5
+      },
+      "airport": {
+        "name": "Kanpur Airport, Chakeri (KNU)",
+        "distanceKm": 16
+      },
+      "railwayStation": {
+        "name": "Kanpur Central (CNB)",
+        "distanceKm": 6
+      },
+      "distanceFromCentreKm": 5,
+      "mapQuery": "Kakadeo, Kanpur, Uttar Pradesh",
+      "amenities": [
+        "wifi",
+        "ac",
+        "kitchen",
+        "laundry"
+      ],
+      "freeCancellation": true,
+      "breakfastIncluded": false,
+      "payAtProperty": true,
+      "unavailableDates": [],
+      "offer": null,
+      "bookingLinks": {},
+      "sample": true
+    },
+    {
+      "id": "lucknow-gomti-palace",
+      "name": "Gomti Riverside Palace",
+      "city": "lucknow",
+      "type": "Hotel Room",
+      "area": "Gomti Nagar",
+      "description": "Nawabi-inspired luxury hotel with Awadhi fine dining.",
+      "pricePerNight": 11000,
+      "starRating": 5,
+      "guestRating": 9.0,
+      "reviewCount": 880,
+      "photos": [
+        "/images/lucknow/hero.jpg",
+        "/images/lucknow/bara-imambara.jpg",
+        "/images/lucknow/rumi-darwaza.jpg"
+      ],
+      "metro": {
+        "station": "Badshah Nagar",
+        "line": "Red Line",
+        "distanceKm": 3.5
+      },
+      "airport": {
+        "name": "Chaudhary Charan Singh International Airport (LKO)",
+        "distanceKm": 20
+      },
+      "railwayStation": {
+        "name": "Lucknow Charbagh (LKO)",
+        "distanceKm": 9
+      },
+      "distanceFromCentreKm": 7,
+      "mapQuery": "Gomti Nagar, Lucknow, Uttar Pradesh",
+      "amenities": [
+        "wifi",
+        "ac",
+        "parking",
+        "breakfast",
+        "pool",
+        "gym",
+        "restaurant",
+        "spa"
+      ],
+      "freeCancellation": true,
+      "breakfastIncluded": true,
+      "payAtProperty": false,
+      "unavailableDates": [
+        {
+          "from": "2026-12-31",
+          "to": "2027-01-02"
+        }
+      ],
+      "offer": {
+        "text": "Festive dinner included on 31 Dec stays",
+        "validTill": "2026-12-31"
+      },
+      "bookingLinks": {},
+      "sample": true
+    },
+    {
+      "id": "lucknow-hazratganj-inn",
+      "name": "Hazratganj Boutique Inn",
+      "city": "lucknow",
+      "type": "Guest House",
+      "area": "Hazratganj",
+      "description": "Walk to the promenade, cafes and chikan stores.",
+      "pricePerNight": 4000,
+      "starRating": 3,
+      "guestRating": 8.6,
+      "reviewCount": 455,
+      "photos": [
+        "/images/lucknow/rumi-darwaza.jpg",
+        "/images/lucknow/bara-imambara.jpg",
+        "/images/lucknow/hero.jpg"
+      ],
+      "metro": {
+        "station": "Hazratganj",
+        "line": "Red Line",
+        "distanceKm": 0.4
+      },
+      "airport": {
+        "name": "Chaudhary Charan Singh International Airport (LKO)",
+        "distanceKm": 14
+      },
+      "railwayStation": {
+        "name": "Lucknow Charbagh (LKO)",
+        "distanceKm": 4
+      },
+      "distanceFromCentreKm": 0.5,
+      "mapQuery": "Hazratganj, Lucknow, Uttar Pradesh",
+      "amenities": [
+        "wifi",
+        "ac",
+        "breakfast"
+      ],
+      "freeCancellation": true,
+      "breakfastIncluded": true,
+      "payAtProperty": true,
+      "unavailableDates": [],
+      "offer": null,
+      "bookingLinks": {},
+      "sample": true
+    },
+    {
+      "id": "lucknow-charbagh-stay",
+      "name": "Charbagh Station Stay",
+      "city": "lucknow",
+      "type": "Lodge",
+      "area": "Charbagh",
+      "description": "Simple rooms opposite the railway station.",
+      "pricePerNight": 1400,
+      "starRating": 2,
+      "guestRating": 7.4,
+      "reviewCount": 690,
+      "photos": [
+        "/images/lucknow/hero.jpg",
+        "/images/lucknow/bara-imambara.jpg",
+        "/images/lucknow/rumi-darwaza.jpg"
+      ],
+      "metro": {
+        "station": "Charbagh",
+        "line": "Red Line",
+        "distanceKm": 0.3
+      },
+      "airport": {
+        "name": "Chaudhary Charan Singh International Airport (LKO)",
+        "distanceKm": 10
+      },
+      "railwayStation": {
+        "name": "Lucknow Charbagh (LKO)",
+        "distanceKm": 0.3
+      },
+      "distanceFromCentreKm": 4,
+      "mapQuery": "Charbagh, Lucknow, Uttar Pradesh",
+      "amenities": [
+        "wifi",
+        "ac"
+      ],
+      "freeCancellation": false,
+      "breakfastIncluded": false,
+      "payAtProperty": true,
+      "unavailableDates": [],
+      "offer": null,
+      "bookingLinks": {},
+      "sample": true
+    },
+    {
+      "id": "lucknow-gomti-nagar-apartments",
+      "name": "Gomti Nagar Serviced Apartments",
+      "city": "lucknow",
+      "type": "Service Apartment",
+      "area": "Gomti Nagar",
+      "description": "Two-bedroom apartments with kitchens for families and long stays.",
+      "pricePerNight": 5200,
+      "starRating": 4,
+      "guestRating": 8.5,
+      "reviewCount": 174,
+      "photos": [
+        "/images/lucknow/bara-imambara.jpg",
+        "/images/lucknow/rumi-darwaza.jpg",
+        "/images/lucknow/hero.jpg"
+      ],
+      "metro": {
+        "station": "Badshah Nagar",
+        "line": "Red Line",
+        "distanceKm": 3
+      },
+      "airport": {
+        "name": "Chaudhary Charan Singh International Airport (LKO)",
+        "distanceKm": 19
+      },
+      "railwayStation": {
+        "name": "Lucknow Charbagh (LKO)",
+        "distanceKm": 8.5
+      },
+      "distanceFromCentreKm": 6.5,
+      "mapQuery": "Gomti Nagar, Lucknow, Uttar Pradesh",
+      "amenities": [
+        "wifi",
+        "ac",
+        "kitchen",
+        "laundry",
+        "parking",
+        "family"
+      ],
+      "freeCancellation": true,
+      "breakfastIncluded": false,
+      "payAtProperty": false,
+      "unavailableDates": [
+        {
+          "from": "2026-12-08",
+          "to": "2026-12-11"
+        }
+      ],
+      "offer": {
+        "text": "Weekly rate: 7 nights for the price of 6",
+        "validTill": "2027-03-31"
+      },
+      "bookingLinks": {},
+      "sample": true
+    },
+    {
+      "id": "lucknow-aminabad-homestay",
+      "name": "Aminabad Haveli Homestay",
+      "city": "lucknow",
+      "type": "Homestay",
+      "area": "Aminabad",
+      "description": "Rooms in an old family haveli, with home-cooked Awadhi breakfasts.",
+      "pricePerNight": 2400,
+      "starRating": 3,
+      "guestRating": 9.2,
+      "reviewCount": 88,
+      "photos": [
+        "/images/lucknow/hero.jpg",
+        "/images/lucknow/bara-imambara.jpg",
+        "/images/lucknow/rumi-darwaza.jpg"
+      ],
+      "metro": {
+        "station": "Hazratganj",
+        "line": "Red Line",
+        "distanceKm": 1.5
+      },
+      "airport": {
+        "name": "Chaudhary Charan Singh International Airport (LKO)",
+        "distanceKm": 13
+      },
+      "railwayStation": {
+        "name": "Lucknow Charbagh (LKO)",
+        "distanceKm": 3
+      },
+      "distanceFromCentreKm": 1.5,
+      "mapQuery": "Aminabad, Lucknow, Uttar Pradesh",
+      "amenities": [
+        "wifi",
+        "ac",
+        "breakfast",
+        "family"
+      ],
+      "freeCancellation": true,
+      "breakfastIncluded": true,
+      "payAtProperty": true,
+      "unavailableDates": [],
+      "offer": null,
+      "bookingLinks": {},
+      "sample": true
+    },
+    {
+      "id": "agra-taj-view-resort",
+      "name": "Taj View Resort",
+      "city": "agra",
+      "type": "Resort",
+      "area": "Taj East Gate Road",
+      "description": "Rooms and a rooftop with views of the Taj's domes.",
+      "pricePerNight": 16000,
+      "starRating": 5,
+      "guestRating": 9.3,
+      "reviewCount": 1210,
+      "photos": [
+        "/images/agra/hero.jpg",
+        "/images/agra/taj-mahal.jpg",
+        "/images/agra/mehtab-bagh.jpg"
+      ],
+      "metro": {
+        "station": "Taj East Gate",
+        "line": "Agra Metro",
+        "distanceKm": 0.5
+      },
+      "airport": {
+        "name": "Agra Airport (AGR)",
+        "distanceKm": 12
+      },
+      "railwayStation": {
+        "name": "Agra Cantt (AGC)",
+        "distanceKm": 7
+      },
+      "distanceFromCentreKm": 5,
+      "mapQuery": "Taj East Gate Road, Agra, Uttar Pradesh",
+      "amenities": [
+        "wifi",
+        "ac",
+        "parking",
+        "breakfast",
+        "pool",
+        "spa",
+        "restaurant",
+        "gym"
+      ],
+      "freeCancellation": true,
+      "breakfastIncluded": true,
+      "payAtProperty": false,
+      "unavailableDates": [
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-27"
+        }
+      ],
+      "offer": {
+        "text": "Early bird: 15% off when booked 30 days ahead",
+        "validTill": "2027-03-31"
+      },
+      "bookingLinks": {},
+      "sample": true
+    },
+    {
+      "id": "agra-fatehabad-road-hotel",
+      "name": "Fatehabad Road Residency",
+      "city": "agra",
+      "type": "Hotel Room",
+      "area": "Fatehabad Road",
+      "description": "Comfortable base 10 minutes from the Taj gates.",
+      "pricePerNight": 3800,
+      "starRating": 4,
+      "guestRating": 8.3,
+      "reviewCount": 980,
+      "photos": [
+        "/images/agra/taj-mahal.jpg",
+        "/images/agra/mehtab-bagh.jpg",
+        "/images/agra/hero.jpg"
+      ],
+      "metro": {
+        "station": "Fatehabad Road",
+        "line": "Agra Metro",
+        "distanceKm": 0.5
+      },
+      "airport": {
+        "name": "Agra Airport (AGR)",
+        "distanceKm": 9
+      },
+      "railwayStation": {
+        "name": "Agra Cantt (AGC)",
+        "distanceKm": 5
+      },
+      "distanceFromCentreKm": 3,
+      "mapQuery": "Fatehabad Road, Agra, Uttar Pradesh",
+      "amenities": [
+        "wifi",
+        "ac",
+        "parking",
+        "breakfast",
+        "restaurant",
+        "pool"
+      ],
+      "freeCancellation": true,
+      "breakfastIncluded": true,
+      "payAtProperty": true,
+      "unavailableDates": [],
+      "offer": null,
+      "bookingLinks": {},
+      "sample": true
+    },
+    {
+      "id": "agra-tajganj-guesthouse",
+      "name": "Tajganj Rooftop Guesthouse",
+      "city": "agra",
+      "type": "Guest House",
+      "area": "Tajganj",
+      "description": "Backpacker favourite with a rooftop café facing the Taj.",
+      "pricePerNight": 1300,
+      "starRating": 2,
+      "guestRating": 8.8,
+      "reviewCount": 1510,
+      "photos": [
+        "/images/agra/mehtab-bagh.jpg",
+        "/images/agra/taj-mahal.jpg",
+        "/images/agra/hero.jpg"
+      ],
+      "metro": {
+        "station": "Taj Mahal",
+        "line": "Agra Metro",
+        "distanceKm": 1
+      },
+      "airport": {
+        "name": "Agra Airport (AGR)",
+        "distanceKm": 11
+      },
+      "railwayStation": {
+        "name": "Agra Cantt (AGC)",
+        "distanceKm": 6
+      },
+      "distanceFromCentreKm": 4,
+      "mapQuery": "Tajganj, Agra, Uttar Pradesh",
+      "amenities": [
+        "wifi",
+        "ac",
+        "restaurant"
+      ],
+      "freeCancellation": true,
+      "breakfastIncluded": false,
+      "payAtProperty": true,
+      "unavailableDates": [
+        {
+          "from": "2026-12-09",
+          "to": "2026-12-10"
+        }
+      ],
+      "offer": null,
+      "bookingLinks": {},
+      "sample": true
+    },
+    {
+      "id": "agra-cantt-lodge",
+      "name": "Agra Cantt Station Lodge",
+      "city": "agra",
+      "type": "Lodge",
+      "area": "Agra Cantt",
+      "description": "No-frills rooms by the railway station, handy for the Gatimaan Express.",
+      "pricePerNight": 1100,
+      "starRating": 1,
+      "guestRating": 7.2,
+      "reviewCount": 310,
+      "photos": [
+        "/images/agra/hero.jpg",
+        "/images/agra/taj-mahal.jpg",
+        "/images/agra/mehtab-bagh.jpg"
+      ],
+      "metro": null,
+      "airport": {
+        "name": "Agra Airport (AGR)",
+        "distanceKm": 6
+      },
+      "railwayStation": {
+        "name": "Agra Cantt (AGC)",
+        "distanceKm": 0.4
+      },
+      "distanceFromCentreKm": 6,
+      "mapQuery": "Agra Cantt, Agra, Uttar Pradesh",
+      "amenities": [
+        "wifi",
+        "ac"
+      ],
+      "freeCancellation": false,
+      "breakfastIncluded": false,
+      "payAtProperty": true,
+      "unavailableDates": [],
+      "offer": null,
+      "bookingLinks": {},
+      "sample": true
+    },
+    {
+      "id": "agra-mehtab-bagh-villa",
+      "name": "Mehtab Bagh River Villa",
+      "city": "agra",
+      "type": "Villa",
+      "area": "Across the Yamuna",
+      "description": "Private villa with a garden across the river from the Taj.",
+      "pricePerNight": 14000,
+      "starRating": 4,
+      "guestRating": 9.0,
+      "reviewCount": 62,
+      "photos": [
+        "/images/agra/mehtab-bagh.jpg",
+        "/images/agra/hero.jpg",
+        "/images/agra/taj-mahal.jpg"
+      ],
+      "metro": null,
+      "airport": {
+        "name": "Agra Airport (AGR)",
+        "distanceKm": 16
+      },
+      "railwayStation": {
+        "name": "Agra Cantt (AGC)",
+        "distanceKm": 9
+      },
+      "distanceFromCentreKm": 7,
+      "mapQuery": "Across the Yamuna, Agra, Uttar Pradesh",
+      "amenities": [
+        "wifi",
+        "ac",
+        "parking",
+        "kitchen",
+        "breakfast",
+        "family"
+      ],
+      "freeCancellation": true,
+      "breakfastIncluded": true,
+      "payAtProperty": false,
+      "unavailableDates": [],
+      "offer": null,
+      "bookingLinks": {},
+      "sample": true
+    },
+    {
+      "id": "prayagraj-civil-lines-hotel",
+      "name": "Civil Lines Residency",
+      "city": "prayagraj",
+      "type": "Hotel Room",
+      "area": "Civil Lines",
+      "description": "Central, quiet and close to restaurants and the railway station.",
+      "pricePerNight": 3400,
+      "starRating": 3,
+      "guestRating": 8.2,
+      "reviewCount": 640,
+      "photos": [
+        "/images/prayagraj/hero.jpg",
+        "/images/prayagraj/triveni-sangam.jpg",
+        "/images/prayagraj/anand-bhawan.jpg"
+      ],
+      "metro": null,
+      "airport": {
+        "name": "Prayagraj Airport (IXD)",
+        "distanceKm": 12
+      },
+      "railwayStation": {
+        "name": "Prayagraj Junction (PRYJ)",
+        "distanceKm": 1.5
+      },
+      "distanceFromCentreKm": 1,
+      "mapQuery": "Civil Lines, Prayagraj, Uttar Pradesh",
+      "amenities": [
+        "wifi",
+        "ac",
+        "breakfast",
+        "parking",
+        "restaurant"
+      ],
+      "freeCancellation": true,
+      "breakfastIncluded": true,
+      "payAtProperty": true,
+      "unavailableDates": [],
+      "offer": null,
+      "bookingLinks": {},
+      "sample": true
+    },
+    {
+      "id": "prayagraj-sangam-camp",
+      "name": "Sangam Luxury Tent Camp",
+      "city": "prayagraj",
+      "type": "Resort",
+      "area": "Arail, near Sangam",
+      "description": "Seasonal Swiss-cottage tents during Magh Mela: book months ahead.",
+      "pricePerNight": 10500,
+      "starRating": 4,
+      "guestRating": 8.6,
+      "reviewCount": 230,
+      "photos": [
+        "/images/prayagraj/triveni-sangam.jpg",
+        "/images/prayagraj/anand-bhawan.jpg",
+        "/images/prayagraj/hero.jpg"
+      ],
+      "metro": null,
+      "airport": {
+        "name": "Prayagraj Airport (IXD)",
+        "distanceKm": 22
+      },
+      "railwayStation": {
+        "name": "Prayagraj Junction (PRYJ)",
+        "distanceKm": 11
+      },
+      "distanceFromCentreKm": 8,
+      "mapQuery": "Arail, near Sangam, Prayagraj, Uttar Pradesh",
+      "amenities": [
+        "breakfast",
+        "restaurant",
+        "river-view",
+        "parking"
+      ],
+      "freeCancellation": false,
+      "breakfastIncluded": true,
+      "payAtProperty": false,
+      "unavailableDates": [
+        {
+          "from": "2026-12-01",
+          "to": "2026-12-31"
+        }
+      ],
+      "offer": null,
+      "bookingLinks": {},
+      "sample": true
+    },
+    {
+      "id": "prayagraj-dharamshala",
+      "name": "Sangam Yatri Niwas",
+      "city": "prayagraj",
+      "type": "Lodge",
+      "area": "Daraganj",
+      "description": "Pilgrim lodge a short walk from the ghats.",
+      "pricePerNight": 1000,
+      "starRating": 1,
+      "guestRating": 7.6,
+      "reviewCount": 410,
+      "photos": [
+        "/images/prayagraj/hero.jpg",
+        "/images/prayagraj/triveni-sangam.jpg",
+        "/images/prayagraj/anand-bhawan.jpg"
+      ],
+      "metro": null,
+      "airport": {
+        "name": "Prayagraj Airport (IXD)",
+        "distanceKm": 16
+      },
+      "railwayStation": {
+        "name": "Prayagraj Junction (PRYJ)",
+        "distanceKm": 6
+      },
+      "distanceFromCentreKm": 4,
+      "mapQuery": "Daraganj, Prayagraj, Uttar Pradesh",
+      "amenities": [
+        "wifi"
+      ],
+      "freeCancellation": false,
+      "breakfastIncluded": false,
+      "payAtProperty": true,
+      "unavailableDates": [],
+      "offer": null,
+      "bookingLinks": {},
+      "sample": true
+    },
+    {
+      "id": "prayagraj-civil-lines-apartments",
+      "name": "Civil Lines Serviced Suites",
+      "city": "prayagraj",
+      "type": "Service Apartment",
+      "area": "Civil Lines",
+      "description": "One-bedroom suites with a kitchenette, a short walk from the Civil Lines market.",
+      "pricePerNight": 4200,
+      "starRating": 4,
+      "guestRating": 8.4,
+      "reviewCount": 120,
+      "photos": [
+        "/images/prayagraj/anand-bhawan.jpg",
+        "/images/prayagraj/triveni-sangam.jpg",
+        "/images/prayagraj/hero.jpg"
+      ],
+      "metro": null,
+      "airport": {
+        "name": "Prayagraj Airport (IXD)",
+        "distanceKm": 12
+      },
+      "railwayStation": {
+        "name": "Prayagraj Junction (PRYJ)",
+        "distanceKm": 2
+      },
+      "distanceFromCentreKm": 1,
+      "mapQuery": "Civil Lines, Prayagraj, Uttar Pradesh",
+      "amenities": [
+        "wifi",
+        "ac",
+        "kitchen",
+        "laundry",
+        "parking"
+      ],
+      "freeCancellation": true,
+      "breakfastIncluded": false,
+      "payAtProperty": false,
+      "unavailableDates": [],
+      "offer": {
+        "text": "Long stay: 12% off 5+ nights",
+        "validTill": "2027-02-28"
+      },
+      "bookingLinks": {},
+      "sample": true
+    },
+    {
+      "id": "prayagraj-george-town-homestay",
+      "name": "George Town Garden Homestay",
+      "city": "prayagraj",
+      "type": "Homestay",
+      "area": "George Town",
+      "description": "Quiet bungalow rooms with a garden and home-cooked meals.",
+      "pricePerNight": 2200,
+      "starRating": 3,
+      "guestRating": 9.1,
+      "reviewCount": 74,
+      "photos": [
+        "/images/prayagraj/hero.jpg",
+        "/images/prayagraj/triveni-sangam.jpg",
+        "/images/prayagraj/anand-bhawan.jpg"
+      ],
+      "metro": null,
+      "airport": {
+        "name": "Prayagraj Airport (IXD)",
+        "distanceKm": 14
+      },
+      "railwayStation": {
+        "name": "Prayagraj Junction (PRYJ)",
+        "distanceKm": 3
+      },
+      "distanceFromCentreKm": 2.5,
+      "mapQuery": "George Town, Prayagraj, Uttar Pradesh",
+      "amenities": [
+        "wifi",
+        "ac",
+        "breakfast",
+        "parking",
+        "family"
+      ],
+      "freeCancellation": true,
+      "breakfastIncluded": true,
+      "payAtProperty": true,
+      "unavailableDates": [],
+      "offer": null,
+      "bookingLinks": {},
+      "sample": true
+    },
+    {
+      "id": "varanasi-ghat-palace",
+      "name": "Ghat-side Palace Hotel",
+      "city": "varanasi",
+      "type": "Hotel Room",
+      "area": "Dashashwamedh",
+      "description": "A restored riverfront palace with boat transfers and aarti views.",
+      "pricePerNight": 18500,
+      "starRating": 5,
+      "guestRating": 9.4,
+      "reviewCount": 760,
+      "photos": [
+        "/images/varanasi/hero.jpg",
+        "/images/varanasi/dashashwamedh-ghat.jpg",
+        "/images/varanasi/assi-ghat.jpg"
+      ],
+      "metro": null,
+      "airport": {
+        "name": "Lal Bahadur Shastri International Airport (VNS)",
+        "distanceKm": 25
+      },
+      "railwayStation": {
+        "name": "Varanasi Junction (BSB)",
+        "distanceKm": 5
+      },
+      "distanceFromCentreKm": 0.5,
+      "mapQuery": "Dashashwamedh, Varanasi, Uttar Pradesh",
+      "amenities": [
+        "wifi",
+        "ac",
+        "breakfast",
+        "restaurant",
+        "spa",
+        "river-view"
+      ],
+      "freeCancellation": true,
+      "breakfastIncluded": true,
+      "payAtProperty": false,
+      "unavailableDates": [
+        {
+          "from": "2026-12-18",
+          "to": "2026-12-23"
+        }
+      ],
+      "offer": {
+        "text": "Free sunrise boat ride on 2+ nights",
+        "validTill": "2027-03-31"
+      },
+      "bookingLinks": {},
+      "sample": true
+    },
+    {
+      "id": "varanasi-assi-guesthouse",
+      "name": "Assi Ghat Guesthouse",
+      "city": "varanasi",
+      "type": "Guest House",
+      "area": "Assi",
+      "description": "River-view rooms steps from the morning aarti.",
+      "pricePerNight": 3500,
+      "starRating": 3,
+      "guestRating": 8.7,
+      "reviewCount": 890,
+      "photos": [
+        "/images/varanasi/assi-ghat.jpg",
+        "/images/varanasi/dashashwamedh-ghat.jpg",
+        "/images/varanasi/hero.jpg"
+      ],
+      "metro": null,
+      "airport": {
+        "name": "Lal Bahadur Shastri International Airport (VNS)",
+        "distanceKm": 28
+      },
+      "railwayStation": {
+        "name": "Varanasi Junction (BSB)",
+        "distanceKm": 6
+      },
+      "distanceFromCentreKm": 3,
+      "mapQuery": "Assi, Varanasi, Uttar Pradesh",
+      "amenities": [
+        "wifi",
+        "ac",
+        "breakfast",
+        "river-view"
+      ],
+      "freeCancellation": true,
+      "breakfastIncluded": true,
+      "payAtProperty": true,
+      "unavailableDates": [],
+      "offer": null,
+      "bookingLinks": {},
+      "sample": true
+    },
+    {
+      "id": "varanasi-hostel",
+      "name": "Godowlia Backpackers",
+      "city": "varanasi",
+      "type": "Hostel",
+      "area": "Godowlia",
+      "description": "Social hostel in the old city with rooftop chai.",
+      "pricePerNight": 1000,
+      "starRating": 1,
+      "guestRating": 8.5,
+      "reviewCount": 1320,
+      "photos": [
+        "/images/varanasi/hero.jpg",
+        "/images/varanasi/dashashwamedh-ghat.jpg",
+        "/images/varanasi/assi-ghat.jpg"
+      ],
+      "metro": null,
+      "airport": {
+        "name": "Lal Bahadur Shastri International Airport (VNS)",
+        "distanceKm": 25
+      },
+      "railwayStation": {
+        "name": "Varanasi Junction (BSB)",
+        "distanceKm": 4.5
+      },
+      "distanceFromCentreKm": 0.3,
+      "mapQuery": "Godowlia, Varanasi, Uttar Pradesh",
+      "amenities": [
+        "wifi",
+        "ac",
+        "laundry"
+      ],
+      "freeCancellation": true,
+      "breakfastIncluded": false,
+      "payAtProperty": true,
+      "unavailableDates": [
+        {
+          "from": "2026-12-06",
+          "to": "2026-12-06"
+        }
+      ],
+      "offer": null,
+      "bookingLinks": {},
+      "sample": true
+    },
+    {
+      "id": "varanasi-sarnath-villa",
+      "name": "Sarnath Garden Villa",
+      "city": "varanasi",
+      "type": "Villa",
+      "area": "Sarnath",
+      "description": "Four-room villa with a lawn, near the Buddhist sites at Sarnath.",
+      "pricePerNight": 9000,
+      "starRating": 4,
+      "guestRating": 8.9,
+      "reviewCount": 54,
+      "photos": [
+        "/images/varanasi/dashashwamedh-ghat.jpg",
+        "/images/varanasi/assi-ghat.jpg",
+        "/images/varanasi/hero.jpg"
+      ],
+      "metro": null,
+      "airport": {
+        "name": "Lal Bahadur Shastri International Airport (VNS)",
+        "distanceKm": 22
+      },
+      "railwayStation": {
+        "name": "Varanasi Junction (BSB)",
+        "distanceKm": 8
+      },
+      "distanceFromCentreKm": 10,
+      "mapQuery": "Sarnath, Varanasi, Uttar Pradesh",
+      "amenities": [
+        "wifi",
+        "ac",
+        "parking",
+        "kitchen",
+        "breakfast",
+        "family"
+      ],
+      "freeCancellation": true,
+      "breakfastIncluded": true,
+      "payAtProperty": false,
+      "unavailableDates": [],
+      "offer": null,
+      "bookingLinks": {},
+      "sample": true
+    },
+    {
+      "id": "varanasi-cantt-apartments",
+      "name": "Cantt Serviced Apartments",
+      "city": "varanasi",
+      "type": "Service Apartment",
+      "area": "Varanasi Cantt",
+      "description": "Practical apartments near the junction and the airport road.",
+      "pricePerNight": 3800,
+      "starRating": 3,
+      "guestRating": 8.1,
+      "reviewCount": 205,
+      "photos": [
+        "/images/varanasi/hero.jpg",
+        "/images/varanasi/dashashwamedh-ghat.jpg",
+        "/images/varanasi/assi-ghat.jpg"
+      ],
+      "metro": null,
+      "airport": {
+        "name": "Lal Bahadur Shastri International Airport (VNS)",
+        "distanceKm": 21
+      },
+      "railwayStation": {
+        "name": "Varanasi Junction (BSB)",
+        "distanceKm": 1
+      },
+      "distanceFromCentreKm": 5,
+      "mapQuery": "Varanasi Cantt, Varanasi, Uttar Pradesh",
+      "amenities": [
+        "wifi",
+        "ac",
+        "kitchen",
+        "laundry",
+        "parking"
+      ],
+      "freeCancellation": true,
+      "breakfastIncluded": false,
+      "payAtProperty": true,
+      "unavailableDates": [],
+      "offer": null,
+      "bookingLinks": {},
+      "sample": true
+    },
+    {
+      "id": "ayodhya-saryu-resort",
+      "name": "Saryu Riverfront Resort",
+      "city": "ayodhya",
+      "type": "Resort",
+      "area": "Saryu riverfront",
+      "description": "New-build resort with temple shuttles and a riverside lawn.",
+      "pricePerNight": 9500,
+      "starRating": 5,
+      "guestRating": 8.8,
+      "reviewCount": 430,
+      "photos": [
+        "/images/ayodhya/hero.jpg",
+        "/images/ayodhya/hanuman-garhi.jpg",
+        "/images/ayodhya/ram-ki-paidi.jpg"
+      ],
+      "metro": null,
+      "airport": {
+        "name": "Maharishi Valmiki International Airport (AYJ)",
+        "distanceKm": 8
+      },
+      "railwayStation": {
+        "name": "Ayodhya Dham Junction (AY)",
+        "distanceKm": 3
+      },
+      "distanceFromCentreKm": 2,
+      "mapQuery": "Saryu riverfront, Ayodhya, Uttar Pradesh",
+      "amenities": [
+        "wifi",
+        "ac",
+        "parking",
+        "breakfast",
+        "pool",
+        "restaurant",
+        "shuttle"
+      ],
+      "freeCancellation": true,
+      "breakfastIncluded": true,
+      "payAtProperty": false,
+      "unavailableDates": [
+        {
+          "from": "2026-12-25",
+          "to": "2027-01-01"
+        }
+      ],
+      "offer": {
+        "text": "Free temple shuttle and breakfast",
+        "validTill": "2027-01-31"
+      },
+      "bookingLinks": {},
+      "sample": true
+    },
+    {
+      "id": "ayodhya-ram-path-hotel",
+      "name": "Ram Path Residency",
+      "city": "ayodhya",
+      "type": "Hotel Room",
+      "area": "Ram Path",
+      "description": "Walk to Hanuman Garhi and the Ram Mandir.",
+      "pricePerNight": 3500,
+      "starRating": 3,
+      "guestRating": 8.3,
+      "reviewCount": 720,
+      "photos": [
+        "/images/ayodhya/ram-ki-paidi.jpg",
+        "/images/ayodhya/hanuman-garhi.jpg",
+        "/images/ayodhya/hero.jpg"
+      ],
+      "metro": null,
+      "airport": {
+        "name": "Maharishi Valmiki International Airport (AYJ)",
+        "distanceKm": 6
+      },
+      "railwayStation": {
+        "name": "Ayodhya Dham Junction (AY)",
+        "distanceKm": 2
+      },
+      "distanceFromCentreKm": 0.5,
+      "mapQuery": "Ram Path, Ayodhya, Uttar Pradesh",
+      "amenities": [
+        "wifi",
+        "ac",
+        "breakfast",
+        "restaurant"
+      ],
+      "freeCancellation": true,
+      "breakfastIncluded": true,
+      "payAtProperty": true,
+      "unavailableDates": [],
+      "offer": null,
+      "bookingLinks": {},
+      "sample": true
+    },
+    {
+      "id": "ayodhya-dharamshala",
+      "name": "Pilgrim Dharamshala",
+      "city": "ayodhya",
+      "type": "Lodge",
+      "area": "Near Hanuman Garhi",
+      "description": "Clean, simple rooms for pilgrims, with vegetarian meals on site.",
+      "pricePerNight": 900,
+      "starRating": 1,
+      "guestRating": 8.0,
+      "reviewCount": 1100,
+      "photos": [
+        "/images/ayodhya/hero.jpg",
+        "/images/ayodhya/hanuman-garhi.jpg",
+        "/images/ayodhya/ram-ki-paidi.jpg"
+      ],
+      "metro": null,
+      "airport": {
+        "name": "Maharishi Valmiki International Airport (AYJ)",
+        "distanceKm": 7
+      },
+      "railwayStation": {
+        "name": "Ayodhya Dham Junction (AY)",
+        "distanceKm": 2
+      },
+      "distanceFromCentreKm": 0.3,
+      "mapQuery": "Near Hanuman Garhi, Ayodhya, Uttar Pradesh",
+      "amenities": [
+        "wifi",
+        "restaurant"
+      ],
+      "freeCancellation": false,
+      "breakfastIncluded": false,
+      "payAtProperty": true,
+      "unavailableDates": [],
+      "offer": null,
+      "bookingLinks": {},
+      "sample": true
+    },
+    {
+      "id": "ayodhya-naya-ghat-homestay",
+      "name": "Naya Ghat Homestay",
+      "city": "ayodhya",
+      "type": "Homestay",
+      "area": "Naya Ghat",
+      "description": "Family home near the Saryu ghats, with satvik home cooking.",
+      "pricePerNight": 1800,
+      "starRating": 2,
+      "guestRating": 9.0,
+      "reviewCount": 140,
+      "photos": [
+        "/images/ayodhya/hanuman-garhi.jpg",
+        "/images/ayodhya/ram-ki-paidi.jpg",
+        "/images/ayodhya/hero.jpg"
+      ],
+      "metro": null,
+      "airport": {
+        "name": "Maharishi Valmiki International Airport (AYJ)",
+        "distanceKm": 9
+      },
+      "railwayStation": {
+        "name": "Ayodhya Dham Junction (AY)",
+        "distanceKm": 3.5
+      },
+      "distanceFromCentreKm": 1.5,
+      "mapQuery": "Naya Ghat, Ayodhya, Uttar Pradesh",
+      "amenities": [
+        "wifi",
+        "ac",
+        "breakfast",
+        "river-view",
+        "family"
+      ],
+      "freeCancellation": true,
+      "breakfastIncluded": true,
+      "payAtProperty": true,
+      "unavailableDates": [],
+      "offer": null,
+      "bookingLinks": {},
+      "sample": true
+    },
+    {
+      "id": "ayodhya-civil-lines-guesthouse",
+      "name": "Faizabad Civil Lines Guest House",
+      "city": "ayodhya",
+      "type": "Guest House",
+      "area": "Civil Lines, Faizabad",
+      "description": "Quiet colonial-era guest house in the old Faizabad cantonment area.",
+      "pricePerNight": 2600,
+      "starRating": 3,
+      "guestRating": 8.2,
+      "reviewCount": 160,
+      "photos": [
+        "/images/ayodhya/hero.jpg",
+        "/images/ayodhya/hanuman-garhi.jpg",
+        "/images/ayodhya/ram-ki-paidi.jpg"
+      ],
+      "metro": null,
+      "airport": {
+        "name": "Maharishi Valmiki International Airport (AYJ)",
+        "distanceKm": 5
+      },
+      "railwayStation": {
+        "name": "Ayodhya Dham Junction (AY)",
+        "distanceKm": 6
+      },
+      "distanceFromCentreKm": 7,
+      "mapQuery": "Civil Lines, Faizabad, Ayodhya, Uttar Pradesh",
+      "amenities": [
+        "wifi",
+        "ac",
+        "parking",
+        "breakfast"
+      ],
+      "freeCancellation": true,
+      "breakfastIncluded": true,
+      "payAtProperty": true,
+      "unavailableDates": [
+        {
+          "from": "2026-12-10",
+          "to": "2026-12-12"
+        }
+      ],
+      "offer": null,
+      "bookingLinks": {},
+      "sample": true
+    }
+  ]
+}

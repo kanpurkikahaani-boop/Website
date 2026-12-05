@@ -42,7 +42,7 @@ export function FaqSection({ title, items, eyebrow = "Good to know", intro, id =
     const anchor = `${anchorPrefix}${f.id}`;
     const first = index++ === 0;
     return (
-      <details key={f.id} id={anchor} open={first} className="faq-item group/faq scroll-mt-28 rounded-xl border border-border bg-white">
+      <details key={f.id} id={anchor} open={first} className="faq-item group/faq scroll-mt-32 rounded-xl border border-border bg-white">
         <summary className="flex cursor-pointer list-none items-start gap-3 rounded-xl px-5 py-4 text-[17px] font-semibold leading-snug text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral [&::-webkit-details-marker]:hidden">
           <span className="flex-1">{f.question}</span>
           <CopyFaqLink anchor={anchor} question={f.question} />
@@ -76,7 +76,7 @@ export function FaqSection({ title, items, eyebrow = "Good to know", intro, id =
           </nav>
           {grouped.map(({ g, list }) => (
             <div key={g} className="mb-10 last:mb-0">
-              <h3 id={`${id}-${slug(g)}`} className="mb-3 scroll-mt-28 text-[13px] font-bold uppercase tracking-[0.16em] text-accent-ink">{g}</h3>
+              <h3 id={`${id}-${slug(g)}`} className="mb-3 scroll-mt-32 text-[13px] font-bold uppercase tracking-[0.16em] text-accent-ink">{g}</h3>
               <div className="space-y-3">{list.map(item)}</div>
             </div>
           ))}

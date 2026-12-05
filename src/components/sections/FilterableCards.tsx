@@ -93,7 +93,7 @@ function View({
                 animate={{ opacity: 1, scale: 1 }}
                 exit={reduce ? undefined : { opacity: 0, scale: 0.97 }}
                 transition={{ duration: 0.25 }}
-                className="scroll-mt-28"
+                className="scroll-mt-32"
               >
                 <ImageCard {...it.card} />
               </motion.li>

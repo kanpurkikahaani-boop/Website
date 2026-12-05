@@ -89,7 +89,7 @@ function Listing({ events, genres, filters, onChange }: { events: EventItem[]; g
 
   return (
     <div>
-      <div className="sticky top-[72px] z-30 -mx-4 border-b border-border/70 bg-bg/95 px-4 py-3 backdrop-blur supports-[backdrop-filter]:bg-bg/85 sm:mx-0 sm:rounded-2xl sm:border sm:px-4" data-events-filters>
+      <div className="sticky top-[108px] z-30 -mx-4 border-b border-border/70 bg-bg/95 px-4 py-3 backdrop-blur supports-[backdrop-filter]:bg-bg/85 sm:mx-0 sm:rounded-2xl sm:border sm:px-4" data-events-filters>
         <ChipRow
           label={t("events.filters.city")}
           value={filters.city}

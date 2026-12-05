@@ -24,6 +24,7 @@ import { ImageCropDialog, type CropRequest, type CropResult } from "./ImageCropD
 import { LinkTools } from "./LinkTools";
 import { SyndicatePanel } from "./SyndicationTools";
 import { RowsEditor } from "./RowsEditor";
+import { BubbleToolbar } from "./BubbleToolbar";
 
 export interface EditorPost {
   id?: string;
@@ -109,6 +110,7 @@ export function PostEditor({ initial, authors: initialAuthors, routes = [] }: { 
   const [now, setNow] = useState(() => Date.now());
   const [toast, setToast] = useState<Toast>(null);
   const [linkOpen, setLinkOpen] = useState(false);
+  const openLinkPanel = useCallback(() => setLinkOpen(true), []);
   // Image insert / re-crop (v10): the crop dialog's request, the new file (insert) or node position (re-crop).
   const [cropReq, setCropReq] = useState<CropRequest | null>(null);
   const cropTarget = useRef<{ file: File } | { pos: number; attrs: FigureAttrs } | null>(null);
@@ -707,11 +709,13 @@ export function PostEditor({ initial, authors: initialAuthors, routes = [] }: { 
               className="mt-1 w-full resize-none border-0 bg-transparent text-[19px] leading-relaxed text-muted placeholder:text-muted/60 focus:outline-none"
             />
           </div>
-          <div className="sticky top-0 z-10 border-y border-border bg-bg">
+          {/* Stays visible under the site's sticky header (36px top bar + 72px navbar) while scrolling a long post. */}
+          <div className="sticky top-[108px] z-30 border-y border-border bg-bg" data-editor-toolbar>
             <Toolbar editor={editor} onImage={startInsert} uploading={uploading} onLink={() => setLinkOpen((o) => !o)} linkOpen={linkOpen} />
             {linkOpen && editor && <LinkPanel editor={editor} routes={routes} onClose={() => setLinkOpen(false)} />}
           </div>
           <EditorContent editor={editor} />
+          {editor && <BubbleToolbar editor={editor} onOpenLinkPanel={openLinkPanel} />}
         </div>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
           <DocxImportButton editor={editor} onError={(m) => showToast({ kind: "error", text: m })} onImported={() => showToast({ kind: "ok", text: "Word document imported. Check headings and links, then save." })} />

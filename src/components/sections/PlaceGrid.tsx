@@ -66,7 +66,7 @@ function PlaceGridView({ places, cityLabel, filter, onChange }: Props & { filter
               animate={{ opacity: 1, scale: 1 }}
               exit={reduce ? undefined : { opacity: 0, scale: 0.97 }}
               transition={{ duration: 0.25 }}
-              className="scroll-mt-28"
+              className="scroll-mt-32"
             >
               <ImageCard
                 image={p.image}

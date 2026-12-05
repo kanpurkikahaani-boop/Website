@@ -30,7 +30,7 @@ export default function FaqPage() {
           <FaqSearch groups={groups.map((g) => ({ key: g.key, label: g.label }))} />
           <div className="mt-10 space-y-16">
             {groups.map((g) => (
-              <div key={g.key} id={`topic-${g.key}`} data-faq-group={g.key} className="scroll-mt-28">
+              <div key={g.key} id={`topic-${g.key}`} data-faq-group={g.key} className="scroll-mt-32">
                 <FaqSection
                   bare
                   id={`faq-${g.key}`}

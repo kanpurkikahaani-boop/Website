@@ -95,7 +95,10 @@
       "explore": "Explore Kanpur",
       "plan": "Plan Your Trip"
     },
-    "about": { "eyebrow": "About Kanpur", "title": "The Manchester of the East" },
+    "about": {
+      "eyebrow": "About Kanpur",
+      "title": "The Manchester of the East"
+    },
     "reach": {
       "eyebrow": "Getting here",
       "title": "How to Reach Kanpur",
@@ -106,14 +109,26 @@
       "title": "Find Kanpur on the Map",
       "intro": "On the south bank of the Ganga, roughly midway between Agra and Varanasi — the heart of the Uttar Pradesh travel circuit."
     },
-    "watch": { "eyebrow": "Watch", "title": "Kanpur in Motion", "intro": "Short films on the streets, flavours and stories of the city." },
-    "explore": { "eyebrow": "Start exploring", "title": "Every Corner of the City", "intro": "Six ways into Kanpur — pick a thread and follow the story." },
+    "watch": {
+      "eyebrow": "Watch",
+      "title": "Kanpur in Motion",
+      "intro": "Short films on the streets, flavours and stories of the city."
+    },
+    "explore": {
+      "eyebrow": "Start exploring",
+      "title": "Every Corner of the City",
+      "intro": "Six ways into Kanpur — pick a thread and follow the story."
+    },
     "cities": {
       "eyebrow": "Nearby cities",
       "title": "Five Cities, One Journey",
       "intro": "Weekend trips from Kanpur to Lucknow, Agra, Prayagraj, Varanasi and Ayodhya — each a train ride or highway drive away."
     },
-    "stories": { "eyebrow": "Stories", "title": "From Our Blogs", "intro": "Journals, food crawls and histories from around the city." }
+    "stories": {
+      "eyebrow": "Stories",
+      "title": "From Our Blogs",
+      "intro": "Journals, food crawls and histories from around the city."
+    }
   },
   "pages": {
     "tourism": {
@@ -156,7 +171,11 @@
       "title": "Upcoming Events",
       "subtitle": "Concerts, comedy, workshops and festivals in Kanpur and its neighbours. Filter by city, genre and date, then book in a tap."
     },
-    "weather": { "eyebrow": "Live", "title": "Kanpur Weather", "subtitle": "Live conditions on the banks of the Ganga, refreshed from the Open-Meteo service." },
+    "weather": {
+      "eyebrow": "Live",
+      "title": "Kanpur Weather",
+      "subtitle": "Live conditions on the banks of the Ganga, refreshed from the Open-Meteo service."
+    },
     "news": {
       "eyebrow": "Live",
       "title": "Kanpur News",
@@ -170,7 +189,7 @@
     "accommodation": {
       "eyebrow": "Discover & Stay",
       "title": "Accommodation",
-      "subtitle": "Sleep easy — from heritage havelis in Civil Lines to homestays by the ghats of Bithoor."
+      "subtitle": "Search stays across six cities by dates, budget and type, then compare prices on Booking.com, MakeMyTrip and Airbnb."
     },
     "campus": {
       "eyebrow": "Discover & Stay",
@@ -182,13 +201,21 @@
       "title": "Kanpur Metro Lines",
       "subtitle": "A traveller's guide to the Kanpur Metro: the map, timings, tickets and what to see near every station."
     },
-    "blogs": { "eyebrow": "Stories", "title": "From Our Blogs", "subtitle": "Travel journals and deep-dives from writers who love this city" },
+    "blogs": {
+      "eyebrow": "Stories",
+      "title": "From Our Blogs",
+      "subtitle": "Travel journals and deep-dives from writers who love this city"
+    },
     "team": {
       "eyebrow": "The Storytellers",
       "title": "Meet the Team",
       "subtitle": "Seven people, one city's story — the writers, designers, strategists and storytellers bringing Kanpur and its neighbours to your screen."
     },
-    "playlist": { "eyebrow": "City Playlist", "title": "City Playlist", "subtitle": "Kanpur's on aux. Hit play — main character energy, Kanpur edition. 🎧" }
+    "playlist": {
+      "eyebrow": "City Playlist",
+      "title": "City Playlist",
+      "subtitle": "Kanpur's on aux. Hit play — main character energy, Kanpur edition. 🎧"
+    }
   },
   "events": {
     "section": {
@@ -196,11 +223,26 @@
       "title": "Find an Event",
       "intro": "Every listing links to its booking page. Prices and times are from the ticketing sites; always confirm before you go."
     },
-    "bmsSection": { "eyebrow": "More on BookMyShow", "title": "Browse by City", "intro": "BookMyShow keeps these city pages current: tap a city to see everything on today." },
+    "bmsSection": {
+      "eyebrow": "More on BookMyShow",
+      "title": "Browse by City",
+      "intro": "BookMyShow keeps these city pages current: tap a city to see everything on today."
+    },
     "disclaimer": "Listings from BookMyShow and District by Zomato. Kanpur Ki Kahaani isn't affiliated with either and earns nothing from bookings.",
     "seeWhatsOn": "See what's on in {city}",
-    "filters": { "city": "City", "genre": "Genre", "when": "When", "allCities": "All Cities", "allGenres": "All Genres" },
-    "when": { "all": "All dates", "weekend": "This Weekend", "week": "This Week", "month": "This Month" },
+    "filters": {
+      "city": "City",
+      "genre": "Genre",
+      "when": "When",
+      "allCities": "All Cities",
+      "allGenres": "All Genres"
+    },
+    "when": {
+      "all": "All dates",
+      "weekend": "This Weekend",
+      "week": "This Week",
+      "month": "This Month"
+    },
     "genres": {
       "movies": "Movies",
       "music": "Music & Concerts",
@@ -235,14 +277,19 @@
     "offersNote": "Offers change often. Confirm on the booking site.",
     "offerCode": "Code",
     "validTill": "valid till {date}",
-    "platforms": { "both": "Both" },
+    "platforms": {
+      "both": "Both"
+    },
     "posterAlt": "Poster for {title}",
     "language": "Language",
     "lastVerified": "Listing last checked on {date}.",
     "sample": "Sample"
   },
   "discover": {
-    "section": { "eyebrow": "Start here", "title": "Plan Your Stay" },
+    "section": {
+      "eyebrow": "Start here",
+      "title": "Plan Your Stay"
+    },
     "cards": {
       "accommodation": "Sample stays by budget across Kanpur and the nearby cities, with booking-site searches.",
       "campus": "IIT Kanpur, CSJMU, HBTU and more, plus practical tips for students new to the city.",
@@ -250,14 +297,25 @@
     }
   },
   "metro": {
-    "chip": { "nearest": "Nearest metro" },
-    "lines": { "orange": "Orange Line", "blue": "Blue Line" },
-    "lineRoute": { "orange": "IIT Kanpur → Naubasta", "blue": "Agriculture University (CSA) → Barra-8" },
+    "chip": {
+      "nearest": "Nearest metro"
+    },
+    "lines": {
+      "orange": "Orange Line",
+      "blue": "Blue Line"
+    },
+    "lineRoute": {
+      "orange": "IIT Kanpur → Naubasta",
+      "blue": "Agriculture University (CSA) → Barra-8"
+    },
     "lineNote": {
       "orange": "Running from IIT Kanpur to Kanpur Central. The Kanpur Central–Naubasta section had its safety inspection in mid-2026 but is not yet on the official network map (checked {date}).",
       "blue": "Under construction, with 8 stations planned. We show only the station names we could verify; the other two will be added once confirmed."
     },
-    "status": { "operational": "Operational", "coming-soon": "Coming soon" },
+    "status": {
+      "operational": "Operational",
+      "coming-soon": "Coming soon"
+    },
     "stationCount": "{count} stations",
     "interchange": "Interchange",
     "nearbyTitle": "Places to visit nearby",
@@ -303,9 +361,18 @@
       "eyebrow": "Suggested routes",
       "title": "Three Easy Rides",
       "intro": "Short trips that link the station, the bazaars and the campuses. Each stop lists what to see nearby.",
-      "arriving-by-train": { "title": "Arriving by train: Kanpur Central → city centre", "intro": "From the railway station to the old city centre in three stops." },
-      "heritage-markets": { "title": "Heritage & markets: Kanpur Central ↔ Moti Jheel", "intro": "Bazaars, famous sweets and a lakeside walk along the underground section." },
-      "campus-north": { "title": "Campus & north Kanpur: IIT Kanpur ↔ Gurudev Chauraha", "intro": "The elevated northern stretch past the universities." }
+      "arriving-by-train": {
+        "title": "Arriving by train: Kanpur Central → city centre",
+        "intro": "From the railway station to the old city centre in three stops."
+      },
+      "heritage-markets": {
+        "title": "Heritage & markets: Kanpur Central ↔ Moti Jheel",
+        "intro": "Bazaars, famous sweets and a lakeside walk along the underground section."
+      },
+      "campus-north": {
+        "title": "Campus & north Kanpur: IIT Kanpur ↔ Gurudev Chauraha",
+        "intro": "The elevated northern stretch past the universities."
+      }
     },
     "see": {
       "kanpur-central": "Arrive by train; the metro station is next to the railway station.",
@@ -345,6 +412,130 @@
       "title": "Book Tickets & Plan Your Journey",
       "body": "Fares, the journey planner and service updates are on the official UP Metro (UPMRC) website. You can also buy QR tickets in the official \"{app}\" app. Kanpur Metro helpline: {phone}.",
       "cta": "Book tickets / plan journey on the official UP Metro website"
+    }
+  },
+  "stays": {
+    "heading": "Find a stay",
+    "planFirst": "Not sure where to base yourself?",
+    "planLink": "Plan your days first",
+    "found_one": "{count} stay found in {city}",
+    "found_other": "{count} stays found in {city}",
+    "nights_one": "{count} night",
+    "nights_other": "{count} nights",
+    "sampleNote": "Sample listings: names, prices, ratings and distances are illustrative. The buttons open each site's search for the area and your dates; we may earn a commission at no extra cost to you.",
+    "empty": {
+      "title": "No stays match",
+      "body": "Try widening your budget or dates, or removing a filter."
+    },
+    "offers": {
+      "title": "Current offers",
+      "view": "View offer",
+      "validTill": "Until {date}",
+      "note": "Offers are indicative. Please check the final price and terms on the booking site."
+    },
+    "search": {
+      "label": "Search stays",
+      "city": "City",
+      "dates": "Dates",
+      "addDates": "Check-in → Check-out",
+      "pickCheckin": "Pick your check-in date",
+      "pickCheckout": "Now pick your check-out date",
+      "clearDates": "Clear dates",
+      "prevMonth": "Previous month",
+      "nextMonth": "Next month",
+      "adults": "Adults",
+      "children": "Children",
+      "rooms": "Rooms",
+      "less": "Fewer {what}",
+      "more": "More {what}",
+      "guestsSummary": "{adults} adults · {children} children · {rooms} room(s)",
+      "done": "Done",
+      "button": "Search",
+      "type": "Type of stay",
+      "budget": "Budget per night",
+      "minPrice": "Minimum price per night",
+      "maxPrice": "Maximum price per night"
+    },
+    "budgets": {
+      "u2": "Under ₹2,000",
+      "2-5": "₹2,000–5,000",
+      "5-10": "₹5,000–10,000",
+      "10p": "₹10,000+"
+    },
+    "types": {
+      "Hotel Room": "Hotel Room",
+      "Service Apartment": "Service Apartment",
+      "Villa": "Villa",
+      "Resort": "Resort",
+      "Lodge": "Lodge",
+      "Homestay": "Homestay",
+      "Guest House": "Guest House",
+      "Hostel": "Hostel"
+    },
+    "filters": {
+      "title": "Filters",
+      "reset": "Reset",
+      "clear": "Clear filters",
+      "any": "Any",
+      "stars": "Star rating",
+      "score": "Guest rating",
+      "more": "Popular filters",
+      "freeCancellation": "Free cancellation",
+      "breakfast": "Breakfast included",
+      "payAtProperty": "Pay at property",
+      "distance": "Distance from city centre",
+      "show_one": "Show {count} stay",
+      "show_other": "Show {count} stays"
+    },
+    "sort": {
+      "label": "Sort by",
+      "recommended": "Recommended",
+      "price-asc": "Price: low to high",
+      "price-desc": "Price: high to low",
+      "rating": "Guest rating"
+    },
+    "scores": {
+      "superb": "Superb",
+      "veryGood": "Very good",
+      "good": "Good",
+      "pleasant": "Pleasant"
+    },
+    "amenities": {
+      "wifi": "Free Wi-Fi",
+      "ac": "Air conditioning",
+      "parking": "Parking",
+      "breakfast": "Breakfast",
+      "pool": "Pool",
+      "gym": "Gym",
+      "restaurant": "Restaurant",
+      "spa": "Spa",
+      "kitchen": "Kitchen",
+      "laundry": "Laundry",
+      "river-view": "River view",
+      "family": "Family rooms",
+      "shuttle": "Temple shuttle"
+    },
+    "card": {
+      "stars": "{n}-star",
+      "offer": "Offer",
+      "sample": "Sample listing",
+      "fromCentre": "{km} km from centre",
+      "metro": "Nearest metro",
+      "noMetro": "No metro in city",
+      "noMetroNear": "No metro station nearby",
+      "amenities": "Amenities",
+      "reviews": "{n} reviews",
+      "score": "Guest rating {score} out of 10",
+      "perNight": "Per night",
+      "total": "{total} total for {nights} night(s), {rooms} room(s)",
+      "addDates": "Add dates to see the total",
+      "bookBooking": "Book on Booking.com",
+      "bookMmt": "Book on MakeMyTrip",
+      "bookAirbnb": "Book on Airbnb",
+      "photoAlt": "{area}: area photo {n} of {total}",
+      "areaPhoto": "Photo of the area",
+      "prevPhoto": "Previous photo",
+      "nextPhoto": "Next photo"
     }
   }
 }

@@ -188,7 +188,7 @@ function StationItem({ s, color }: { s: Station; color: string }) {
   const tip = s.tip ? t(`metro.tips.${s.id}`, undefined, "") : "";
   return (
     <li>
-      <details id={stationAnchor(s.id)} className="group scroll-mt-28 rounded-2xl border border-border bg-surface open:shadow-sm" data-station={s.id} data-status={s.status}>
+      <details id={stationAnchor(s.id)} className="group scroll-mt-32 rounded-2xl border border-border bg-surface open:shadow-sm" data-station={s.id} data-status={s.status}>
         <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 rounded-2xl px-4 py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral [&::-webkit-details-marker]:hidden">
           <span aria-hidden className={cn("h-4 w-4 shrink-0 rounded-full border-4 bg-white", !open && "border-dashed")} style={{ borderColor: color }} />
           <span className="min-w-0 flex-1">

@@ -65,7 +65,7 @@ export function ImageCard({
     <article
       id={anchorId}
       className={cn(
-        anchorId && "scroll-mt-28",
+        anchorId && "scroll-mt-32",
         "group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-18px_rgba(60,30,20,0.35)]",
         className,
       )}

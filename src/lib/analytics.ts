@@ -15,6 +15,7 @@ export type AnalyticsEvent =
   | "bms_city_click"
   | "bms_event_click"
   | "district_event_click"
+  | "stay_search"
   | "language_change"
   | "metro_map_download"
   | "blog_read"

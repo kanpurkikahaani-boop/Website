@@ -137,18 +137,39 @@ export interface NewsItem {
   sample: true;
 }
 
-export type StayTier = "budget" | "mid-range" | "luxury";
 
+/** A stay on the Accommodation page. Source: src/data/stays.json (sample listings). */
 export interface Stay extends GoogleOverrides {
+  /** Same as id: kept for links that already use it (metro guide, Google links). */
   slug: string;
-  city: CitySlug;
-  tier: StayTier;
+  id: string;
   name: string;
+  city: CitySlug;
+  type: StayType;
   area: string;
-  priceRange: string;
   description: string;
+  pricePerNight: number;
+  starRating: number;
+  guestRating: number;
+  reviewCount: number;
+  photos: string[];
+  metro: { station: string; line: string; distanceKm: number } | null;
+  airport: { name: string; distanceKm: number };
+  railwayStation: { name: string; distanceKm: number };
+  distanceFromCentreKm: number;
+  mapQuery: string;
+  amenities: string[];
+  freeCancellation: boolean;
+  breakfastIncluded: boolean;
+  payAtProperty: boolean;
+  /** Booked nights (inclusive). */
+  unavailableDates: { from: string; to: string }[];
+  offer: { text: string; validTill: string } | null;
+  bookingLinks: { booking?: string; makemytrip?: string; airbnb?: string };
   sample: true;
 }
+
+export type StayType = "Hotel Room" | "Service Apartment" | "Villa" | "Resort" | "Lodge" | "Homestay" | "Guest House" | "Hostel";
 
 export interface Institution extends GoogleOverrides {
   slug: string;

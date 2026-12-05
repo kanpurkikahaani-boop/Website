@@ -352,3 +352,27 @@ Nothing to set up: no new accounts, keys or migrations. Day-to-day edits are bel
 - **When a metro section opens:** change those stations' `"status"` from `"coming-soon"` to `"operational"`, update `"lastChecked"`, and update the `metro.lineNote` / `metro.facts.status` sentences in the four language files. The map, downloads, guide and chips all update from this one file.
 - **Blue Line:** only six station names could be verified. Add the other two (in order) once UPMRC publishes them, and remove the "+2 more stations" line (`metro.map.moreStations`).
 - **Nearby places:** `nearby[].ref` points at a card that already exists on the site (`places:`, `landmarks:`, `shopping:`, `food:`, `outdoor:`, `campus:`, `stays:` + its slug). The build fails if a ref doesn't match a card. Distances are approximate road distances.
+
+## Update v13 — sticky header, Substack, editor toolbar, stay search
+
+### Stays and offers (`src/data/stays.json`)
+- **One file** holds every stay, the "Current offers" strip, the list of stay types and the amenity names.
+- **Add a stay:** copy a block in `"stays"`, give it a new unique `id`, and fill in the fields:
+  - `pricePerNight` in ₹; `starRating` 1–5; `guestRating` out of 10.
+  - `type` must be one of `"types"`; `amenities` must be keys from `"amenities"`.
+  - `photos` are image keys from `src/data/photos.json`. They show the **area**, not the property, and say so.
+  - `metro` is `null` where the city has no metro or none is close. `airport`, `railwayStation` and `distanceFromCentreKm` are approximate road distances.
+- **Availability:** `unavailableDates` lists booked **nights**, inclusive, e.g. `{ "from": "2026-12-06", "to": "2026-12-08" }`. A stay only appears when every night of the search is free.
+- **Per-stay offer:** `"offer": { "text": "…", "validTill": "YYYY-MM-DD" }` shows the green Offer tag until that date. Use `null` for none.
+- **Booking buttons:** by default they search each partner site for the stay's **area** and the chosen dates. To link one stay's own listing, add `"bookingLinks": { "booking": "…", "makemytrip": "…", "airbnb": "…" }`.
+- **Current offers strip:** edit `"currentOffers"`. Each one hides itself after `validTill`. They're curated pointers, not live prices; the page says so.
+- All stays are **sample listings** and are labelled that way on the page.
+
+### Blog editor
+- Select text to get the floating toolbar: Bold, Italic, Underline, Link, Remove link, H2, H3, Quote, Bullet list.
+- **Shortcuts:** Ctrl/⌘+B, I, U, and K (K adds a link to the selection, or opens the link panel when nothing is selected). Esc hides the toolbar.
+- The main toolbar now stays visible while you scroll a long post.
+
+### Header
+- The social bar and the navbar are both sticky (36 px + 72 px).
+- Anything else that sticks under them uses `top-[108px]`; anchors use `scroll-mt-32`.

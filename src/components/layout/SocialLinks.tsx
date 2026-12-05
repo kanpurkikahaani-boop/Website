@@ -1,6 +1,6 @@
 "use client";
 
-import { FacebookIcon, InstagramIcon, MediumIcon, RedditIcon, XIcon } from "@/components/ui/BrandIcons";
+import { FacebookIcon, InstagramIcon, MediumIcon, RedditIcon, SubstackIcon, XIcon } from "@/components/ui/BrandIcons";
 import { site, socials, type SocialPlatform } from "@/data/site";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
@@ -11,9 +11,10 @@ const icons: Record<SocialPlatform, typeof InstagramIcon> = {
   x: XIcon,
   medium: MediumIcon,
   reddit: RedditIcon,
+  substack: SubstackIcon,
 };
 
-/** The five official profiles. `variant="bar"` = 32px hit areas for the top bar; `"footer"` = outlined circles. */
+/** The official profiles (incl. Substack). `variant="bar"` = 32px hit areas for the top bar; `"footer"` = outlined circles. */
 export function SocialLinks({ variant, className }: { variant: "bar" | "footer"; className?: string }) {
   return (
     <ul className={cn("flex items-center", variant === "bar" ? "gap-0.5" : "gap-2.5", className)} aria-label="Follow Kanpur Ki Kahaani">
@@ -25,7 +26,7 @@ export function SocialLinks({ variant, className }: { variant: "bar" | "footer";
               href={url}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${site.name} on ${label} (opens in a new tab)`}
+              aria-label={platform === "substack" ? "Substack" : `${site.name} on ${label} (opens in a new tab)`}
               onClick={() => track("social_click", { platform, location: variant })}
               className={cn(
                 "inline-flex items-center justify-center text-cream transition-colors hover:text-accent",

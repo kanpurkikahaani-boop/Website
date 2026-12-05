@@ -139,28 +139,28 @@ function View({ cities, value, onChange }: { cities: WeatherCity[]; value: strin
       {/* Google links for the chosen city (never for "my location": no coordinates in links). */}
       {!mine && <GoogleLinks item={weatherLinks(city.value)} variant="large" className="mt-4" />}
 
-      <section id="today" aria-labelledby="today-title" className="mt-10 scroll-mt-28">
+      <section id="today" aria-labelledby="today-title" className="mt-10 scroll-mt-32">
         <h2 id="today-title" className="mb-4 text-[22px] font-bold text-primary md:text-[26px]">
           Today in {place.label}
         </h2>
         <TodayStrip lat={place.lat} lon={place.lon} place={place.label} ephemeral={place.ephemeral} />
       </section>
 
-      <section id="hourly" aria-labelledby="hourly-title" className="mt-10 scroll-mt-28">
+      <section id="hourly" aria-labelledby="hourly-title" className="mt-10 scroll-mt-32">
         <h2 id="hourly-title" className="mb-4 text-[22px] font-bold text-primary md:text-[26px]">
           Next 24 hours
         </h2>
         <HourlyRow lat={place.lat} lon={place.lon} place={place.label} ephemeral={place.ephemeral} />
       </section>
 
-      <section id="tomorrow" aria-labelledby="tomorrow-title" className="mt-10 scroll-mt-28">
+      <section id="tomorrow" aria-labelledby="tomorrow-title" className="mt-10 scroll-mt-32">
         <h2 id="tomorrow-title" className="sr-only">
           Tomorrow
         </h2>
         <TomorrowCard lat={place.lat} lon={place.lon} place={place.label} ephemeral={place.ephemeral} />
       </section>
 
-      <section id="week" aria-labelledby="week-title" className="mt-12 scroll-mt-28">
+      <section id="week" aria-labelledby="week-title" className="mt-12 scroll-mt-32">
         <h2 id="week-title" className="mb-5 text-[22px] font-bold text-primary md:text-[26px]">
           7-day forecast
         </h2>
@@ -181,7 +181,7 @@ function View({ cities, value, onChange }: { cities: WeatherCity[]; value: strin
         </p>
       </section>
 
-      <section id="radar" aria-labelledby="radar-title" className="mt-12 scroll-mt-28">
+      <section id="radar" aria-labelledby="radar-title" className="mt-12 scroll-mt-32">
         <h2 id="radar-title" className="mb-2 text-[22px] font-bold text-primary md:text-[26px]">
           Live rain radar
         </h2>

@@ -51,7 +51,7 @@ html.deva-ready {
 @layer base {
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+  scroll-padding-top: 124px; /* sticky top bar (36px) + navbar (72px) + breathing room */
 }
 
 body {
@@ -128,6 +128,13 @@ h4 {
 
 /* Directional icons point the other way in right-to-left (Urdu). */
 [dir="rtl"] :is(.lucide-chevron-right, .lucide-chevron-left, .lucide-arrow-right, .lucide-arrow-left, .lucide-arrow-up-right, .lucide-move-right) { scale: -1 1; }
+
+/* Two overlapping range inputs make the budget slider: only the thumbs take pointer input. */
+.range-thumb { appearance: none; background: transparent; pointer-events: none; height: 100%; }
+.range-thumb::-webkit-slider-runnable-track { background: transparent; }
+.range-thumb::-webkit-slider-thumb { appearance: none; pointer-events: auto; width: 22px; height: 22px; border-radius: 9999px; background: #fff; border: 3px solid var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,.25); cursor: pointer; }
+.range-thumb::-moz-range-thumb { pointer-events: auto; width: 18px; height: 18px; border-radius: 9999px; background: #fff; border: 3px solid var(--primary); cursor: pointer; }
+.range-thumb:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--coral); outline-offset: 2px; }
 
 /* ── Utilities ─────────────────────────────────────────────────── */
 @utility font-urdu {

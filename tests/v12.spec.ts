@@ -130,8 +130,8 @@ test.describe("Part A — Live Events", () => {
     await page.evaluate(() => window.scrollTo(0, 1400));
     await page.waitForTimeout(300);
     const box = await page.locator("[data-events-filters]").boundingBox();
-    expect(box!.y).toBeGreaterThanOrEqual(60);
-    expect(box!.y).toBeLessThan(90);
+    expect(box!.y).toBeGreaterThanOrEqual(100); // under the sticky top bar (36px) + navbar (72px)
+    expect(box!.y).toBeLessThan(120);
   });
 
   test("empty state offers reset and platform links", async ({ page }) => {
@@ -379,7 +379,7 @@ test.describe("Part C — Discover & Stay, Metro Lines", () => {
     await expect(page.locator("#station-moti-jheel")).toHaveAttribute("open", "");
     for (const [path, sel] of [["/shopping", "#naveen-market"], ["/discover-stay/campus", "#iit-kanpur"], ["/culture-history", "#jk-temple"], ["/outdoor-sports", "#moti-jheel-promenade"], ["/discover-stay/accommodation", "#kanpur-central-comfort"]]) {
       await page.goto(path);
-      await expect(page.locator(`${sel} [data-metro-chip]`), path).toHaveCount(1);
+      await expect(page.locator(`${sel} :is([data-metro-chip], [data-metro-link])`), path).toHaveCount(1);
     }
   });
 

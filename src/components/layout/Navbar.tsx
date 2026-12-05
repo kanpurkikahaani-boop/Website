@@ -46,7 +46,7 @@ export function Navbar({ logo }: { logo: React.ReactNode }) {
 
   return (
     <>
-    <header className="sticky top-0 z-50 border-b border-border/80 bg-bg/85 backdrop-blur-md supports-[backdrop-filter]:bg-bg/75">
+    <header className="sticky top-9 z-50 border-b border-border/80 bg-bg">
       <div className="container-site flex h-[72px] items-center justify-between gap-4">
         {logo}
         <nav ref={navRef} aria-label="Main" className="hidden lg:block">

@@ -38,7 +38,7 @@ export default function CampusPage() {
         <SectionHeader id="inst-title" eyebrow="Institutions" title="Colleges & Universities" intro="From a world-class IIT to colleges older than the mills." />
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {institutions.map((i, idx) => (
-            <FadeUp as="li" key={i.slug} id={i.slug} delay={(idx % 3) * 0.06} className="flex scroll-mt-28 flex-col rounded-2xl border border-border bg-surface p-6">
+            <FadeUp as="li" key={i.slug} id={i.slug} delay={(idx % 3) * 0.06} className="flex scroll-mt-32 flex-col rounded-2xl border border-border bg-surface p-6">
               <p className="eyebrow text-[11px]">{i.area}</p>
               <h3 className="mt-1.5 text-xl font-semibold leading-snug">{i.name}</h3>
               <p className="mt-2 text-sm leading-relaxed">{i.description}</p>

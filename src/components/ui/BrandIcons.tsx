@@ -45,6 +45,15 @@ export function XIcon({ size = 18, className }: P) {
   );
 }
 
+/** Substack logo (bookmark mark), drawn inline: the icon library has no Substack glyph. */
+export function SubstackIcon({ size = 18, className }: P) {
+  return (
+    <svg {...base(size)} className={className} fill="currentColor">
+      <path d="M22.54 8.25H1.46V5.4h21.08v2.85ZM1.46 10.8V24L12 18.1 22.54 24V10.8H1.46ZM22.54 0H1.46v2.84h21.08V0Z" />
+    </svg>
+  );
+}
+
 export function MediumIcon({ size = 18, className }: P) {
   return (
     <svg {...base(size)} className={className} fill="currentColor">

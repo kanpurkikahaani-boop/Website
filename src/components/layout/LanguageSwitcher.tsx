@@ -160,7 +160,7 @@ export function LanguagePopup() {
       aria-modal="false"
       aria-labelledby={titleId}
       data-lang-popup
-      className="fixed end-3 top-[84px] z-[70] w-[min(calc(100vw-1.5rem),320px)] rounded-2xl border border-border bg-surface p-4 shadow-[0_24px_60px_-20px_rgba(40,20,10,0.45)] sm:end-5 sm:top-[120px]"
+      className="fixed end-3 top-[120px] z-[70] w-[min(calc(100vw-1.5rem),320px)] rounded-2xl border border-border bg-surface p-4 shadow-[0_24px_60px_-20px_rgba(40,20,10,0.45)] sm:end-5 sm:top-[156px]"
     >
       <div className="flex items-start justify-between gap-2">
         <div>
