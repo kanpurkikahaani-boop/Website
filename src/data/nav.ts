@@ -31,6 +31,8 @@ export const blogsLink: NavLink = { label: "Blogs", key: "nav.blogs", href: "/bl
 /** Top-level direct link between Blogs and the Spotify icon. */
 export const teamLink: NavLink = { label: "Team", key: "nav.team", href: "/team" };
 /** Icon-only Spotify link shown right after Blogs. */
+/** Top-level Contact & Feedback tab. */
+export const contactLink: NavLink = { label: "Contact", key: "nav.contact", href: "/contact" };
 export const playlistLink: NavLink = { label: "City Playlist", key: "nav.playlist", href: "/playlist" };
 
 export const navGroups: NavGroup[] = [
@@ -69,11 +71,12 @@ export const navGroups: NavGroup[] = [
     key: "nav.live",
     id: "live",
     eyebrow: "Live",
-    match: ["/events", "/weather", "/news"],
+    match: ["/events", "/weather", "/news", "/updates"],
     items: [
       { label: "Upcoming Events", href: "/events", key: "nav.events" },
       { label: "Weather", href: "/weather", key: "nav.weather" },
       { label: "News", href: "/news", key: "nav.news" },
+      { label: "Daily Updates", href: "/updates", key: "nav.updates" },
     ],
   },
   {
@@ -96,4 +99,4 @@ export function groupFor(pathname: string): NavGroup | undefined {
 }
 
 /** Every routable page, used by the sitemap and footer. */
-export const allNavHrefs: string[] = ["/", ...navGroups.flatMap((g) => g.items.map((i) => i.href)), blogsLink.href, teamLink.href, playlistLink.href];
+export const allNavHrefs: string[] = ["/", ...navGroups.flatMap((g) => g.items.map((i) => i.href)), blogsLink.href, teamLink.href, contactLink.href, playlistLink.href];

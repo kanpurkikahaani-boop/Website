@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { blogsLink, navGroups, groupFor, playlistLink, teamLink, type NavGroup } from "@/data/nav";
+import { blogsLink, contactLink, navGroups, groupFor, playlistLink, teamLink, type NavGroup } from "@/data/nav";
 import { SpotifyIcon } from "@/components/ui/BrandIcons";
 import { cn } from "@/lib/utils";
 import { MobileMenu } from "./MobileMenu";
@@ -49,14 +49,14 @@ export function Navbar({ logo }: { logo: React.ReactNode }) {
     <header className="sticky top-9 z-50 border-b border-border/80 bg-bg">
       <div className="container-site flex h-[72px] items-center justify-between gap-4">
         {logo}
-        <nav ref={navRef} aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+        <nav ref={navRef} aria-label="Main" className="hidden xl:block">
+          <ul className="flex items-center gap-0.5 whitespace-nowrap">
             <li>
               <Link
                 href="/"
                 aria-current={pathname === "/" ? "page" : undefined}
                 className={cn(
-                  "rounded-full px-4 py-2 text-[14.5px] font-medium transition-colors",
+                  "rounded-full px-3.5 py-2 text-[14.5px] font-medium transition-colors",
                   pathname === "/" ? "bg-primary-soft text-primary" : "text-ink hover:text-primary",
                 )}
               >
@@ -78,7 +78,7 @@ export function Navbar({ logo }: { logo: React.ReactNode }) {
                 href={blogsLink.href}
                 aria-current={pathname === "/blogs" ? "page" : undefined}
                 className={cn(
-                  "rounded-full px-4 py-2 text-[14.5px] font-medium transition-colors",
+                  "rounded-full px-3.5 py-2 text-[14.5px] font-medium transition-colors",
                   pathname.startsWith("/blogs") ? "bg-primary-soft text-primary" : "text-ink hover:text-primary",
                 )}
               >
@@ -90,11 +90,23 @@ export function Navbar({ logo }: { logo: React.ReactNode }) {
                 href={teamLink.href}
                 aria-current={pathname === teamLink.href ? "page" : undefined}
                 className={cn(
-                  "rounded-full px-4 py-2 text-[14.5px] font-medium transition-colors",
+                  "rounded-full px-3.5 py-2 text-[14.5px] font-medium transition-colors",
                   pathname === teamLink.href ? "bg-primary-soft text-primary" : "text-ink hover:text-primary",
                 )}
               >
                 {t(teamLink.key, undefined, teamLink.label)}
+              </Link>
+            </li>
+            <li>
+              <Link
+                href={contactLink.href}
+                aria-current={pathname === contactLink.href ? "page" : undefined}
+                className={cn(
+                  "rounded-full px-3.5 py-2 text-[14.5px] font-medium transition-colors",
+                  pathname === contactLink.href ? "bg-primary-soft text-primary" : "text-ink hover:text-primary",
+                )}
+              >
+                {t(contactLink.key, undefined, contactLink.label)}
               </Link>
             </li>
             <li className="relative">
@@ -122,7 +134,7 @@ export function Navbar({ logo }: { logo: React.ReactNode }) {
         <LanguageSwitcher />
         <button
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink hover:bg-primary-soft lg:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink hover:bg-primary-soft xl:hidden"
           aria-label={t("nav.openMenu")}
           aria-expanded={mobileOpen}
           aria-controls="mobile-menu"
@@ -215,7 +227,7 @@ function NavDropdown({
         onClick={() => setOpen(!isOpen)}
         onKeyDown={onButtonKey}
         className={cn(
-          "inline-flex items-center gap-1 rounded-full px-4 py-2 text-[14.5px] font-medium transition-colors",
+          "inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-[14.5px] font-medium transition-colors",
           isCurrent ? "bg-primary-soft text-primary" : isOpen ? "text-primary" : "text-ink hover:text-primary",
         )}
       >

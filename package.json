@@ -33,7 +33,8 @@
     "images:report": "tsx scripts/images/report.ts",
     "outreach:kit": "tsx scripts/outreach/build.ts",
     "i18n:check": "tsx scripts/i18n/check.ts",
-    "events:check": "tsx scripts/events/check.ts"
+    "events:check": "tsx scripts/events/check.ts",
+    "test:chatbot": "tsx scripts/chatbot/test.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

@@ -2,6 +2,9 @@
 
 import type { JSONContent } from "@tiptap/core";
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
+import { sendDueBlogEmails } from "@/lib/newsletter/campaigns";
+import { createServiceClient } from "@/lib/supabase/admin";
 import { audit } from "@/lib/admin/audit";
 import { requireAdmin } from "@/lib/auth";
 import { renderPostContent } from "@/lib/content/render";
@@ -116,6 +119,7 @@ export async function savePost(input: PostInput): Promise<ActionResult> {
   if (action !== "update" || contentChanged) await audit(action, user.email!, { postId: id, detail: p.title });
 
   revalidatePost(res.data.slug as string, authorSlug);
+  if (p.status === "published") emailNewPosts();
   return { ok: true, id, slug: res.data.slug as string };
 }
 
@@ -130,7 +134,16 @@ export async function setPostStatus(id: string, status: "draft" | "published"): 
   if (error) return { ok: false, error: error.message };
   await audit(status === "draft" ? "unpublish" : isFuture(publishedAt) ? "schedule" : "publish", user.email!, { postId: id, detail: data.title });
   revalidatePost(data.slug);
+  if (status === "published") emailNewPosts();
   return { ok: true, id: data.id, slug: data.slug };
+}
+
+/** After the response: email subscribers about any post that just went live (each post once). */
+function emailNewPosts() {
+  after(async () => {
+    const svc = createServiceClient();
+    if (svc) await sendDueBlogEmails(svc).catch((e) => console.error("[newsletter] blog email failed", e));
+  });
 }
 
 /** Delete = move to Trash (kept 30 days). The admin must type the post title to confirm. */

@@ -545,6 +545,9 @@ async function handleStorage(req, res, url, path) {
 /* ───────────────────────── server ───────────────────────── */
 
 const log = [];
+const emails = [];
+const translateCalls = [];
+
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, BASE);
   const path = url.pathname;
@@ -573,6 +576,27 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true });
     }
     if (path === "/__log") return send(res, 200, log);
+    // Stand-in for Brevo's transactional email API (records every email instead of sending it).
+    if (path === "/brevo/v3/smtp/email" && req.method === "POST") {
+      if (req.headers["api-key"] !== "test-brevo-key") return send(res, 401, { message: "Key not found" });
+      const body = JSON.parse((await readBody(req)).toString() || "{}");
+      emails.push({ ...body, at: new Date().toISOString() });
+      return send(res, 201, { messageId: `<fake-${emails.length}@brevo>` });
+    }
+    if (path === "/__control/emails" && req.method === "GET") return send(res, 200, emails);
+    if (path === "/__control/emails" && req.method === "DELETE") {
+      emails.length = 0;
+      return send(res, 200, { ok: true });
+    }
+    // Stand-in for Google Cloud Translation v2: "[hi] text", keeping HTML tags intact.
+    if (path === "/translate/language/translate/v2" && req.method === "POST") {
+      if (req.headers["x-goog-api-key"] !== "test-translate-key") return send(res, 403, { error: { message: "API key not valid" } });
+      const body = JSON.parse((await readBody(req)).toString() || "{}");
+      translateCalls.push({ target: body.target, count: body.q.length, format: body.format });
+      const mark = (t) => (body.format === "html" ? t.replace(/>([^<>]*\S[^<>]*)</g, (m, x) => `>[${body.target}] ${x}<`).replace(/^([^<]+)/, `[${body.target}] $1`) : `[${body.target}] ${t}`);
+      return send(res, 200, { data: { translations: body.q.map((t) => ({ translatedText: mark(t) })) } });
+    }
+    if (path === "/__control/translate-calls") return send(res, 200, translateCalls);
     if (path.startsWith("/auth/v1/")) return await handleAuth(req, res, url, path);
     if (path.startsWith("/rest/v1/rpc/")) return await handleRpc(req, res, path.slice("/rest/v1/rpc/".length));
     if (path.startsWith("/rest/v1/")) return await handleRest(req, res, url, path.slice("/rest/v1/".length));

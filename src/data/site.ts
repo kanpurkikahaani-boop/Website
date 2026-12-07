@@ -30,6 +30,15 @@ export const site = {
   year: 2026,
 } as const;
 
+/** Contact details (footer, Contact page, chatbot, emails). */
+export const contact = {
+  phone: "+91 89775 25801",
+  phoneHref: "tel:+918977525801",
+  whatsappHref: `https://wa.me/918977525801?text=${encodeURIComponent("Hi Kanpur Ki Kahaani!")}`,
+  email: "kanpurkikahaani@gmail.com",
+  emailHref: "mailto:kanpurkikahaani@gmail.com",
+} as const;
+
 export type SocialPlatform = "instagram" | "facebook" | "x" | "medium" | "reddit" | "substack";
 
 /** Official profiles — single source for the top bar, footer, JSON-LD sameAs and blog follow links. */

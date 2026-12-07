@@ -25,7 +25,7 @@ export function useSubscribe(source: SubscribeSource) {
       const data = (await res.json()) as SubscribeResult;
       if (data.status === "subscribed" || data.status === "exists") {
         setState(data.status);
-        setMessage(data.status === "exists" ? "You're already on the list!" : "You're in! Watch your inbox.");
+        setMessage(data.status === "exists" ? "You're already on the list!" : "Almost done! Check your inbox and click the link to confirm.");
         track("newsletter_signup", { source, result: data.status });
         try {
           localStorage.setItem(SUBSCRIBED_KEY, "1");

@@ -13,6 +13,8 @@ import { site } from "@/data/site";
 import { LanguageProvider } from "@/i18n/LanguageProvider";
 import { LANG_BOOT_SCRIPT } from "@/i18n/config";
 import { LanguagePopup } from "@/components/layout/LanguageSwitcher";
+import { ChatWidget } from "@/components/chat/ChatWidget";
+import { LangUrlSync } from "@/i18n/LangUrlSync";
 import "./globals.css";
 
 // Both are variable fonts: one file each covers every weight we use (fewer preloads → faster LCP).
@@ -104,6 +106,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <DevaFontLoader />
         <AdminIsland />
         <LanguagePopup />
+        <ChatWidget />
+        <LangUrlSync />
         </LanguageProvider>
       </body>
     </html>

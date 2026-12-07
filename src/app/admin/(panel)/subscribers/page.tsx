@@ -13,7 +13,7 @@ export default async function SubscribersPage({ searchParams }: PageProps<"/admi
 
   let query = db!
     .from("subscribers")
-    .select("email, cities, source, created_at, unsubscribed_at", { count: "exact" })
+    .select("email, cities, source, created_at, unsubscribed_at, confirmed_at", { count: "exact" })
     .order("created_at", { ascending: false })
     .range((page - 1) * PER_PAGE, page * PER_PAGE - 1);
   if (q) query = query.ilike("email", `%${q.replace(/[%_]/g, "")}%`);
@@ -54,7 +54,7 @@ export default async function SubscribersPage({ searchParams }: PageProps<"/admi
                 <td className="px-4 py-3">{s.cities?.join(", ") || "—"}</td>
                 <td className="px-4 py-3">{s.source}</td>
                 <td className="px-4 py-3">{new Date(s.created_at).toLocaleDateString("en-IN")}</td>
-                <td className="px-4 py-3">{s.unsubscribed_at ? "Unsubscribed" : "Active"}</td>
+                <td className="px-4 py-3">{s.unsubscribed_at ? "Unsubscribed" : s.confirmed_at ? "Confirmed" : "Waiting to confirm"}</td>
               </tr>
             ))}
             {!data?.length && (

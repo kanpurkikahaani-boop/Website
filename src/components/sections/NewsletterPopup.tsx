@@ -41,7 +41,7 @@ export function NewsletterPopup() {
   const show = useCallback(() => {
     if (triggered.current || suppressed()) return;
     // Never stack on top of the first-visit language card; try again on the next trigger.
-    if (document.querySelector("[data-lang-popup]")) return;
+    if (document.querySelector("[data-lang-popup], [data-chat-panel]")) return;
     triggered.current = true;
     lastFocus.current = document.activeElement as HTMLElement | null;
     setOpen(true);

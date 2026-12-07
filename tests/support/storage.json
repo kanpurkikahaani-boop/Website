@@ -1,4 +1,18 @@
 {
   "cookies": [],
-  "origins": [{ "origin": "http://localhost:3100", "localStorage": [{ "name": "kkk-lang-prompted", "value": "1" }] }]
+  "origins": [
+    {
+      "origin": "http://localhost:3100",
+      "localStorage": [
+        {
+          "name": "kkk-lang-prompted",
+          "value": "1"
+        },
+        {
+          "name": "kkk-test-no-chat-popup",
+          "value": "1"
+        }
+      ]
+    }
+  ]
 }

@@ -1,0 +1,276 @@
+"use client";
+
+import Link from "next/link";
+import { ArrowUpRight, MessageCircle, Minus, Send, X } from "lucide-react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { LogoMark } from "@/components/layout/Logo";
+import { useI18n } from "@/i18n/LanguageProvider";
+import { loadContent, tx, useContentVersion } from "@/i18n/content";
+import { withLang } from "@/i18n/url";
+import { track } from "@/lib/analytics";
+import { knowledge, reply, type ChatChip, type ChatLink } from "@/lib/chatbot";
+import { cn } from "@/lib/utils";
+
+interface Msg {
+  id: string;
+  from: "bot" | "user";
+  text: string;
+  links?: ChatLink[];
+  chips?: ChatChip[];
+  at: string;
+}
+interface Saved {
+  messages: Msg[];
+  open: boolean;
+}
+
+const KEY = "kkk-chat-v1";
+const POPPED = "kkk-chat-popped";
+const AUTO_OPEN_MS = 3000;
+
+const read = (): Saved | null => {
+  try {
+    const v = sessionStorage.getItem(KEY);
+    return v ? (JSON.parse(v) as Saved) : null;
+  } catch {
+    return null;
+  }
+};
+const write = (s: Saved) => {
+  try {
+    sessionStorage.setItem(KEY, JSON.stringify(s));
+  } catch {
+    // storage blocked: the chat still works for this page
+  }
+};
+const uid = () => Math.random().toString(36).slice(2, 10);
+const welcome = (): Msg => ({ id: uid(), from: "bot", text: knowledge.welcome, chips: knowledge.chips, at: new Date().toISOString() });
+
+/**
+ * Floating chat (bottom-right on every page). Conversation lives in sessionStorage, so it survives
+ * moving between pages and full page loads, and starts fresh on a reload or in a new tab/visit.
+ * Opens itself once per session, 3 s after the first page loads.
+ */
+export function ChatWidget() {
+  const { t, lang } = useI18n();
+  useContentVersion();
+  const [messages, setMessages] = useState<Msg[]>([]);
+  const [open, setOpen] = useState(false);
+  const [typing, setTyping] = useState(false);
+  const [input, setInput] = useState("");
+  const [ready, setReady] = useState(false);
+  const listRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const panelId = useId();
+
+  useEffect(() => {
+    if (lang !== "en") void loadContent(lang);
+  }, [lang]);
+
+  // Restore (or reset on reload), then auto-open once per session.
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    const t0 = setTimeout(() => {
+      if (nav?.type === "reload") {
+        try {
+          sessionStorage.removeItem(KEY);
+        } catch {
+          /* ignore */
+        }
+      }
+      const saved = nav?.type === "reload" ? null : read();
+      if (saved?.messages.length) {
+        setMessages(saved.messages);
+        setOpen(saved.open);
+      }
+      setReady(true);
+      let popped = false;
+      try {
+        // older e2e tests set this so the popup never covers what they click
+        popped = sessionStorage.getItem(POPPED) === "1" || localStorage.getItem("kkk-test-no-chat-popup") === "1";
+        sessionStorage.setItem(POPPED, "1");
+      } catch {
+        popped = true;
+      }
+      if (!popped && !saved?.messages.length) {
+        timer = setTimeout(() => {
+          setMessages((m) => (m.length ? m : [welcome()]));
+          setOpen(true);
+          track("chat_open", { auto: true });
+        }, AUTO_OPEN_MS);
+      }
+    }, 0);
+    return () => {
+      clearTimeout(t0);
+      if (timer) clearTimeout(timer);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (ready) write({ messages, open });
+  }, [messages, open, ready]);
+
+  useEffect(() => {
+    listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
+  }, [messages, typing, open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const send = useCallback((text: string) => {
+    const q = text.trim();
+    if (!q) return;
+    setMessages((m) => [...m, { id: uid(), from: "user", text: q, at: new Date().toISOString() }]);
+    setInput("");
+    setTyping(true);
+    const r = reply(q);
+    track("chat_message", { match: r.match });
+    setTimeout(() => {
+      setTyping(false);
+      setMessages((m) => [...m, { id: uid(), from: "bot", text: r.text, links: r.links, chips: r.chips, at: new Date().toISOString() }]);
+    }, 650 + Math.min(900, r.text.length * 8));
+  }, []);
+
+  const toggle = () => {
+    setOpen((o) => {
+      if (!o && !messages.length) setMessages([welcome()]);
+      if (!o) track("chat_open", { auto: false });
+      return !o;
+    });
+  };
+  const endChat = () => {
+    setOpen(false);
+    setMessages([]);
+  };
+  const L = (s: string) => tx(lang, s);
+  const time = (iso: string) => new Date(iso).toLocaleTimeString(lang === "en" ? "en-IN" : lang === "ur" ? "ur-IN" : "hi-IN", { hour: "numeric", minute: "2-digit" });
+
+  return (
+    <div data-chat>
+      {open && (
+        <section
+          id={panelId}
+          role="dialog"
+          aria-modal="false"
+          aria-label={t("chat.title")}
+          data-chat-panel
+          className="chat-pop fixed inset-x-0 bottom-0 top-[108px] z-[65] flex flex-col overflow-hidden border-t border-border bg-bg shadow-[0_24px_60px_-20px_rgba(40,20,10,0.55)] sm:inset-x-auto sm:bottom-24 sm:end-5 sm:top-auto sm:h-[min(600px,calc(100vh-150px))] sm:w-[380px] sm:rounded-3xl sm:border"
+        >
+          <header className="flex items-center gap-3 bg-dark px-4 py-3 text-cream">
+            <span className="relative">
+              <LogoMark size={36} />
+              <span aria-hidden className="absolute -bottom-0.5 -end-0.5 h-3 w-3 rounded-full border-2 border-dark bg-[#3bb36b]" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="font-display text-[17px] font-bold leading-tight text-white">{t("chat.title")}</p>
+              <p className="text-[12px] text-cream/75">{t("chat.subtitle")}</p>
+            </div>
+            <button type="button" onClick={() => setOpen(false)} aria-label={t("chat.minimise")} className="inline-flex h-10 w-10 items-center justify-center rounded-full hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent" data-chat-minimise>
+              <Minus size={18} aria-hidden />
+            </button>
+            <button type="button" onClick={endChat} aria-label={t("chat.close")} className="inline-flex h-10 w-10 items-center justify-center rounded-full hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent" data-chat-close>
+              <X size={18} aria-hidden />
+            </button>
+          </header>
+
+          <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto px-3 py-4" aria-live="polite" data-chat-log>
+            {messages.map((m) => (
+              <div key={m.id} className={cn("flex flex-col", m.from === "user" ? "items-end" : "items-start")} data-chat-msg={m.from}>
+                <div className={cn("max-w-[85%] rounded-2xl px-3.5 py-2.5 text-[14.5px] leading-snug", m.from === "user" ? "rounded-ee-md bg-primary text-white" : "rounded-es-md border border-border bg-surface text-ink")}>
+                  {m.from === "bot" ? L(m.text) : m.text}
+                  {m.links && m.links.length > 0 && (
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {m.links.map((l) => (
+                        <ChatLinkButton key={l.href + l.label} link={l} label={L(l.label)} lang={lang} onClick={() => track("chat_link_click", { href: l.href })} />
+                      ))}
+                    </div>
+                  )}
+                </div>
+                <span className="mt-0.5 px-1 text-[10.5px] text-muted">{time(m.at)}</span>
+                {m.chips && m.chips.length > 0 && m.id === messages[messages.length - 1]?.id && (
+                  <div className="mt-1.5 flex flex-wrap gap-1.5" data-chat-chips>
+                    {m.chips.map((c) => (
+                      <button key={c.label} type="button" onClick={() => send(c.query)} className="min-h-9 rounded-full border border-primary/40 bg-surface px-3 text-[13px] font-medium text-primary transition hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral">
+                        {L(c.label)}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+            {typing && (
+              <div className="flex items-center gap-1 rounded-2xl rounded-es-md border border-border bg-surface px-3.5 py-3 text-muted" style={{ width: "fit-content" }} data-chat-typing aria-label={t("chat.typing")}>
+                <span className="chat-dot" />
+                <span className="chat-dot [animation-delay:.15s]" />
+                <span className="chat-dot [animation-delay:.3s]" />
+              </div>
+            )}
+          </div>
+
+          <form
+            className="flex items-center gap-2 border-t border-border bg-surface p-3"
+            onSubmit={(e) => {
+              e.preventDefault();
+              send(input);
+            }}
+          >
+            <label htmlFor="chat-input" className="sr-only">
+              {t("chat.placeholder")}
+            </label>
+            <input
+              ref={inputRef}
+              id="chat-input"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder={t("chat.placeholder")}
+              autoComplete="off"
+              maxLength={300}
+              className="h-11 min-w-0 flex-1 rounded-full border border-border bg-bg px-4 text-[15px] text-ink placeholder:text-muted/70 focus:border-primary focus:outline-none"
+              data-chat-input
+            />
+            <button type="submit" aria-label={t("chat.send")} disabled={!input.trim()} className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-white hover:bg-primary-hover disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2">
+              <Send size={18} aria-hidden />
+            </button>
+          </form>
+        </section>
+      )}
+
+      <button
+        type="button"
+        onClick={toggle}
+        aria-expanded={open}
+        aria-controls={panelId}
+        aria-label={open ? t("chat.minimise") : t("chat.open")}
+        data-chat-button
+        className={cn(
+          "fixed bottom-5 end-4 z-[66] inline-flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-[0_12px_30px_-8px_rgba(142,43,30,0.7)] transition hover:scale-105 hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-coral/60 sm:end-5",
+          open && "max-sm:hidden",
+        )}
+      >
+        {open ? <X size={24} aria-hidden /> : <MessageCircle size={26} aria-hidden />}
+        {!open && messages.length > 0 && <span aria-hidden className="absolute end-1 top-1 h-3 w-3 rounded-full border-2 border-primary bg-accent" />}
+      </button>
+    </div>
+  );
+}
+
+function ChatLinkButton({ link, label, lang, onClick }: { link: ChatLink; label: string; lang: ReturnType<typeof useI18n>["lang"]; onClick: () => void }) {
+  const cls = "inline-flex min-h-9 items-center gap-1 rounded-full bg-primary px-3 text-[13px] font-semibold text-white hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-1";
+  if (/^https?:\/\//.test(link.href)) {
+    return (
+      <a href={link.href} target="_blank" rel="noopener noreferrer" onClick={onClick} className={cls} data-chat-link={link.href}>
+        {label} <ArrowUpRight size={14} aria-hidden />
+      </a>
+    );
+  }
+  return (
+    <Link href={withLang(link.href, lang)} onClick={onClick} className={cls} data-chat-link={link.href}>
+      👉 {label}
+    </Link>
+  );
+}

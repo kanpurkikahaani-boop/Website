@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ChevronDown, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/i18n/LanguageProvider";
-import { blogsLink, navGroups, groupFor, playlistLink, teamLink } from "@/data/nav";
+import { blogsLink, contactLink, navGroups, groupFor, playlistLink, teamLink } from "@/data/nav";
 import { SpotifyIcon } from "@/components/ui/BrandIcons";
 import { cn } from "@/lib/utils";
 
@@ -43,7 +43,7 @@ export function MobileMenu({ open, onClose, pathname }: { open: boolean; onClose
   }, [open, onClose]);
 
   return (
-    <div className={cn("fixed inset-0 z-[70] lg:hidden", open ? "visible" : "invisible")} aria-hidden={!open} inert={!open}>
+    <div className={cn("fixed inset-0 z-[70] xl:hidden", open ? "visible" : "invisible")} aria-hidden={!open} inert={!open}>
       <div
         className={cn("absolute inset-0 bg-dark/50 transition-opacity duration-300", open ? "opacity-100" : "opacity-0")}
         onClick={onClose}
@@ -139,6 +139,13 @@ export function MobileMenu({ open, onClose, pathname }: { open: boolean; onClose
             )}
           >
             {t(teamLink.key, undefined, teamLink.label)}
+          </Link>
+          <Link
+            href={contactLink.href}
+            aria-current={pathname === contactLink.href ? "page" : undefined}
+            className={cn("block rounded-xl px-4 py-3 text-base font-semibold", pathname === contactLink.href ? "bg-primary-soft text-primary" : "text-ink")}
+          >
+            {t(contactLink.key, undefined, contactLink.label)}
           </Link>
           <Link
             href={playlistLink.href}

@@ -28,3 +28,21 @@ export function unsubscribeUrl(email: string) {
   const e = email.trim().toLowerCase();
   return absoluteUrl(`/unsubscribe?email=${encodeURIComponent(e)}&token=${signUnsubscribe(e)}`);
 }
+
+/** Double opt-in: a separate signed link that confirms the address. */
+export function signConfirm(email: string) {
+  return createHmac("sha256", secret()).update(`confirm:${email.trim().toLowerCase()}`).digest("base64url");
+}
+export function verifyConfirm(email: string, token: string) {
+  try {
+    const expected = Buffer.from(signConfirm(email));
+    const given = Buffer.from(token);
+    return expected.length === given.length && timingSafeEqual(expected, given);
+  } catch {
+    return false;
+  }
+}
+export function confirmUrl(email: string) {
+  const e = email.trim().toLowerCase();
+  return absoluteUrl(`/subscribe/confirm?email=${encodeURIComponent(e)}&token=${signConfirm(e)}`);
+}

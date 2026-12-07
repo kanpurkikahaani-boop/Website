@@ -39,6 +39,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/blog", destination: "/blogs", permanent: true },
+      { source: "/blog/rss.xml", destination: "/blogs/rss.xml", permanent: true },
       { source: "/blog/:slug*", destination: "/blogs", permanent: true },
       // "Stay & Live" was renamed "Discover & Stay" (v12): old URLs keep working.
       { source: "/accommodation", destination: "/discover-stay/accommodation", permanent: true },

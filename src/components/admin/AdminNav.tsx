@@ -10,6 +10,7 @@ const links = [
   { href: "/admin/authors", label: "Authors" },
   { href: "/admin/events", label: "Events" },
   { href: "/admin/subscribers", label: "Subscribers" },
+  { href: "/admin/newsletter", label: "Newsletter" },
   { href: "/admin/news", label: "News" },
   { href: "/admin/settings", label: "Settings" },
 ];

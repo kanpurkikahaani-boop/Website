@@ -38,7 +38,10 @@
     "closeMenu": "Close menu",
     "siteMenu": "Site menu",
     "mobileNav": "Mobile",
-    "planTrip": "Plan your trip"
+    "planTrip": "Plan your trip",
+    "contact": "Contact",
+    "contactFull": "Contact & Feedback",
+    "updates": "Daily Updates"
   },
   "cities": {
     "kanpur": "Kanpur",
@@ -62,7 +65,10 @@
     "faqs": "FAQs",
     "credits": "Photo credits",
     "privacy": "Privacy",
-    "login": "Team login"
+    "login": "Team login",
+    "feedbackTitle": "Tell us what you think",
+    "feedbackBody": "Feedback, a query or a suggestion? We read every message.",
+    "feedbackButton": "Send feedback"
   },
   "google": {
     "map": "Map",
@@ -215,6 +221,16 @@
       "eyebrow": "City Playlist",
       "title": "City Playlist",
       "subtitle": "Kanpur's on aux. Hit play — main character energy, Kanpur edition. 🎧"
+    },
+    "contact": {
+      "eyebrow": "Get in touch",
+      "title": "Contact & Feedback",
+      "subtitle": "Questions, ideas or kind words: we read every message and reply as soon as we can."
+    },
+    "updates": {
+      "eyebrow": "Live",
+      "title": "Daily Updates",
+      "subtitle": "News, events, festivals and travel alerts for Kanpur, Lucknow, Agra, Prayagraj, Varanasi and Ayodhya."
     }
   },
   "events": {
@@ -537,5 +553,59 @@
       "prevPhoto": "Previous photo",
       "nextPhoto": "Next photo"
     }
+  },
+  "chat": {
+    "title": "Kahaani Guide",
+    "subtitle": "Usually replies instantly",
+    "open": "Open chat",
+    "minimise": "Minimise chat",
+    "close": "End chat",
+    "placeholder": "Ask about places, stays, food…",
+    "send": "Send",
+    "typing": "Typing…"
+  },
+  "contact": {
+    "formTitle": "Send us a message",
+    "reachUs": "Reach us directly",
+    "callUs": "Call us",
+    "whatsapp": "Chat on WhatsApp",
+    "name": "Full name",
+    "email": "Email",
+    "phone": "Mobile number",
+    "optional": "optional",
+    "type": "Type",
+    "message": "Message",
+    "submit": "Send message",
+    "sending": "Sending…",
+    "autoSubscribe": "By submitting, you'll also receive our blog posts and daily updates. You can unsubscribe anytime.",
+    "thanksTitle": "Thank you! Your message is on its way 🙏",
+    "thanksBody": "We'll reply soon. Please check your inbox to confirm your newsletter subscription.",
+    "kinds": {
+      "feedback": "Feedback",
+      "query": "Query",
+      "appreciation": "Appreciation",
+      "suggestion": "Suggestion"
+    },
+    "errors": {
+      "name": "Please enter your full name.",
+      "email": "Please enter a valid email address.",
+      "phone": "Please enter a valid Indian mobile number (10 digits, e.g. 98765 43210).",
+      "message": "Please write a message (at least 5 characters).",
+      "kind": "Please choose a type.",
+      "network": "Couldn't reach the server. Please check your connection and try again."
+    }
+  },
+  "subscribe": {
+    "boxTitle": "Subscribe to our newsletter",
+    "button": "Subscribe",
+    "small": "New blogs and daily updates. Unsubscribe anytime.",
+    "checkInbox": "Almost done! Check your inbox and click the link to confirm.",
+    "already": "You're already on the list!",
+    "error": "Please enter a valid email address.",
+    "confirmedTitle": "You're subscribed!",
+    "confirmedBody": "Thanks for confirming. New blog posts and our daily updates will reach your inbox.",
+    "failedTitle": "That link didn't work",
+    "failedBody": "The link may be incomplete or expired. Try subscribing again from the footer.",
+    "readBlogs": "Read our latest stories"
   }
 }

@@ -1,0 +1,2287 @@
+{
+  "_readme": "Chatbot knowledge. Edit freely. 'cities': names and spellings people use (incl. Hindi/Urdu/Hinglish). 'intents': questions that need a city ({city} = name, {slug} = URL slug); without a city the bot uses 'defaultHref'. 'topics': fixed answers; keywords are matched loosely (typos OK). Answers are written in English and translated with the site's content dictionary (npm run i18n:content). Links are site paths: add #anchors or ?query to land on the exact section.",
+  "welcome": "Hey, what can I help you with?",
+  "chips": [
+    {
+      "label": "Places to visit 🏛️",
+      "query": "places to visit"
+    },
+    {
+      "label": "Where to stay 🏨",
+      "query": "where to stay"
+    },
+    {
+      "label": "Food to try 🍛",
+      "query": "food to try"
+    },
+    {
+      "label": "Read our blogs 📖",
+      "query": "blogs"
+    },
+    {
+      "label": "Contact us 📞",
+      "query": "contact"
+    }
+  ],
+  "fallback": "Sorry, I didn't quite get that 🙈 Did you mean one of these? You can also write to us on the Contact page.",
+  "cities": [
+    {
+      "slug": "kanpur",
+      "name": "Kanpur",
+      "aliases": [
+        "kanpur",
+        "kanpoor",
+        "knp",
+        "cawnpore",
+        "कानपुर",
+        "کانپور"
+      ]
+    },
+    {
+      "slug": "lucknow",
+      "name": "Lucknow",
+      "aliases": [
+        "lucknow",
+        "lko",
+        "lakhnau",
+        "lakhnow",
+        "लखनऊ",
+        "لکھنؤ"
+      ]
+    },
+    {
+      "slug": "agra",
+      "name": "Agra",
+      "aliases": [
+        "agra",
+        "taj",
+        "आगरा",
+        "آگرہ"
+      ]
+    },
+    {
+      "slug": "prayagraj",
+      "name": "Prayagraj",
+      "aliases": [
+        "prayagraj",
+        "allahabad",
+        "prayag",
+        "sangam",
+        "प्रयागराज",
+        "इलाहाबाद",
+        "پریاگ راج",
+        "الہ آباد"
+      ]
+    },
+    {
+      "slug": "varanasi",
+      "name": "Varanasi",
+      "aliases": [
+        "varanasi",
+        "banaras",
+        "benaras",
+        "benares",
+        "kashi",
+        "वाराणसी",
+        "बनारस",
+        "काशी",
+        "وارانسی",
+        "بنارس"
+      ]
+    },
+    {
+      "slug": "ayodhya",
+      "name": "Ayodhya",
+      "aliases": [
+        "ayodhya",
+        "ayodya",
+        "ram mandir",
+        "अयोध्या",
+        "ایودھیا"
+      ]
+    }
+  ],
+  "intents": [
+    {
+      "id": "stay",
+      "keywords": [
+        "stay",
+        "stays",
+        "hotel",
+        "hotels",
+        "where to stay",
+        "accommodation",
+        "room",
+        "rooms",
+        "homestay",
+        "hostel",
+        "lodge",
+        "resort",
+        "booking",
+        "rukna",
+        "rukne",
+        "kahan ruke",
+        "thehrna",
+        "होटल",
+        "ठहरना",
+        "रुकना",
+        "कमरा",
+        "ہوٹل",
+        "رہائش",
+        "ٹھہرنا"
+      ],
+      "answer": "Here are the best stays in {city} 👉",
+      "label": "View stays in {city}",
+      "href": "/discover-stay/accommodation?city={slug}",
+      "defaultAnswer": "We list stays in all six cities, with prices, dates and booking links 🏨",
+      "defaultLabel": "Find a stay",
+      "defaultHref": "/discover-stay/accommodation"
+    },
+    {
+      "id": "food",
+      "keywords": [
+        "food",
+        "eat",
+        "eating",
+        "dish",
+        "dishes",
+        "restaurant",
+        "restaurants",
+        "street food",
+        "food to try",
+        "chaat",
+        "sweets",
+        "khana",
+        "khaana",
+        "khane",
+        "khaane",
+        "kya khaye",
+        "nashta",
+        "biryani",
+        "खाना",
+        "खाने",
+        "व्यंजन",
+        "کھانا",
+        "کھانے"
+      ],
+      "answer": "Hungry? Here's what to eat in {city} 🍛",
+      "label": "Food in {city}",
+      "href": "/cities/{slug}#food-title",
+      "cityHref": {
+        "kanpur": "/food-nightlife"
+      },
+      "defaultAnswer": "Kanpur eats well: laddus, chaat, handi biryani and more 🍛",
+      "defaultLabel": "Food & Night Life",
+      "defaultHref": "/food-nightlife"
+    },
+    {
+      "id": "places",
+      "keywords": [
+        "places",
+        "places to visit",
+        "visit",
+        "sightseeing",
+        "see",
+        "attractions",
+        "tourist",
+        "things to do",
+        "ghumne",
+        "ghoomne",
+        "ghumna",
+        "dekhne",
+        "jagah",
+        "ghumne ki jagah",
+        "घूमने",
+        "जगह",
+        "देखने",
+        "पर्यटन",
+        "گھومنے",
+        "جگہ",
+        "سیر"
+      ],
+      "answer": "Here are the top places to visit in {city} 🏛️",
+      "label": "Places in {city}",
+      "href": "/cities/{slug}#places-title",
+      "cityHref": {
+        "kanpur": "/tourism"
+      },
+      "defaultAnswer": "Start with Kanpur's best places, or pick a nearby city 🏛️",
+      "defaultLabel": "Places to visit in Kanpur",
+      "defaultHref": "/tourism"
+    },
+    {
+      "id": "events",
+      "keywords": [
+        "events",
+        "event",
+        "concert",
+        "comedy",
+        "show",
+        "shows",
+        "whats on",
+        "what's on",
+        "tickets",
+        "program",
+        "karyakram",
+        "कार्यक्रम",
+        "इवेंट",
+        "تقریب",
+        "تقریبات"
+      ],
+      "answer": "Here's what's on in {city} 🎟️",
+      "label": "Events in {city}",
+      "href": "/events?city={slug}",
+      "defaultAnswer": "Concerts, comedy and workshops across the six cities 🎟️",
+      "defaultLabel": "Upcoming events",
+      "defaultHref": "/events"
+    },
+    {
+      "id": "weather",
+      "keywords": [
+        "weather",
+        "temperature",
+        "rain",
+        "forecast",
+        "mausam",
+        "garmi",
+        "sardi",
+        "मौसम",
+        "तापमान",
+        "بارش",
+        "موسم"
+      ],
+      "answer": "Here's the live weather in {city} ☀️",
+      "label": "Weather in {city}",
+      "href": "/weather?city={slug}",
+      "defaultAnswer": "Live weather, the 7-day forecast and rain radar ☀️",
+      "defaultLabel": "Kanpur weather",
+      "defaultHref": "/weather"
+    },
+    {
+      "id": "news",
+      "keywords": [
+        "news",
+        "headlines",
+        "latest",
+        "khabar",
+        "samachar",
+        "ख़बर",
+        "खबर",
+        "समाचार",
+        "خبر",
+        "خبریں"
+      ],
+      "answer": "Here are today's headlines from {city} 📰",
+      "label": "{city} news",
+      "href": "/news/{slug}",
+      "defaultAnswer": "Today's headlines from Kanpur and nearby cities 📰",
+      "defaultLabel": "News",
+      "defaultHref": "/news"
+    },
+    {
+      "id": "shopping",
+      "keywords": [
+        "shopping",
+        "shop",
+        "market",
+        "markets",
+        "bazaar",
+        "buy",
+        "souvenir",
+        "kharidari",
+        "बाज़ार",
+        "बाजार",
+        "खरीदारी",
+        "بازار",
+        "خریداری"
+      ],
+      "answer": "Here's where to shop in {city} 🛍️",
+      "label": "Shopping in {city}",
+      "href": "/cities/{slug}#shop-title",
+      "cityHref": {
+        "kanpur": "/shopping"
+      },
+      "defaultAnswer": "Leather from Jajmau, bangles from Gumti and plenty of bargains 🛍️",
+      "defaultLabel": "Shopping Streets",
+      "defaultHref": "/shopping"
+    },
+    {
+      "id": "reach",
+      "keywords": [
+        "how to reach",
+        "reach",
+        "getting there",
+        "train",
+        "flight",
+        "airport",
+        "bus",
+        "distance",
+        "kaise pahunche",
+        "kaise jaye",
+        "kitni door",
+        "कैसे पहुँचें",
+        "दूरी",
+        "کیسے پہنچیں",
+        "فاصلہ"
+      ],
+      "answer": "Here's how to get from Kanpur to {city} 🚆",
+      "label": "Kanpur to {city}",
+      "href": "/cities/{slug}#getting-title",
+      "cityHref": {
+        "kanpur": "/#reach"
+      },
+      "defaultAnswer": "Trains, roads and flights to Kanpur, plus distances to nearby cities 🚆",
+      "defaultLabel": "How to reach Kanpur",
+      "defaultHref": "/#reach"
+    },
+    {
+      "id": "itinerary",
+      "keywords": [
+        "itinerary",
+        "plan",
+        "trip",
+        "plan my trip",
+        "day trip",
+        "weekend",
+        "2 days",
+        "one day",
+        "planner",
+        "yojana",
+        "योजना",
+        "यात्रा",
+        "سفر",
+        "منصوبہ"
+      ],
+      "answer": "Here's a ready-made itinerary for {city} 🗺️",
+      "label": "{city} itinerary",
+      "href": "/cities/{slug}#itinerary",
+      "cityHref": {
+        "kanpur": "/tourism#planner"
+      },
+      "defaultAnswer": "Our planner builds a day-by-day trip from Kanpur 🗺️",
+      "defaultLabel": "Plan your trip",
+      "defaultHref": "/tourism#planner"
+    }
+  ],
+  "topics": [
+    {
+      "id": "greeting",
+      "keywords": [
+        "hi",
+        "hello",
+        "hey",
+        "namaste",
+        "namaskar",
+        "salaam",
+        "salam",
+        "hii",
+        "helo",
+        "नमस्ते",
+        "सलाम",
+        "سلام"
+      ],
+      "answer": "Namaste! 🙏 Ask me about places, stays, food, events or our blogs.",
+      "links": []
+    },
+    {
+      "id": "thanks",
+      "keywords": [
+        "thanks",
+        "thank you",
+        "thx",
+        "dhanyavad",
+        "shukriya",
+        "धन्यवाद",
+        "शुक्रिया",
+        "شکریہ"
+      ],
+      "answer": "Happy to help! 😊 Anything else?",
+      "links": []
+    },
+    {
+      "id": "blogs",
+      "keywords": [
+        "blog",
+        "blogs",
+        "stories",
+        "articles",
+        "read",
+        "kahani",
+        "kahaani",
+        "ब्लॉग",
+        "कहानी",
+        "بلاگ",
+        "کہانی"
+      ],
+      "answer": "Our blogs have stories, food trails and histories from the city 📖",
+      "links": [
+        {
+          "label": "Read our blogs",
+          "href": "/blogs"
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "keywords": [
+        "contact",
+        "contact us",
+        "phone",
+        "call",
+        "email",
+        "whatsapp",
+        "feedback",
+        "complaint",
+        "query",
+        "sampark",
+        "संपर्क",
+        "फ़ोन",
+        "رابطہ",
+        "فون"
+      ],
+      "answer": "You can call or WhatsApp us on +91 89775 25801, email kanpurkikahaani@gmail.com, or send us a message 📞",
+      "links": [
+        {
+          "label": "Contact & Feedback",
+          "href": "/contact"
+        },
+        {
+          "label": "WhatsApp us",
+          "href": "https://wa.me/918977525801?text=Hi%20Kanpur%20Ki%20Kahaani!"
+        }
+      ]
+    },
+    {
+      "id": "metro",
+      "keywords": [
+        "metro",
+        "kanpur metro",
+        "metro map",
+        "metro timing",
+        "metro fare",
+        "orange line",
+        "blue line",
+        "मेट्रो",
+        "میٹرو"
+      ],
+      "answer": "Kanpur Metro's Orange Line runs from IIT Kanpur to Kanpur Central, 6 AM to 10 PM 🚇",
+      "links": [
+        {
+          "label": "Metro Lines guide",
+          "href": "/discover-stay/metro-lines"
+        }
+      ]
+    },
+    {
+      "id": "campus",
+      "keywords": [
+        "college",
+        "colleges",
+        "university",
+        "campus",
+        "student",
+        "students",
+        "iit",
+        "hostel for students",
+        "कॉलेज",
+        "विश्वविद्यालय",
+        "کالج"
+      ],
+      "answer": "Kanpur is a student city: IIT Kanpur, CSJMU, HBTU and more 🎓",
+      "links": [
+        {
+          "label": "Campus Life",
+          "href": "/discover-stay/campus"
+        }
+      ]
+    },
+    {
+      "id": "festivals",
+      "keywords": [
+        "festival",
+        "festivals",
+        "celebrations",
+        "holi",
+        "diwali",
+        "tyohar",
+        "त्योहार",
+        "उत्सव",
+        "تہوار"
+      ],
+      "answer": "From Ganga Mela to Dev Deepawali, here's how Kanpur celebrates 🪔",
+      "links": [
+        {
+          "label": "Celebrations",
+          "href": "/celebrations"
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "keywords": [
+        "history",
+        "heritage",
+        "culture",
+        "itihaas",
+        "इतिहास",
+        "संस्कृति",
+        "تاریخ",
+        "ثقافت"
+      ],
+      "answer": "Two thousand years of stories: ancient mounds, ghats, 1857 and the mills 🏛️",
+      "links": [
+        {
+          "label": "Culture & History",
+          "href": "/culture-history"
+        }
+      ]
+    },
+    {
+      "id": "nearby",
+      "keywords": [
+        "nearby cities",
+        "nearby",
+        "weekend trip",
+        "near kanpur",
+        "आसपास",
+        "قریبی"
+      ],
+      "answer": "Lucknow, Agra, Prayagraj, Varanasi and Ayodhya are all a train ride away 🚆",
+      "links": [
+        {
+          "label": "Nearby Cities",
+          "href": "/nearby"
+        },
+        {
+          "label": "Distances from Kanpur",
+          "href": "/guides/distances-from-kanpur"
+        }
+      ]
+    },
+    {
+      "id": "outdoor",
+      "keywords": [
+        "outdoor",
+        "sports",
+        "park",
+        "parks",
+        "cricket",
+        "boating",
+        "zoo",
+        "खेल",
+        "पार्क"
+      ],
+      "answer": "River mornings, forest trails and cricket at Green Park 🏏",
+      "links": [
+        {
+          "label": "Outdoor & Sports",
+          "href": "/outdoor-sports"
+        }
+      ]
+    },
+    {
+      "id": "newsletter",
+      "keywords": [
+        "newsletter",
+        "subscribe",
+        "updates",
+        "daily updates",
+        "email updates",
+        "न्यूज़लेटर",
+        "سبسکرائب"
+      ],
+      "answer": "Get new blogs and daily updates by email 💌",
+      "links": [
+        {
+          "label": "Daily Updates",
+          "href": "/updates"
+        },
+        {
+          "label": "Subscribe",
+          "href": "/contact#newsletter"
+        }
+      ]
+    },
+    {
+      "id": "playlist",
+      "keywords": [
+        "music",
+        "playlist",
+        "songs",
+        "spotify",
+        "गाने",
+        "گانے"
+      ],
+      "answer": "Our City Playlist is Kanpur on aux 🎧",
+      "links": [
+        {
+          "label": "City Playlist",
+          "href": "/playlist"
+        }
+      ]
+    },
+    {
+      "id": "team",
+      "keywords": [
+        "team",
+        "who made",
+        "about you",
+        "about us",
+        "टीम",
+        "ٹیم"
+      ],
+      "answer": "We're seven people telling Kanpur's story 👋",
+      "links": [
+        {
+          "label": "Meet the Team",
+          "href": "/team"
+        }
+      ]
+    },
+    {
+      "id": "place-jk-temple",
+      "keywords": [
+        "jk temple shri radhakrishna mandir",
+        "jk temple"
+      ],
+      "answer": "JK Temple (Shri Radhakrishna Mandir) (Sarvodaya Nagar): A gleaming white marble temple built by the JK industrial family in 1960, blending ancient temple architecture with modern lines — serene at dusk.",
+      "links": [
+        {
+          "label": "See JK Temple",
+          "href": "/tourism#jk-temple"
+        }
+      ]
+    },
+    {
+      "id": "place-bithoor-ghats",
+      "keywords": [
+        "bithoor ghats"
+      ],
+      "answer": "Bithoor Ghats (Bithoor): Riverside steps where legend says Valmiki wrote the Ramayana and Nana Saheb planned 1857. Brahmavart Ghat at sunrise is pure poetry.",
+      "links": [
+        {
+          "label": "See Bithoor Ghats",
+          "href": "/tourism#bithoor-ghats"
+        }
+      ]
+    },
+    {
+      "id": "place-nana-rao-park",
+      "keywords": [
+        "nana rao park"
+      ],
+      "answer": "Nana Rao Park (Phool Bagh, Mall Road): The city's green lung near Phool Bagh, named after Nana Saheb — shaded walking paths, a toy train and a quiet memorial to the 1857 uprising.",
+      "links": [
+        {
+          "label": "See Nana Rao Park",
+          "href": "/tourism#nana-rao-park"
+        }
+      ]
+    },
+    {
+      "id": "place-kanpur-sangrahalaya",
+      "keywords": [
+        "kanpur sangrahalaya museum",
+        "kanpur sangrahalaya"
+      ],
+      "answer": "Kanpur Sangrahalaya (Museum) (Phool Bagh, Mall Road): A compact city museum with sculpture, coins and 1857-era relics — the quickest way to understand how Cawnpore became Kanpur.",
+      "links": [
+        {
+          "label": "See Kanpur Sangrahalaya",
+          "href": "/tourism#kanpur-sangrahalaya"
+        }
+      ]
+    },
+    {
+      "id": "place-jajmau-mound",
+      "keywords": [
+        "jajmau mound ghats",
+        "jajmau mound"
+      ],
+      "answer": "Jajmau Mound & Ghats (Jajmau): An archaeological tell whose layers date back well over two thousand years, beside the 17th-century Makhdum Shah Ala tomb and quiet ghats.",
+      "links": [
+        {
+          "label": "See Jajmau Mound & Ghats",
+          "href": "/tourism#jajmau-mound"
+        }
+      ]
+    },
+    {
+      "id": "place-allen-forest-zoo",
+      "keywords": [
+        "allen forest zoo"
+      ],
+      "answer": "Allen Forest Zoo (Nawabganj): One of India's largest open-forest zoos, opened in 1974 inside a natural woodland — tigers, rhinos and long shaded walks around a lake.",
+      "links": [
+        {
+          "label": "See Allen Forest Zoo",
+          "href": "/tourism#allen-forest-zoo"
+        }
+      ]
+    },
+    {
+      "id": "place-moti-jheel",
+      "keywords": [
+        "moti jheel"
+      ],
+      "answer": "Moti Jheel (Benajhabar): A lakeside promenade built around an old waterworks reservoir — joggers at dawn, families and balloon sellers by evening.",
+      "links": [
+        {
+          "label": "See Moti Jheel",
+          "href": "/tourism#moti-jheel"
+        }
+      ]
+    },
+    {
+      "id": "place-kanpur-memorial-church",
+      "keywords": [
+        "kanpur memorial church"
+      ],
+      "answer": "Kanpur Memorial Church (Cantonment): All Souls' Memorial Church (1875), a red-brick Lombardic-Gothic landmark raised in memory of those who died in the 1857 siege.",
+      "links": [
+        {
+          "label": "See Kanpur Memorial Church",
+          "href": "/tourism#kanpur-memorial-church"
+        }
+      ]
+    },
+    {
+      "id": "place-phool-bagh",
+      "keywords": [
+        "phool bagh ganesh shankar vidyarthi memorial",
+        "phool bagh"
+      ],
+      "answer": "Phool Bagh & Ganesh Shankar Vidyarthi Memorial (Mall Road): A colonial-era garden on Mall Road anchored by the memorial to fearless journalist Ganesh Shankar Vidyarthi — the city's civic heart.",
+      "links": [
+        {
+          "label": "See Phool Bagh & Ganesh Shankar Vidyarthi Memorial",
+          "href": "/tourism#phool-bagh"
+        }
+      ]
+    },
+    {
+      "id": "place-naveen-market",
+      "keywords": [
+        "naveen market"
+      ],
+      "answer": "Naveen Market (Parade): Kanpur's go-to for fabric, ready-mades and footwear, packed into lanes that hum from late morning till the lights come on.",
+      "links": [
+        {
+          "label": "See Naveen Market",
+          "href": "/tourism#naveen-market"
+        }
+      ]
+    },
+    {
+      "id": "place-sisamau-bazaar",
+      "keywords": [
+        "sisamau bazaar"
+      ],
+      "answer": "Sisamau Bazaar (Sisamau): An old-city bazaar for household brassware, spices and wedding shopping — less polished, far more local, full of bargains.",
+      "links": [
+        {
+          "label": "See Sisamau Bazaar",
+          "href": "/tourism#sisamau-bazaar"
+        }
+      ]
+    },
+    {
+      "id": "place-arya-nagar-food-lane",
+      "keywords": [
+        "arya nagar food lane"
+      ],
+      "answer": "Arya Nagar Food Lane (Arya Nagar): Chaat, kachori, kulfi and late-night snacks shoulder to shoulder — the best stretch in town to graze your way through Kanpur street food.",
+      "links": [
+        {
+          "label": "See Arya Nagar Food Lane",
+          "href": "/tourism#arya-nagar-food-lane"
+        }
+      ]
+    },
+    {
+      "id": "place-ganga-barrage",
+      "keywords": [
+        "ganga barrage"
+      ],
+      "answer": "Ganga Barrage (Azad Nagar): The long barrage across the Ganga is a favourite sunset drive — wide river views, cool breeze and corn roasting on roadside coals.",
+      "links": [
+        {
+          "label": "See Ganga Barrage",
+          "href": "/tourism#ganga-barrage"
+        }
+      ]
+    },
+    {
+      "id": "place-blue-world-theme-park",
+      "keywords": [
+        "blue world theme park"
+      ],
+      "answer": "Blue World Theme Park (City outskirts): A water and amusement park for a family day out — wave pools and rides that make Kanpur's long summers much easier to love.",
+      "links": [
+        {
+          "label": "See Blue World Theme Park",
+          "href": "/tourism#blue-world-theme-park"
+        }
+      ]
+    },
+    {
+      "id": "landmark-lal-imli-mill",
+      "keywords": [
+        "lal imli mill"
+      ],
+      "answer": "Lal Imli Mill: The clock-towered woollen mill whose blankets once warmed an empire — an icon of the Manchester of the East.",
+      "links": [
+        {
+          "label": "Read about Lal Imli Mill",
+          "href": "/culture-history#lal-imli-mill"
+        }
+      ]
+    },
+    {
+      "id": "landmark-brahmavart-ghat",
+      "keywords": [
+        "brahmavart ghat bithoor",
+        "brahmavart ghat"
+      ],
+      "answer": "Brahmavart Ghat, Bithoor: Revered as the place where Brahma began creation; pilgrims still bathe here at dawn.",
+      "links": [
+        {
+          "label": "Read about Brahmavart Ghat, Bithoor",
+          "href": "/culture-history#brahmavart-ghat"
+        }
+      ]
+    },
+    {
+      "id": "festival-holi",
+      "keywords": [
+        "holi"
+      ],
+      "answer": "Holi (March): Clouds of gulal, gujiya on every plate and bhang thandai — Kanpur plays Holi with total abandon.",
+      "links": [
+        {
+          "label": "Holi in Kanpur",
+          "href": "/celebrations#holi"
+        }
+      ]
+    },
+    {
+      "id": "festival-ganga-mela",
+      "keywords": [
+        "ganga mela"
+      ],
+      "answer": "Ganga Mela (March): Kanpur's own post-Holi festival, a week later on Anuradha Nakshatra: a final burst of colour that ends at the Sarsaiya Ghat mela — born from the freedom struggle of 1942.",
+      "links": [
+        {
+          "label": "Ganga Mela in Kanpur",
+          "href": "/celebrations#ganga-mela"
+        }
+      ]
+    },
+    {
+      "id": "festival-durga-puja-dussehra",
+      "keywords": [
+        "durga puja dussehra",
+        "durga puja",
+        "dussehra"
+      ],
+      "answer": "Durga Puja & Dussehra (October): Pandals in Bengali-majority neighbourhoods, Ramlila stages everywhere and Ravan effigies going up in flames.",
+      "links": [
+        {
+          "label": "Durga Puja & Dussehra in Kanpur",
+          "href": "/celebrations#durga-puja-dussehra"
+        }
+      ]
+    },
+    {
+      "id": "festival-diwali",
+      "keywords": [
+        "diwali"
+      ],
+      "answer": "Diwali (October / November): Markets like Naveen Market and Gumti stay awake all night with lights, sweets and gifts; the city glows for days.",
+      "links": [
+        {
+          "label": "Diwali in Kanpur",
+          "href": "/celebrations#diwali"
+        }
+      ]
+    },
+    {
+      "id": "festival-dev-deepawali",
+      "keywords": [
+        "dev deepawali"
+      ],
+      "answer": "Dev Deepawali (November): Fifteen days after Diwali, on Kartik Purnima, the ghats of Bithoor shimmer with lamps — and Varanasi lights up spectacularly.",
+      "links": [
+        {
+          "label": "Dev Deepawali in Kanpur",
+          "href": "/celebrations#dev-deepawali"
+        }
+      ]
+    },
+    {
+      "id": "festival-chhath-kartik-purnima",
+      "keywords": [
+        "chhath kartik purnima",
+        "chhath",
+        "kartik purnima"
+      ],
+      "answer": "Chhath & Kartik Purnima (November): Families stand waist-deep in the Ganga to offer arghya to the setting and rising sun; a holy dip follows at Kartik Purnima.",
+      "links": [
+        {
+          "label": "Chhath & Kartik Purnima in Kanpur",
+          "href": "/celebrations#chhath-kartik-purnima"
+        }
+      ]
+    },
+    {
+      "id": "food-thaggu-ke-laddu",
+      "keywords": [
+        "thaggu ke laddu",
+        "laddu kulfi"
+      ],
+      "answer": "Thaggu Ke Laddu (Bada Chauraha): The cheekily named sweet shop famous for its motto 'aisa koi saga nahi, jisko humne thaga nahi' — and its rich laddus and badnaam kulfi.",
+      "links": [
+        {
+          "label": "See Thaggu Ke Laddu",
+          "href": "/food-nightlife?tab=street#thaggu-ke-laddu"
+        }
+      ]
+    },
+    {
+      "id": "food-ganga-barrage-night-drive",
+      "keywords": [
+        "ganga barrage after dark",
+        "night drive"
+      ],
+      "answer": "Ganga Barrage After Dark (Azad Nagar): Cool river air, bhutta stalls and the lights of the barrage — Kanpur's favourite free night out.",
+      "links": [
+        {
+          "label": "See Ganga Barrage After Dark",
+          "href": "/food-nightlife?tab=nightlife#ganga-barrage-night-drive"
+        }
+      ]
+    },
+    {
+      "id": "food-galouti-kebab",
+      "keywords": [
+        "galouti kebab",
+        "galouti kebab lucknow"
+      ],
+      "answer": "Galouti Kebab in Lucknow (Aminabad & Chowk): Melt-in-the-mouth minced kebabs created for a toothless Nawab, served on small ulte tawe ke parathe.",
+      "links": [
+        {
+          "label": "Food in Lucknow",
+          "href": "/cities/lucknow#food-title"
+        }
+      ]
+    },
+    {
+      "id": "food-awadhi-biryani",
+      "keywords": [
+        "awadhi biryani",
+        "awadhi biryani lucknow"
+      ],
+      "answer": "Awadhi Biryani in Lucknow (Chowk & Aminabad): Delicate, slow-cooked dum biryani — subtler than its Hyderabadi cousin, perfumed with saffron and kewra.",
+      "links": [
+        {
+          "label": "Food in Lucknow",
+          "href": "/cities/lucknow#food-title"
+        }
+      ]
+    },
+    {
+      "id": "food-lucknow-kulfi",
+      "keywords": [
+        "kulfi falooda",
+        "kulfi falooda lucknow"
+      ],
+      "answer": "Kulfi Falooda in Lucknow (Chowk): Dense, slow-reduced kulfi topped with falooda vermicelli — Chowk's after-dinner institution.",
+      "links": [
+        {
+          "label": "Food in Lucknow",
+          "href": "/cities/lucknow#food-title"
+        }
+      ]
+    },
+    {
+      "id": "food-lucknowi-chaat",
+      "keywords": [
+        "lucknowi chaat",
+        "lucknowi chaat lucknow"
+      ],
+      "answer": "Lucknowi Chaat in Lucknow (Hazratganj): Basket chaat and matar tikki in Hazratganj — sweet, tangy and theatrical.",
+      "links": [
+        {
+          "label": "Food in Lucknow",
+          "href": "/cities/lucknow#food-title"
+        }
+      ]
+    },
+    {
+      "id": "food-agra-petha",
+      "keywords": [
+        "agra petha",
+        "agra petha agra"
+      ],
+      "answer": "Agra Petha in Agra (Noori Darwaza & Sadar): Translucent candied ash-gourd in a dozen flavours — the souvenir every visitor carries home.",
+      "links": [
+        {
+          "label": "Food in Agra",
+          "href": "/cities/agra#food-title"
+        }
+      ]
+    },
+    {
+      "id": "food-bedai-jalebi",
+      "keywords": [
+        "bedai jalebi",
+        "bedai jalebi agra"
+      ],
+      "answer": "Bedai & Jalebi in Agra (Old city): Crisp stuffed bedai with spicy aloo, followed by hot jalebi — Agra's morning ritual.",
+      "links": [
+        {
+          "label": "Food in Agra",
+          "href": "/cities/agra#food-title"
+        }
+      ]
+    },
+    {
+      "id": "food-agra-mughlai",
+      "keywords": [
+        "mughlai feast",
+        "mughlai feast agra"
+      ],
+      "answer": "Mughlai Feast in Agra (Sadar Bazaar): Rich kormas, kebabs and tandoori breads in the city that perfected imperial cuisine.",
+      "links": [
+        {
+          "label": "Food in Agra",
+          "href": "/cities/agra#food-title"
+        }
+      ]
+    },
+    {
+      "id": "food-prayagraj-kachori",
+      "keywords": [
+        "kachori-sabzi",
+        "kachori-sabzi prayagraj"
+      ],
+      "answer": "Kachori-Sabzi in Prayagraj (Katra & Chowk): Fat, crisp kachoris with fiery aloo sabzi — Prayagraj's definitive breakfast.",
+      "links": [
+        {
+          "label": "Food in Prayagraj",
+          "href": "/cities/prayagraj#food-title"
+        }
+      ]
+    },
+    {
+      "id": "food-loknath-lanes",
+      "keywords": [
+        "loknath street food",
+        "loknath street food prayagraj"
+      ],
+      "answer": "Loknath Street Food in Prayagraj (Loknath, Chowk): A legendary lane of samosas, lassi, rabri and chaat that's been feeding the old city for generations.",
+      "links": [
+        {
+          "label": "Food in Prayagraj",
+          "href": "/cities/prayagraj#food-title"
+        }
+      ]
+    },
+    {
+      "id": "food-prayagraj-lassi",
+      "keywords": [
+        "kulhad lassi rabri",
+        "kulhad lassi rabri prayagraj"
+      ],
+      "answer": "Kulhad Lassi & Rabri in Prayagraj (Civil Lines): Thick lassi topped with malai and a spoon of rabri — the cure for a hot afternoon.",
+      "links": [
+        {
+          "label": "Food in Prayagraj",
+          "href": "/cities/prayagraj#food-title"
+        }
+      ]
+    },
+    {
+      "id": "food-banarasi-kachori",
+      "keywords": [
+        "kachori-sabzi",
+        "kachori-sabzi varanasi"
+      ],
+      "answer": "Kachori-Sabzi in Varanasi (Vishwanath Gali): Small, puffed kachoris with a tangy pumpkin-potato sabzi in the lanes behind the ghats.",
+      "links": [
+        {
+          "label": "Food in Varanasi",
+          "href": "/cities/varanasi#food-title"
+        }
+      ]
+    },
+    {
+      "id": "food-malaiyo",
+      "keywords": [
+        "malaiyo",
+        "malaiyo varanasi"
+      ],
+      "answer": "Malaiyo in Varanasi (Chowk & Godowlia): A saffron-flecked milk foam set by the winter dew overnight — light as a cloud, sold only on cold mornings.",
+      "links": [
+        {
+          "label": "Food in Varanasi",
+          "href": "/cities/varanasi#food-title"
+        }
+      ]
+    },
+    {
+      "id": "food-banarasi-paan",
+      "keywords": [
+        "banarasi paan",
+        "banarasi paan varanasi"
+      ],
+      "answer": "Banarasi Paan in Varanasi (Godowlia): Betel leaf folded around gulkand, saunf and secrets — the city's most famous mouthful.",
+      "links": [
+        {
+          "label": "Food in Varanasi",
+          "href": "/cities/varanasi#food-title"
+        }
+      ]
+    },
+    {
+      "id": "food-banarasi-lassi",
+      "keywords": [
+        "banarasi lassi",
+        "banarasi lassi varanasi"
+      ],
+      "answer": "Banarasi Lassi in Varanasi (Godowlia & Assi): Hand-churned lassi in a kulhad, crowned with malai and dry fruit.",
+      "links": [
+        {
+          "label": "Food in Varanasi",
+          "href": "/cities/varanasi#food-title"
+        }
+      ]
+    },
+    {
+      "id": "food-ayodhya-peda",
+      "keywords": [
+        "peda laddu prasad",
+        "peda laddu prasad ayodhya"
+      ],
+      "answer": "Peda & Laddu Prasad in Ayodhya (Hanuman Garhi lanes): Milk pedas and besan laddus from the temple-lane sweet shops — offered at the temples and carried home.",
+      "links": [
+        {
+          "label": "Food in Ayodhya",
+          "href": "/cities/ayodhya#food-title"
+        }
+      ]
+    },
+    {
+      "id": "food-ayodhya-kachori",
+      "keywords": [
+        "kachori jalebi",
+        "kachori jalebi ayodhya"
+      ],
+      "answer": "Kachori & Jalebi in Ayodhya (Ram Path): Hot kachoris with aloo sabzi and fresh jalebi near the temple approach roads.",
+      "links": [
+        {
+          "label": "Food in Ayodhya",
+          "href": "/cities/ayodhya#food-title"
+        }
+      ]
+    },
+    {
+      "id": "food-ayodhya-thali",
+      "keywords": [
+        "satvik bhojanalaya thali",
+        "satvik bhojanalaya thali ayodhya"
+      ],
+      "answer": "Satvik Bhojanalaya Thali in Ayodhya (Near Ram Janmabhoomi): Simple onion-garlic-free thalis of dal, sabzi, puri and kheer, in keeping with the temple town.",
+      "links": [
+        {
+          "label": "Food in Ayodhya",
+          "href": "/cities/ayodhya#food-title"
+        }
+      ]
+    },
+    {
+      "id": "shop-naveen-market",
+      "keywords": [
+        "naveen market"
+      ],
+      "answer": "Naveen Market (Parade): Fabric, ready-to-wear, footwear and bridal shopping at local prices.",
+      "links": [
+        {
+          "label": "See Naveen Market",
+          "href": "/shopping#naveen-market"
+        }
+      ]
+    },
+    {
+      "id": "shop-sisamau-bazaar",
+      "keywords": [
+        "sisamau bazaar"
+      ],
+      "answer": "Sisamau Bazaar (Sisamau): Brass and steel utensils, spices, wedding trousseau and everyday bargains.",
+      "links": [
+        {
+          "label": "See Sisamau Bazaar",
+          "href": "/shopping#sisamau-bazaar"
+        }
+      ]
+    },
+    {
+      "id": "shop-gumti-no-5",
+      "keywords": [
+        "gumti no 5"
+      ],
+      "answer": "Gumti No. 5 (Gumti No. 5): Bangles, ethnic wear, cosmetics and festive accessories in a dense, glittering market.",
+      "links": [
+        {
+          "label": "See Gumti No. 5",
+          "href": "/shopping#gumti-no-5"
+        }
+      ]
+    },
+    {
+      "id": "shop-bada-chauraha",
+      "keywords": [
+        "bada chauraha"
+      ],
+      "answer": "Bada Chauraha (Bada Chauraha): Wholesale textiles, electricals and the famous Thaggu Ke Laddu sweet shop.",
+      "links": [
+        {
+          "label": "See Bada Chauraha",
+          "href": "/shopping#bada-chauraha"
+        }
+      ]
+    },
+    {
+      "id": "shop-arya-nagar-market",
+      "keywords": [
+        "arya nagar market"
+      ],
+      "answer": "Arya Nagar Market (Arya Nagar): Boutiques and branded stores by day, chaat and kulfi stalls by night.",
+      "links": [
+        {
+          "label": "See Arya Nagar Market",
+          "href": "/shopping#arya-nagar-market"
+        }
+      ]
+    },
+    {
+      "id": "shop-z-square-mall",
+      "keywords": [
+        "z square mall"
+      ],
+      "answer": "Z Square Mall (Mall Road): Brands, a multiplex and a food court — air-conditioned relief in peak summer.",
+      "links": [
+        {
+          "label": "See Z Square Mall",
+          "href": "/shopping#z-square-mall"
+        }
+      ]
+    },
+    {
+      "id": "shop-jajmau-leather",
+      "keywords": [
+        "jajmau leather market",
+        "jajmau leather"
+      ],
+      "answer": "Jajmau Leather Market (Jajmau): Factory-outlet bags, belts, jackets and saddlery from India's leather capital.",
+      "links": [
+        {
+          "label": "See Jajmau Leather Market",
+          "href": "/shopping#jajmau-leather"
+        }
+      ]
+    },
+    {
+      "id": "shop-aminabad-chikankari",
+      "keywords": [
+        "chikankari at aminabad",
+        "aminabad chikankari"
+      ],
+      "answer": "Chikankari at Aminabad (Aminabad): Hand-embroidered chikan kurtas, sarees and dupattas at every price point.",
+      "links": [
+        {
+          "label": "Shopping in Lucknow",
+          "href": "/cities/lucknow#shop-title"
+        }
+      ]
+    },
+    {
+      "id": "shop-chowk-lucknow",
+      "keywords": [
+        "chowk",
+        "chowk lucknow"
+      ],
+      "answer": "Chowk (Chowk): Old-city chikan workshops, attar perfumers and silver work.",
+      "links": [
+        {
+          "label": "Shopping in Lucknow",
+          "href": "/cities/lucknow#shop-title"
+        }
+      ]
+    },
+    {
+      "id": "shop-hazratganj-shopping",
+      "keywords": [
+        "hazratganj",
+        "hazratganj shopping"
+      ],
+      "answer": "Hazratganj (Hazratganj): Bookshops, boutiques and Lucknow's most elegant promenade.",
+      "links": [
+        {
+          "label": "Shopping in Lucknow",
+          "href": "/cities/lucknow#shop-title"
+        }
+      ]
+    },
+    {
+      "id": "shop-agra-marble-inlay",
+      "keywords": [
+        "marble inlay workshops",
+        "agra marble inlay"
+      ],
+      "answer": "Marble Inlay Workshops (Tajganj): Pietra dura tabletops, boxes and coasters from artisans descended from the Taj's craftsmen.",
+      "links": [
+        {
+          "label": "Shopping in Agra",
+          "href": "/cities/agra#shop-title"
+        }
+      ]
+    },
+    {
+      "id": "shop-sadar-bazaar-agra",
+      "keywords": [
+        "sadar bazaar",
+        "sadar bazaar agra"
+      ],
+      "answer": "Sadar Bazaar (Sadar Bazaar): Leather shoes and bags, petha and evening street food.",
+      "links": [
+        {
+          "label": "Shopping in Agra",
+          "href": "/cities/agra#shop-title"
+        }
+      ]
+    },
+    {
+      "id": "shop-civil-lines-prayagraj",
+      "keywords": [
+        "civil lines market",
+        "civil lines prayagraj"
+      ],
+      "answer": "Civil Lines Market (Civil Lines): Books, sweets and everyday shopping around the old colonial grid.",
+      "links": [
+        {
+          "label": "Shopping in Prayagraj",
+          "href": "/cities/prayagraj#shop-title"
+        }
+      ]
+    },
+    {
+      "id": "shop-katra-market",
+      "keywords": [
+        "katra market"
+      ],
+      "answer": "Katra Market (Katra): Student-friendly clothes, stationery and street food near the university.",
+      "links": [
+        {
+          "label": "Shopping in Prayagraj",
+          "href": "/cities/prayagraj#shop-title"
+        }
+      ]
+    },
+    {
+      "id": "shop-banarasi-silk",
+      "keywords": [
+        "banarasi silk sarees",
+        "banarasi silk"
+      ],
+      "answer": "Banarasi Silk Sarees (Peeli Kothi & Madanpura): Zari-woven silk from weaver clusters — ask for the Silk Mark tag.",
+      "links": [
+        {
+          "label": "Shopping in Varanasi",
+          "href": "/cities/varanasi#shop-title"
+        }
+      ]
+    },
+    {
+      "id": "shop-vishwanath-gali",
+      "keywords": [
+        "vishwanath gali"
+      ],
+      "answer": "Vishwanath Gali (Vishwanath Gali): Rudraksha, brass idols, wooden toys and puja items in a narrow temple lane.",
+      "links": [
+        {
+          "label": "Shopping in Varanasi",
+          "href": "/cities/varanasi#shop-title"
+        }
+      ]
+    },
+    {
+      "id": "shop-godowlia-market",
+      "keywords": [
+        "godowlia market"
+      ],
+      "answer": "Godowlia Market (Godowlia): Everything at once: fabric, bangles, paan and sweets near the main ghats.",
+      "links": [
+        {
+          "label": "Shopping in Varanasi",
+          "href": "/cities/varanasi#shop-title"
+        }
+      ]
+    },
+    {
+      "id": "shop-ram-path-market",
+      "keywords": [
+        "ram path bazaar",
+        "ram path market"
+      ],
+      "answer": "Ram Path Bazaar (Ram Path): Puja items, idols, tulsi malas and souvenirs along the redeveloped temple road.",
+      "links": [
+        {
+          "label": "Shopping in Ayodhya",
+          "href": "/cities/ayodhya#shop-title"
+        }
+      ]
+    },
+    {
+      "id": "shop-hanuman-garhi-sweets",
+      "keywords": [
+        "temple lane sweets",
+        "hanuman garhi sweets"
+      ],
+      "answer": "Temple Lane Sweets (Hanuman Garhi): Pedas, laddus and prasad boxes to carry home.",
+      "links": [
+        {
+          "label": "Shopping in Ayodhya",
+          "href": "/cities/ayodhya#shop-title"
+        }
+      ]
+    },
+    {
+      "id": "outdoor-green-park-stadium",
+      "keywords": [
+        "green park stadium"
+      ],
+      "answer": "Green Park Stadium: One of India's oldest Test venues, home to roaring crowds since the 1950s — catch a match day if you can.",
+      "links": [
+        {
+          "label": "See Green Park Stadium",
+          "href": "/outdoor-sports#green-park-stadium"
+        }
+      ]
+    },
+    {
+      "id": "outdoor-allen-forest-zoo",
+      "keywords": [
+        "allen forest zoo"
+      ],
+      "answer": "Allen Forest Zoo: Long woodland walks among tigers, rhinos and deer, with a boating lake in the middle.",
+      "links": [
+        {
+          "label": "See Allen Forest Zoo",
+          "href": "/outdoor-sports#allen-forest-zoo"
+        }
+      ]
+    },
+    {
+      "id": "outdoor-moti-jheel-promenade",
+      "keywords": [
+        "moti jheel promenade"
+      ],
+      "answer": "Moti Jheel Promenade: Kanpur's favourite jogging loop at dawn and family hangout by dusk, ringed by lawns and food stalls.",
+      "links": [
+        {
+          "label": "See Moti Jheel Promenade",
+          "href": "/outdoor-sports#moti-jheel-promenade"
+        }
+      ]
+    },
+    {
+      "id": "outdoor-bithoor-boating",
+      "keywords": [
+        "bithoor riverfront"
+      ],
+      "answer": "Bithoor Riverfront: Row out on the Ganga from the ghats of Bithoor — magical at sunrise, peaceful at any hour.",
+      "links": [
+        {
+          "label": "See Bithoor Riverfront",
+          "href": "/outdoor-sports#bithoor-boating"
+        }
+      ]
+    },
+    {
+      "id": "outdoor-nana-rao-park",
+      "keywords": [
+        "nana rao park"
+      ],
+      "answer": "Nana Rao Park: Wide lawns, old trees and walking tracks in the heart of the city, with a toy train for kids.",
+      "links": [
+        {
+          "label": "See Nana Rao Park",
+          "href": "/outdoor-sports#nana-rao-park"
+        }
+      ]
+    },
+    {
+      "id": "outdoor-multi-sport-arena",
+      "keywords": [
+        "kamla club sports grounds"
+      ],
+      "answer": "Kamla Club Sports Grounds: Tennis, swimming and squash in a historic members' club setting — day passes for guests on request.",
+      "links": [
+        {
+          "label": "See Kamla Club Sports Grounds",
+          "href": "/outdoor-sports#multi-sport-arena"
+        }
+      ]
+    },
+    {
+      "id": "place-bara-imambara",
+      "keywords": [
+        "bara imambara bhool bhulaiya",
+        "bara imambara"
+      ],
+      "answer": "Bara Imambara & Bhool Bhulaiya, Lucknow: Nawab Asaf-ud-Daula's 1784 masterpiece with one of the world's largest arched halls built without beams — and a maze to get lost in.",
+      "links": [
+        {
+          "label": "Places in Lucknow",
+          "href": "/cities/lucknow#places-title"
+        }
+      ]
+    },
+    {
+      "id": "place-chota-imambara",
+      "keywords": [
+        "chota imambara"
+      ],
+      "answer": "Chota Imambara, Lucknow: A jewel-box of chandeliers and gilded domes, famously luminous when lit for Muharram — the 'Palace of Lights'.",
+      "links": [
+        {
+          "label": "Places in Lucknow",
+          "href": "/cities/lucknow#places-title"
+        }
+      ]
+    },
+    {
+      "id": "place-rumi-darwaza",
+      "keywords": [
+        "rumi darwaza"
+      ],
+      "answer": "Rumi Darwaza, Lucknow: A 60-foot Awadhi gateway that became the city's emblem — walk through it at golden hour for the classic Lucknow frame.",
+      "links": [
+        {
+          "label": "Places in Lucknow",
+          "href": "/cities/lucknow#places-title"
+        }
+      ]
+    },
+    {
+      "id": "place-the-residency",
+      "keywords": [
+        "the residency"
+      ],
+      "answer": "The Residency, Lucknow: Shell-scarred ruins and lawns that held out through the 1857 siege of Lucknow, with a small museum telling the story.",
+      "links": [
+        {
+          "label": "Places in Lucknow",
+          "href": "/cities/lucknow#places-title"
+        }
+      ]
+    },
+    {
+      "id": "place-hazratganj",
+      "keywords": [
+        "hazratganj"
+      ],
+      "answer": "Hazratganj, Lucknow: Lucknow's elegant high street — 'ganjing' here means a slow evening stroll, a coffee and a little chikankari shopping.",
+      "links": [
+        {
+          "label": "Places in Lucknow",
+          "href": "/cities/lucknow#places-title"
+        }
+      ]
+    },
+    {
+      "id": "place-ambedkar-memorial-park",
+      "keywords": [
+        "ambedkar memorial park"
+      ],
+      "answer": "Ambedkar Memorial Park, Lucknow: A vast sandstone memorial park on the Gomti — colossal elephants, sweeping plazas and some of the city's best sunset views.",
+      "links": [
+        {
+          "label": "Places in Lucknow",
+          "href": "/cities/lucknow#places-title"
+        }
+      ]
+    },
+    {
+      "id": "place-taj-mahal",
+      "keywords": [
+        "taj mahal"
+      ],
+      "answer": "Taj Mahal, Agra: Shah Jahan's marble elegy on the Yamuna. Go at sunrise for soft light and thinner crowds — and remember it's closed on Fridays.",
+      "links": [
+        {
+          "label": "Places in Agra",
+          "href": "/cities/agra#places-title"
+        }
+      ]
+    },
+    {
+      "id": "place-agra-fort",
+      "keywords": [
+        "agra fort"
+      ],
+      "answer": "Agra Fort, Agra: A red-sandstone citadel of Mughal emperors, with marble pavilions where Shah Jahan spent his last years gazing at the Taj.",
+      "links": [
+        {
+          "label": "Places in Agra",
+          "href": "/cities/agra#places-title"
+        }
+      ]
+    },
+    {
+      "id": "place-fatehpur-sikri",
+      "keywords": [
+        "fatehpur sikri"
+      ],
+      "answer": "Fatehpur Sikri, Agra: Akbar's abandoned capital about 40 km away — the Buland Darwaza, Panch Mahal and the lattice-screened tomb of Salim Chishti.",
+      "links": [
+        {
+          "label": "Places in Agra",
+          "href": "/cities/agra#places-title"
+        }
+      ]
+    },
+    {
+      "id": "place-mehtab-bagh",
+      "keywords": [
+        "mehtab bagh"
+      ],
+      "answer": "Mehtab Bagh, Agra: A Mughal 'moonlight garden' across the Yamuna, perfectly aligned with the Taj — the calmest place in Agra to watch sunset.",
+      "links": [
+        {
+          "label": "Places in Agra",
+          "href": "/cities/agra#places-title"
+        }
+      ]
+    },
+    {
+      "id": "place-itmad-ud-daulah",
+      "keywords": [
+        "itmad-ud-daulah",
+        "itmad ud daulah"
+      ],
+      "answer": "Itmad-ud-Daulah, Agra: The 'Baby Taj' — a delicate marble tomb covered in pietra dura inlay that inspired the great mausoleum downstream.",
+      "links": [
+        {
+          "label": "Places in Agra",
+          "href": "/cities/agra#places-title"
+        }
+      ]
+    },
+    {
+      "id": "place-triveni-sangam",
+      "keywords": [
+        "triveni sangam"
+      ],
+      "answer": "Triveni Sangam, Prayagraj: The sacred meeting point of the Ganga, Yamuna and the mythical Saraswati. Take a boat out at dawn to see the two rivers' colours meet.",
+      "links": [
+        {
+          "label": "Places in Prayagraj",
+          "href": "/cities/prayagraj#places-title"
+        }
+      ]
+    },
+    {
+      "id": "place-anand-bhawan",
+      "keywords": [
+        "anand bhawan"
+      ],
+      "answer": "Anand Bhawan, Prayagraj: The Nehru family home turned museum — rooms where the freedom struggle was planned, preserved much as they were left.",
+      "links": [
+        {
+          "label": "Places in Prayagraj",
+          "href": "/cities/prayagraj#places-title"
+        }
+      ]
+    },
+    {
+      "id": "place-allahabad-fort",
+      "keywords": [
+        "allahabad fort akshayavat",
+        "allahabad fort"
+      ],
+      "answer": "Allahabad Fort & Akshayavat, Prayagraj: Akbar's riverside fort by the Sangam; the revered Akshayavat, the 'immortal banyan', and Patalpuri temple are open to pilgrims.",
+      "links": [
+        {
+          "label": "Places in Prayagraj",
+          "href": "/cities/prayagraj#places-title"
+        }
+      ]
+    },
+    {
+      "id": "place-khusro-bagh",
+      "keywords": [
+        "khusro bagh"
+      ],
+      "answer": "Khusro Bagh, Prayagraj: A walled Mughal garden holding the sandstone tombs of Prince Khusrau, his mother and sister — fine carving in a quiet grove.",
+      "links": [
+        {
+          "label": "Places in Prayagraj",
+          "href": "/cities/prayagraj#places-title"
+        }
+      ]
+    },
+    {
+      "id": "place-chandrashekhar-azad-park",
+      "keywords": [
+        "chandrashekhar azad park"
+      ],
+      "answer": "Chandrashekhar Azad Park, Prayagraj: The city's largest park, where revolutionary Chandrashekhar Azad made his last stand — home to the Allahabad Museum too.",
+      "links": [
+        {
+          "label": "Places in Prayagraj",
+          "href": "/cities/prayagraj#places-title"
+        }
+      ]
+    },
+    {
+      "id": "place-dashashwamedh-ghat",
+      "keywords": [
+        "dashashwamedh ghat ganga aarti",
+        "dashashwamedh ghat"
+      ],
+      "answer": "Dashashwamedh Ghat Ganga Aarti, Varanasi: Every evening, priests in saffron swing tiered brass lamps in unison as bells and chants roll across the river. Arrive early for a spot.",
+      "links": [
+        {
+          "label": "Places in Varanasi",
+          "href": "/cities/varanasi#places-title"
+        }
+      ]
+    },
+    {
+      "id": "place-kashi-vishwanath",
+      "keywords": [
+        "shri kashi vishwanath dham",
+        "kashi vishwanath"
+      ],
+      "answer": "Shri Kashi Vishwanath Dham, Varanasi: One of the twelve Jyotirlingas, now reached by a broad corridor straight from the ghats. Phones and bags go in lockers outside.",
+      "links": [
+        {
+          "label": "Places in Varanasi",
+          "href": "/cities/varanasi#places-title"
+        }
+      ]
+    },
+    {
+      "id": "place-assi-ghat",
+      "keywords": [
+        "assi ghat sunrise",
+        "assi ghat"
+      ],
+      "answer": "Assi Ghat Sunrise, Varanasi: Subah-e-Banaras: a dawn aarti, music and yoga on the southernmost ghat, followed by chai as the city wakes.",
+      "links": [
+        {
+          "label": "Places in Varanasi",
+          "href": "/cities/varanasi#places-title"
+        }
+      ]
+    },
+    {
+      "id": "place-ghats-boat-ride",
+      "keywords": [
+        "boat ride along the ghats",
+        "ghats boat ride"
+      ],
+      "answer": "Boat Ride Along the Ghats, Varanasi: Glide past 80-plus ghats — from Assi to Manikarnika — and see the city's whole cycle of life from the water.",
+      "links": [
+        {
+          "label": "Places in Varanasi",
+          "href": "/cities/varanasi#places-title"
+        }
+      ]
+    },
+    {
+      "id": "place-sarnath",
+      "keywords": [
+        "sarnath"
+      ],
+      "answer": "Sarnath, Varanasi: Where the Buddha gave his first sermon: the great Dhamek Stupa, monastery ruins and a museum holding the Ashokan lion capital.",
+      "links": [
+        {
+          "label": "Places in Varanasi",
+          "href": "/cities/varanasi#places-title"
+        }
+      ]
+    },
+    {
+      "id": "place-bhu",
+      "keywords": [
+        "banaras hindu university",
+        "bhu"
+      ],
+      "answer": "Banaras Hindu University, Varanasi: A leafy 1,300-acre campus with the New Vishwanath Temple and the Bharat Kala Bhavan museum of miniature paintings and textiles.",
+      "links": [
+        {
+          "label": "Places in Varanasi",
+          "href": "/cities/varanasi#places-title"
+        }
+      ]
+    },
+    {
+      "id": "place-ram-janmabhoomi-mandir",
+      "keywords": [
+        "shri ram janmabhoomi mandir",
+        "ram janmabhoomi mandir"
+      ],
+      "answer": "Shri Ram Janmabhoomi Mandir, Ayodhya: The grand Nagara-style temple consecrated in 2024 at Lord Ram's birthplace. Expect security checks — carry minimal belongings.",
+      "links": [
+        {
+          "label": "Places in Ayodhya",
+          "href": "/cities/ayodhya#places-title"
+        }
+      ]
+    },
+    {
+      "id": "place-hanuman-garhi",
+      "keywords": [
+        "hanuman garhi"
+      ],
+      "answer": "Hanuman Garhi, Ayodhya: A hilltop fort-temple reached by 76 steps; tradition says you pay respects to Hanuman here before visiting Ram Lalla.",
+      "links": [
+        {
+          "label": "Places in Ayodhya",
+          "href": "/cities/ayodhya#places-title"
+        }
+      ]
+    },
+    {
+      "id": "place-kanak-bhawan",
+      "keywords": [
+        "kanak bhawan"
+      ],
+      "answer": "Kanak Bhawan, Ayodhya: The 'golden palace', said to have been gifted to Sita by Kaikeyi — known for its gold-crowned idols and devotional music.",
+      "links": [
+        {
+          "label": "Places in Ayodhya",
+          "href": "/cities/ayodhya#places-title"
+        }
+      ]
+    },
+    {
+      "id": "place-ram-ki-paidi",
+      "keywords": [
+        "ram ki paidi"
+      ],
+      "answer": "Ram ki Paidi, Ayodhya: A chain of ghats on the Saryu that becomes a river of lamps during Deepotsav, with lights and fountains most evenings.",
+      "links": [
+        {
+          "label": "Places in Ayodhya",
+          "href": "/cities/ayodhya#places-title"
+        }
+      ]
+    },
+    {
+      "id": "place-saryu-aarti",
+      "keywords": [
+        "saryu ghat aarti",
+        "saryu aarti"
+      ],
+      "answer": "Saryu Ghat Aarti, Ayodhya: The evening aarti at Naya Ghat: conch shells, lamp smoke and floating diyas drifting down the wide, slow Saryu.",
+      "links": [
+        {
+          "label": "Places in Ayodhya",
+          "href": "/cities/ayodhya#places-title"
+        }
+      ]
+    },
+    {
+      "id": "place-guptar-ghat",
+      "keywords": [
+        "guptar ghat"
+      ],
+      "answer": "Guptar Ghat, Ayodhya: A peaceful ghat in a green cantonment area, where Lord Ram is believed to have taken jal samadhi — lovely in the morning.",
+      "links": [
+        {
+          "label": "Places in Ayodhya",
+          "href": "/cities/ayodhya#places-title"
+        }
+      ]
+    },
+    {
+      "id": "campus-iit-kanpur",
+      "keywords": [
+        "iit kanpur"
+      ],
+      "answer": "IIT Kanpur (Kalyanpur): Founded in 1959, one of India's premier engineering and research institutes, with a sprawling green campus and its own airstrip.",
+      "links": [
+        {
+          "label": "Campus Life",
+          "href": "/discover-stay/campus#iit-kanpur"
+        }
+      ]
+    },
+    {
+      "id": "campus-hbtu",
+      "keywords": [
+        "harcourt butler technical university",
+        "hbtu"
+      ],
+      "answer": "Harcourt Butler Technical University (Nawabganj): Established in 1921, renowned for chemical, oil and food technology — one of the oldest technical schools in north India.",
+      "links": [
+        {
+          "label": "Campus Life",
+          "href": "/discover-stay/campus#hbtu"
+        }
+      ]
+    },
+    {
+      "id": "campus-gsvm",
+      "keywords": [
+        "gsvm medical college",
+        "gsvm"
+      ],
+      "answer": "GSVM Medical College (Swaroop Nagar): Ganesh Shankar Vidyarthi Memorial Medical College, a leading government medical college attached to LLR (Hallett) Hospital.",
+      "links": [
+        {
+          "label": "Campus Life",
+          "href": "/discover-stay/campus#gsvm"
+        }
+      ]
+    },
+    {
+      "id": "campus-csjmu",
+      "keywords": [
+        "chhatrapati shahu ji maharaj university",
+        "csjmu"
+      ],
+      "answer": "Chhatrapati Shahu Ji Maharaj University (Kalyanpur): The state university affiliating hundreds of colleges, with a busy campus offering arts, science, law and management.",
+      "links": [
+        {
+          "label": "Campus Life",
+          "href": "/discover-stay/campus#csjmu"
+        }
+      ]
+    },
+    {
+      "id": "campus-christ-church-college",
+      "keywords": [
+        "christ church college"
+      ],
+      "answer": "Christ Church College (Mall Road): Founded in 1866, one of the oldest colleges in the region, known for its historic campus and strong humanities faculty.",
+      "links": [
+        {
+          "label": "Campus Life",
+          "href": "/discover-stay/campus#christ-church-college"
+        }
+      ]
+    },
+    {
+      "id": "campus-dav-college",
+      "keywords": [
+        "dav college"
+      ],
+      "answer": "DAV College (Civil Lines): A long-established postgraduate college with large arts, commerce and law departments and a lively student culture.",
+      "links": [
+        {
+          "label": "Campus Life",
+          "href": "/discover-stay/campus#dav-college"
+        }
+      ]
+    },
+    {
+      "id": "metro-iit-kanpur",
+      "keywords": [
+        "iit kanpur metro",
+        "iit kanpur station"
+      ],
+      "answer": "IIT Kanpur is on Kanpur Metro's Orange Line (running now).",
+      "links": [
+        {
+          "label": "IIT Kanpur station guide",
+          "href": "/discover-stay/metro-lines#station-iit-kanpur"
+        }
+      ]
+    },
+    {
+      "id": "metro-kalyanpur",
+      "keywords": [
+        "kalyanpur metro",
+        "kalyanpur station"
+      ],
+      "answer": "Kalyanpur is on Kanpur Metro's Orange Line (running now).",
+      "links": [
+        {
+          "label": "Kalyanpur station guide",
+          "href": "/discover-stay/metro-lines#station-kalyanpur"
+        }
+      ]
+    },
+    {
+      "id": "metro-spm-hospital",
+      "keywords": [
+        "spm hospital metro",
+        "spm hospital station"
+      ],
+      "answer": "SPM Hospital is on Kanpur Metro's Orange Line (running now).",
+      "links": [
+        {
+          "label": "SPM Hospital station guide",
+          "href": "/discover-stay/metro-lines#station-spm-hospital"
+        }
+      ]
+    },
+    {
+      "id": "metro-vishwavidyalaya",
+      "keywords": [
+        "vishwavidyalaya csjm university metro",
+        "vishwavidyalaya csjm university station"
+      ],
+      "answer": "Vishwavidyalaya (CSJM University) is on Kanpur Metro's Orange Line (running now).",
+      "links": [
+        {
+          "label": "Vishwavidyalaya (CSJM University) station guide",
+          "href": "/discover-stay/metro-lines#station-vishwavidyalaya"
+        }
+      ]
+    },
+    {
+      "id": "metro-gurudev-chauraha",
+      "keywords": [
+        "gurudev chauraha metro",
+        "gurudev chauraha station"
+      ],
+      "answer": "Gurudev Chauraha is on Kanpur Metro's Orange Line (running now).",
+      "links": [
+        {
+          "label": "Gurudev Chauraha station guide",
+          "href": "/discover-stay/metro-lines#station-gurudev-chauraha"
+        }
+      ]
+    },
+    {
+      "id": "metro-geeta-nagar",
+      "keywords": [
+        "geeta nagar metro",
+        "geeta nagar station"
+      ],
+      "answer": "Geeta Nagar is on Kanpur Metro's Orange Line (running now).",
+      "links": [
+        {
+          "label": "Geeta Nagar station guide",
+          "href": "/discover-stay/metro-lines#station-geeta-nagar"
+        }
+      ]
+    },
+    {
+      "id": "metro-rawatpur",
+      "keywords": [
+        "rawatpur metro",
+        "rawatpur station"
+      ],
+      "answer": "Rawatpur is on Kanpur Metro's Orange Line (running now).",
+      "links": [
+        {
+          "label": "Rawatpur station guide",
+          "href": "/discover-stay/metro-lines#station-rawatpur"
+        }
+      ]
+    },
+    {
+      "id": "metro-llr-hospital",
+      "keywords": [
+        "lala lajpat rai hospital metro",
+        "lala lajpat rai hospital station"
+      ],
+      "answer": "Lala Lajpat Rai Hospital is on Kanpur Metro's Orange Line (running now).",
+      "links": [
+        {
+          "label": "Lala Lajpat Rai Hospital station guide",
+          "href": "/discover-stay/metro-lines#station-llr-hospital"
+        }
+      ]
+    },
+    {
+      "id": "metro-moti-jheel",
+      "keywords": [
+        "moti jheel metro",
+        "moti jheel station"
+      ],
+      "answer": "Moti Jheel is on Kanpur Metro's Orange Line (running now).",
+      "links": [
+        {
+          "label": "Moti Jheel station guide",
+          "href": "/discover-stay/metro-lines#station-moti-jheel"
+        }
+      ]
+    },
+    {
+      "id": "metro-chunniganj",
+      "keywords": [
+        "chunniganj metro",
+        "chunniganj station"
+      ],
+      "answer": "Chunniganj is on Kanpur Metro's Orange Line (running now).",
+      "links": [
+        {
+          "label": "Chunniganj station guide",
+          "href": "/discover-stay/metro-lines#station-chunniganj"
+        }
+      ]
+    },
+    {
+      "id": "metro-naveen-market",
+      "keywords": [
+        "naveen market metro",
+        "naveen market station"
+      ],
+      "answer": "Naveen Market is on Kanpur Metro's Orange Line (running now).",
+      "links": [
+        {
+          "label": "Naveen Market station guide",
+          "href": "/discover-stay/metro-lines#station-naveen-market"
+        }
+      ]
+    },
+    {
+      "id": "metro-bada-chauraha",
+      "keywords": [
+        "bada chauraha metro",
+        "bada chauraha station"
+      ],
+      "answer": "Bada Chauraha is on Kanpur Metro's Orange Line (running now).",
+      "links": [
+        {
+          "label": "Bada Chauraha station guide",
+          "href": "/discover-stay/metro-lines#station-bada-chauraha"
+        }
+      ]
+    },
+    {
+      "id": "metro-nayaganj",
+      "keywords": [
+        "nayaganj metro",
+        "nayaganj station"
+      ],
+      "answer": "Nayaganj is on Kanpur Metro's Orange Line (running now).",
+      "links": [
+        {
+          "label": "Nayaganj station guide",
+          "href": "/discover-stay/metro-lines#station-nayaganj"
+        }
+      ]
+    },
+    {
+      "id": "metro-kanpur-central",
+      "keywords": [
+        "kanpur central metro",
+        "kanpur central station"
+      ],
+      "answer": "Kanpur Central is on Kanpur Metro's Orange Line (running now).",
+      "links": [
+        {
+          "label": "Kanpur Central station guide",
+          "href": "/discover-stay/metro-lines#station-kanpur-central"
+        }
+      ]
+    },
+    {
+      "id": "metro-jhakarkati",
+      "keywords": [
+        "jhakarkati bus terminal metro",
+        "jhakarkati bus terminal station"
+      ],
+      "answer": "Jhakarkati Bus Terminal is on Kanpur Metro's Orange Line (coming soon).",
+      "links": [
+        {
+          "label": "Jhakarkati Bus Terminal station guide",
+          "href": "/discover-stay/metro-lines#station-jhakarkati"
+        }
+      ]
+    },
+    {
+      "id": "metro-transport-nagar",
+      "keywords": [
+        "transport nagar metro",
+        "transport nagar station"
+      ],
+      "answer": "Transport Nagar is on Kanpur Metro's Orange Line (coming soon).",
+      "links": [
+        {
+          "label": "Transport Nagar station guide",
+          "href": "/discover-stay/metro-lines#station-transport-nagar"
+        }
+      ]
+    },
+    {
+      "id": "metro-baradevi",
+      "keywords": [
+        "baradevi metro",
+        "baradevi station"
+      ],
+      "answer": "Baradevi is on Kanpur Metro's Orange Line (coming soon).",
+      "links": [
+        {
+          "label": "Baradevi station guide",
+          "href": "/discover-stay/metro-lines#station-baradevi"
+        }
+      ]
+    },
+    {
+      "id": "metro-kidwai-nagar",
+      "keywords": [
+        "kidwai nagar metro",
+        "kidwai nagar station"
+      ],
+      "answer": "Kidwai Nagar is on Kanpur Metro's Orange Line (coming soon).",
+      "links": [
+        {
+          "label": "Kidwai Nagar station guide",
+          "href": "/discover-stay/metro-lines#station-kidwai-nagar"
+        }
+      ]
+    },
+    {
+      "id": "metro-vasant-vihar",
+      "keywords": [
+        "vasant vihar metro",
+        "vasant vihar station"
+      ],
+      "answer": "Vasant Vihar is on Kanpur Metro's Orange Line (coming soon).",
+      "links": [
+        {
+          "label": "Vasant Vihar station guide",
+          "href": "/discover-stay/metro-lines#station-vasant-vihar"
+        }
+      ]
+    },
+    {
+      "id": "metro-baudh-nagar",
+      "keywords": [
+        "baudh nagar metro",
+        "baudh nagar station"
+      ],
+      "answer": "Baudh Nagar is on Kanpur Metro's Orange Line (coming soon).",
+      "links": [
+        {
+          "label": "Baudh Nagar station guide",
+          "href": "/discover-stay/metro-lines#station-baudh-nagar"
+        }
+      ]
+    },
+    {
+      "id": "metro-naubasta",
+      "keywords": [
+        "naubasta metro",
+        "naubasta station"
+      ],
+      "answer": "Naubasta is on Kanpur Metro's Orange Line (coming soon).",
+      "links": [
+        {
+          "label": "Naubasta station guide",
+          "href": "/discover-stay/metro-lines#station-naubasta"
+        }
+      ]
+    }
+  ]
+}
