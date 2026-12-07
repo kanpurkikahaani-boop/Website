@@ -143,6 +143,15 @@ h4 {
 @keyframes chat-dot { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
 @media (prefers-reduced-motion: reduce) { .chat-pop, .chat-dot { animation: none; } }
 
+/* Audiobook: the paragraph being read, and room for the player bar. */
+.kkk-reading { background: color-mix(in srgb, var(--accent) 22%, transparent); border-radius: 8px; box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 22%, transparent); transition: background .3s; }
+:root[data-audio-open] [data-chat-button], :root[data-audio-open] .no-print.fixed.bottom-5 { bottom: 128px; }
+:root[data-audio-open] body { padding-bottom: 120px; }
+@media (min-width: 640px) {
+  :root[data-audio-open] [data-chat-button], :root[data-audio-open] .no-print.fixed.bottom-5 { bottom: 88px; }
+  :root[data-audio-open] body { padding-bottom: 80px; }
+}
+
 /* ── Utilities ─────────────────────────────────────────────────── */
 @utility font-urdu {
   font-family: var(--font-nastaliq), serif;

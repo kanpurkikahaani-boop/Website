@@ -3,6 +3,7 @@ import { isAuthorizedCron } from "@/lib/cron-auth";
 import { sendDailyDigest, sendDueBlogEmails } from "@/lib/newsletter/campaigns";
 import { sendConfirmation } from "@/lib/newsletter/subscribers";
 import { createServiceClient } from "@/lib/supabase/admin";
+import { translateNewPosts } from "@/lib/translate/posts";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -16,6 +17,7 @@ export async function GET(req: Request) {
   if (!isAuthorizedCron(req)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const db = createServiceClient();
   if (!db) return NextResponse.json({ error: "Supabase is not configured" }, { status: 503 });
+  const translated = await translateNewPosts(db);
   const blogs = await sendDueBlogEmails(db);
   const digest = await sendDailyDigest(db);
   // Subscribers from before double opt-in (or whose email failed): ask them to confirm, 50 a day.
@@ -26,5 +28,5 @@ export async function GET(req: Request) {
     await db.from("subscribers").update({ confirmation_sent_at: new Date().toISOString() }).eq("email", s.email);
     confirmations++;
   }
-  return NextResponse.json({ blogs, digest, confirmations }, { headers: { "Cache-Control": "no-store" } });
+  return NextResponse.json({ translated, blogs, digest, confirmations }, { headers: { "Cache-Control": "no-store" } });
 }

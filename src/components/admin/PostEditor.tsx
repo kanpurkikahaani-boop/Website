@@ -25,6 +25,7 @@ import { LinkTools } from "./LinkTools";
 import { SyndicatePanel } from "./SyndicationTools";
 import { RowsEditor } from "./RowsEditor";
 import { BubbleToolbar } from "./BubbleToolbar";
+import { TranslationsPanel } from "./TranslationsPanel";
 
 export interface EditorPost {
   id?: string;
@@ -48,6 +49,7 @@ export interface EditorPost {
   pullQuote: string;
   coverCaption: string;
   coverCredit: string;
+  audioUrl: string;
   keyFacts: KeyFact[];
   furtherReading: ReadingItem[];
   glossary: GlossaryItem[];
@@ -202,6 +204,7 @@ export function PostEditor({ initial, authors: initialAuthors, routes = [] }: { 
             pullQuote: post.pullQuote,
             coverCaption: post.coverCaption,
             coverCredit: post.coverCredit,
+            audioUrl: post.audioUrl,
             keyFacts: clean(post.keyFacts),
             furtherReading: clean(post.furtherReading),
             glossary: clean(post.glossary),
@@ -569,6 +572,16 @@ export function PostEditor({ initial, authors: initialAuthors, routes = [] }: { 
         <Field label="Credit" htmlFor="post-cover-credit" hint="e.g. Photo: Name, CC BY-SA 4.0, via Wikimedia Commons">
           <input id="post-cover-credit" value={post.coverCredit} onChange={(e) => update("coverCredit", e.target.value)} className={inputCls} />
         </Field>
+      </Section>
+
+      <Section title="Audio">
+        <Field label="Audio file (MP3)" htmlFor="post-audio" hint="Optional. An https link to a recorded MP3 (e.g. uploaded to Supabase Storage). Readers then hear it instead of the browser voice (English only).">
+          <input id="post-audio" value={post.audioUrl} onChange={(e) => update("audioUrl", e.target.value)} placeholder="https://…/story.mp3" className={inputCls} />
+        </Field>
+      </Section>
+
+      <Section title="Translations">
+        <TranslationsPanel postId={postId} />
       </Section>
 
       <Section title="Syndicate">

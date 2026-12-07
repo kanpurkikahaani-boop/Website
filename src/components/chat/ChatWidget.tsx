@@ -182,7 +182,7 @@ export function ChatWidget() {
             {messages.map((m) => (
               <div key={m.id} className={cn("flex flex-col", m.from === "user" ? "items-end" : "items-start")} data-chat-msg={m.from}>
                 <div className={cn("max-w-[85%] rounded-2xl px-3.5 py-2.5 text-[14.5px] leading-snug", m.from === "user" ? "rounded-ee-md bg-primary text-white" : "rounded-es-md border border-border bg-surface text-ink")}>
-                  {m.from === "bot" ? L(m.text) : m.text}
+                  {m.from === "bot" ? L(m.text) : <span data-no-translate>{m.text}</span>}
                   {m.links && m.links.length > 0 && (
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {m.links.map((l) => (

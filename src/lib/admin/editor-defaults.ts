@@ -12,6 +12,7 @@ export const EMPTY_RICH_FIELDS = {
   pullQuote: "",
   coverCaption: "",
   coverCredit: "",
+  audioUrl: "",
   coverFocal: "",
   keyFacts: [] as KeyFact[],
   furtherReading: [] as ReadingItem[],

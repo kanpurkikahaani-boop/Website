@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { BlogTranslations, type BlogTranslation } from "./BlogTranslations";
+import { AudioPlayer } from "./AudioPlayer";
 import { Clock } from "lucide-react";
 import { Breadcrumbs } from "@/components/sections/Breadcrumbs";
 import { InlineSignup } from "@/components/sections/InlineSignup";
@@ -58,8 +60,10 @@ export function ArticleView({
   related,
   adjacent,
   preview = false,
+  translations = [],
 }: {
   post: Post;
+  translations?: BlogTranslation[];
   related: PostSummary[];
   adjacent: { newer: PostSummary | null; older: PostSummary | null };
   preview?: false | "draft" | "scheduled" | "published";
@@ -84,6 +88,7 @@ export function ArticleView({
 
   return (
     <>
+      <BlogTranslations translations={translations} title={post.title} standfirst={post.standfirst ?? null} excerpt={post.excerpt ?? null} />
       {preview && (
         <p role="status" className="sticky top-0 z-[95] bg-dark px-4 py-2 text-center text-sm font-semibold text-accent">
           Preview — {preview === "published" ? "this is how the live post looks with your latest saved changes" : preview === "scheduled" ? "scheduled, not visible to readers yet" : "draft, not visible to readers"}
@@ -103,9 +108,12 @@ export function ArticleView({
               </>
             )}
           </p>
-          <h1 className="mt-3 text-[32px] font-bold leading-[1.12] tracking-tight text-ink md:text-[50px]">
+          <h1 className="mt-3 text-[32px] font-bold leading-[1.12] tracking-tight text-ink md:text-[50px]" data-blog-title>
             <Title title={post.title} emphasis={post.titleEmphasis} />
           </h1>
+          <div className="mt-4 flex justify-center">
+            <AudioPlayer audioUrl={post.audioUrl} wordCount={wordCount} />
+          </div>
           {(post.standfirst || post.excerpt) && (
             <p className="mx-auto mt-4 max-w-[680px] text-[18px] leading-relaxed text-muted md:text-[20px]">{post.standfirst || post.excerpt}</p>
           )}
@@ -155,7 +163,7 @@ export function ArticleView({
           <div className="min-w-0">
             {toc.length > 2 && <MobileToc items={toc} />}
             <div id="article-body" data-link-group="A" className="prose-kkk article-body mt-6 lg:mt-0">
-              <div id="introduction" className="scroll-mt-32" dangerouslySetInnerHTML={{ __html: intro }} />
+              <div id="introduction" className="scroll-mt-32" data-blog-body data-no-translate dangerouslySetInnerHTML={{ __html: intro }} />
               {post.pullQuote && (
                 <blockquote className="pull-quote">
                   <p>&ldquo;{post.pullQuote}&rdquo;</p>
@@ -164,7 +172,7 @@ export function ArticleView({
               )}
               <KeyFactsBox title={`${topic} at a glance`} facts={post.keyFacts} />
               {/* content_html is sanitized on the server (allowlist) before it is stored */}
-              <div dangerouslySetInnerHTML={{ __html: rest }} />
+              <div data-blog-rest data-blog-body data-no-translate dangerouslySetInnerHTML={{ __html: rest }} />
             </div>
             <ViewCount slug={post.slug} title={post.title} record={!preview} />
 

@@ -330,3 +330,333 @@ test.describe("3. Email marketing", () => {
     expect(await r.text()).toContain("<rss");
   });
 });
+
+// ───────────────────────── 4. Full translation ─────────────────────────
+async function adminLogin(page: Page, next: string) {
+  for (const password of ["Correct-Horse-Battery-9", "Brand-New-Pass-2026"]) {
+    await page.goto(`/admin/login?next=${encodeURIComponent(next)}`);
+    await page.fill("input[name=email]", "team@kanpurkikahaani.site");
+    await page.fill("input[name=password]", password);
+    await page.click('button:has-text("Sign in with email")');
+    if (await page.waitForURL(`**${next}`, { timeout: 15000 }).then(() => true).catch(() => false)) return;
+  }
+  throw new Error("admin sign-in failed");
+}
+const asLang = (lang: string) => ({ cookies: [], origins: [{ origin: "http://localhost:3100", localStorage: [{ name: "kkk-lang", value: lang }, { name: "kkk-lang-prompted", value: "1" }, { name: "kkk-test-no-chat-popup", value: "1" }] }] });
+/** Brand and product names that stay in English on purpose. */
+const KEEP = /^(Kanpur Ki Kahaani|BookMyShow|District|Booking\.com|MakeMyTrip|Airbnb|Google( Maps| Images)?|Spotify|WhatsApp|Instagram|Facebook|Medium|Reddit|Substack|X|IIT|CSA|CSJMU|HBTU|GSVM|LLR|PDF|PNG|SVG|RSS|UPMRC|UP|NCMC|SBI|GoSmart|EN|KNU|LKO|AGR|IXD|VNS|AYJ|CNB|AC|Wi-Fi|NH-\d+|Open-Meteo|IMD|AQI|UV)$/;
+
+async function englishLeft(page: Page, lang: string) {
+  return page.evaluate(([lang, keep]) => {
+    const re = new RegExp(keep);
+    const out: string[] = [];
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      const el = n.parentElement!;
+      if (el.closest("script,style,noscript,[data-no-translate],[hidden],.sr-only,[aria-hidden=true],[lang=hi],[lang=ur],[lang=bho]")) continue;
+      if (!el.offsetParent && getComputedStyle(el).position !== "fixed") continue;
+      const t = (n.nodeValue ?? "").trim();
+      if (!/[A-Za-z]{3}/.test(t) || t.includes(`[${lang}]`) || re.test(t)) continue;
+      // keyed UI strings are real Hindi/Urdu; anything still Latin here is English
+      if (/[ऀ-ॿ؀-ۿ]/.test(t) && !/[A-Za-z]{4,}\s+[A-Za-z]{4,}/.test(t)) continue;
+      out.push(t.slice(0, 80));
+    }
+    return [...new Set(out)];
+  }, [lang, KEEP.source] as const);
+}
+
+test.describe("4. Full translation", () => {
+  test.describe.configure({ mode: "serial" });
+
+  test("admin translates all site text and every blog (Google, saved)", async ({ page }) => {
+    test.setTimeout(240_000);
+    await adminLogin(page, "/admin/translations");
+    await expect(page.locator("[data-translate-status]")).toHaveText("Connected");
+    await page.locator("[data-translate-all]").click();
+    await expect(page.locator("[data-translate-log]")).toContainText("All done", { timeout: 200_000 });
+    const [{ n }] = await db<{ n: string }>("select count(*) n from content_translations where lang = 'ur'");
+    expect(Number(n)).toBeGreaterThan(1000);
+    expect((await db("select post_id from post_translations")).length).toBeGreaterThan(0);
+  });
+
+  for (const lang of ["hi", "bho", "ur"]) {
+    test(`${lang}: no English left on the main pages; title and meta translated`, async ({ browser }) => {
+      test.setTimeout(180_000);
+      const ctx = await browser.newContext({ storageState: asLang(lang) });
+      const page = await ctx.newPage();
+      const report: Record<string, string[]> = {};
+      for (const path of ["/", "/tourism", "/culture-history", "/food-nightlife", "/cities/agra", "/events", "/discover-stay/accommodation?city=lucknow", "/discover-stay/metro-lines", "/contact", "/updates", "/weather", "/this-page-does-not-exist"]) {
+        await page.goto(path);
+        await page.waitForTimeout(1500);
+        const left = await englishLeft(page, lang);
+        if (left.length) report[path] = left;
+      }
+      expect(await page.title()).toContain(`[${lang}]`);
+      await page.goto("/");
+      await page.waitForTimeout(1200);
+      expect(await page.locator('meta[name="description"]').first().getAttribute("content")).toContain(`[${lang}]`);
+      expect(report, JSON.stringify(report, null, 1)).toEqual({});
+      await ctx.close();
+    });
+  }
+
+  test("blogs: translated body (formatting kept), title; hand corrections win", async ({ page, browser }) => {
+    const [post] = await db<{ id: string; slug: string; title: string }>("select p.id, p.slug, p.title from posts p join post_translations t on t.post_id = p.id where p.status = 'published' and p.published_at <= now() limit 1");
+    const ctx = await browser.newContext({ storageState: asLang("hi") });
+    const v = await ctx.newPage();
+    await v.goto(`/blogs/${post.slug}`);
+    await expect(v.locator("h1")).toContainText("[hi]");
+    await expect(v.locator("#introduction")).toContainText("[hi]");
+    // formatting intact: same tags as the English
+    const tagsHi = await v.locator("[data-blog-body]").evaluateAll((els) => els.map((e) => [...e.querySelectorAll("*")].map((x) => x.tagName).join(",")).join("|"));
+    await v.locator("[data-lang-switcher]").click();
+    await v.locator('[data-lang-option="en"]').first().click();
+    await expect(v.locator("h1")).not.toContainText("[hi]");
+    const tagsEn = await v.locator("[data-blog-body]").evaluateAll((els) => els.map((e) => [...e.querySelectorAll("*")].map((x) => x.tagName).join(",")).join("|"));
+    expect(tagsHi).toBe(tagsEn);
+
+    // correct the Hindi title in the blog editor
+    await adminLogin(page, `/admin/blogs/${post.id}/edit`);
+    await page.locator("details summary", { hasText: "Translations" }).click();
+    const panel = page.locator("[data-translations-panel]");
+    await expect(panel.locator('[data-tr-status="hi"]')).toHaveText("Machine-translated");
+    await panel.locator('[data-tr-edit="hi"]').click();
+    await panel.locator('[data-tr-form="hi"] [data-tr-title]').fill("हाथ से सुधारा गया शीर्षक");
+    await panel.locator('[data-tr-form="hi"] [data-tr-save]').click();
+    await expect(panel.locator("[data-tr-msg]")).toContainText("saved");
+    await expect(panel.locator('[data-tr-status="hi"]')).toHaveText("Corrected by hand");
+    await v.locator("[data-lang-switcher]").click();
+    await v.locator('[data-lang-option="hi"]').first().click();
+    await v.goto(`/blogs/${post.slug}`);
+    await expect(v.locator("h1")).toContainText("हाथ से सुधारा गया शीर्षक");
+    await ctx.close();
+  });
+
+  test("Urdu: right-to-left, Nastaliq, header + chatbot + cards mirrored", async ({ browser }) => {
+    const ctx = await browser.newContext({ storageState: asLang("ur"), viewport: { width: 1280, height: 860 } });
+    const page = await ctx.newPage();
+    await page.goto("/discover-stay/accommodation?city=agra");
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    await expect(page.locator("html")).toHaveAttribute("lang", "ur");
+    expect((await page.locator("h1").evaluate((e) => getComputedStyle(e).fontFamily)).toLowerCase()).toContain("nastaliq");
+    const btn = (await page.locator("[data-chat-button]").boundingBox())!;
+    expect(btn.x).toBeLessThan(200); // bottom-LEFT in RTL
+    await page.locator("[data-chat-button]").click();
+    const panel = (await page.locator("[data-chat-panel]").boundingBox())!;
+    expect(panel.x).toBeLessThan(100);
+    const card = page.locator("[data-stay]").first();
+    const gallery = (await card.locator("[data-gallery]").boundingBox())!;
+    const cardBox = (await card.boundingBox())!;
+    expect(gallery.x + gallery.width).toBeGreaterThan(cardBox.x + cardBox.width - 5); // photo on the right
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1280);
+    await ctx.close();
+  });
+
+  test("?lang= in links: opens in that language and is remembered; chatbot replies in it with ?lang links", async ({ browser }) => {
+    const ctx = await browser.newContext({ storageState: "tests/support/storage.json" });
+    const page = await ctx.newPage();
+    await page.goto("/events?lang=bho");
+    await expect(page.locator("html")).toHaveAttribute("lang", "bho");
+    await page.goto("/tourism");
+    await expect(page.locator("html")).toHaveAttribute("lang", "bho");
+    await expect(page).toHaveURL(/lang=bho/); // shareable
+    await page.locator("[data-chat-button]").click();
+    await expect(page.locator('[data-chat-msg="bot"]').first()).toContainText("[bho]");
+    await ask(page, "hotels in agra");
+    const link = page.locator('[data-chat-link="/discover-stay/accommodation?city=agra"]').last();
+    await expect(link).toContainText("[bho]");
+    expect(await link.getAttribute("href")).toBe("/discover-stay/accommodation?city=agra&lang=bho");
+    await ctx.close();
+  });
+});
+
+// ───────────── 5. Audiobook ─────────────
+/** A stand-in for the browser voice: records what is spoken, "speaks" each paragraph in 300 ms. */
+const FAKE_SPEECH = () => {
+  const w = window as unknown as Record<string, unknown>;
+  const log: { text: string; lang: string; rate: number; voice: string | null }[] = [];
+  w.__spoken = log;
+  const voices = [
+    { name: "English India", lang: "en-IN", default: true, localService: true, voiceURI: "en" },
+    { name: "Hindi India", lang: "hi-IN", default: false, localService: true, voiceURI: "hi" },
+  ];
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let queue: SpeechSynthesisUtterance[] = [];
+  const runNext = () => {
+    const u = queue[0];
+    if (!u) return;
+    log.push({ text: u.text, lang: u.lang, rate: u.rate, voice: u.voice?.name ?? null });
+    u.onstart?.(new Event("start") as SpeechSynthesisEvent);
+    timer = setTimeout(() => {
+      queue.shift();
+      u.onend?.(new Event("end") as SpeechSynthesisEvent);
+      runNext();
+    }, 300);
+  };
+  const synth = {
+    getVoices: () => voices,
+    speak: (u: SpeechSynthesisUtterance) => {
+      queue.push(u);
+      if (queue.length === 1) runNext();
+    },
+    cancel: () => {
+      clearTimeout(timer);
+      queue = [];
+      w.__cancelled = ((w.__cancelled as number) ?? 0) + 1;
+    },
+    pause() {},
+    resume() {},
+    addEventListener() {},
+    removeEventListener() {},
+    speaking: false,
+    paused: false,
+    pending: false,
+  };
+  Object.defineProperty(window, "speechSynthesis", { value: synth, configurable: true });
+  class Utt {
+    text: string;
+    lang = "";
+    rate = 1;
+    voice: { name: string } | null = null;
+    onstart?: (e: Event) => void;
+    onend?: (e: Event) => void;
+    onerror?: (e: Event) => void;
+    constructor(t: string) {
+      this.text = t;
+    }
+  }
+  Object.defineProperty(window, "SpeechSynthesisUtterance", { value: Utt, configurable: true });
+};
+type Spoken = { text: string; lang: string; rate: number; voice: string | null }[];
+
+test.describe("5. Audiobook", () => {
+  test.describe.configure({ mode: "serial" });
+  let slug = "";
+  test.beforeAll(async () => {
+    const [p] = await db<{ slug: string }>("select p.slug from posts p where p.title like 'Why Navaratri%' and p.status = 'published' and p.published_at <= now() and exists (select 1 from post_translations t where t.post_id = p.id and length(t.html) > 500) order by p.published_at desc limit 1");
+    slug = p.slug;
+  });
+
+  test("listen button by the title; plays, highlights, follows, pauses, skips, speeds up, stops on leaving", async ({ browser }) => {
+    const ctx = await browser.newContext({ storageState: "tests/support/storage.json" });
+    await ctx.addInitScript(FAKE_SPEECH);
+    const { page, errors } = await freshPage(ctx);
+    await page.goto(`/blogs/${slug}`);
+    const listen = page.locator("[data-listen]");
+    await expect(listen).toContainText("Listen to this blog");
+    await expect(listen).toContainText(/\d+ min listen/);
+    // right under the title
+    const h1 = (await page.locator("[data-blog-title]").boundingBox())!;
+    const btn = (await listen.boundingBox())!;
+    expect(btn.y - (h1.y + h1.height)).toBeLessThan(60);
+    await listen.click();
+    const player = page.locator("[data-audio-player]");
+    await expect(player).toBeVisible();
+    await expect(page.locator("[data-audio-toggle]")).toHaveAttribute("data-state", "playing");
+    // first the title, then paragraphs, highlighted one at a time
+    await expect.poll(() => page.evaluate(() => ((window as unknown as { __spoken: Spoken }).__spoken ?? []).length)).toBeGreaterThan(1);
+    const spoken = await page.evaluate(() => (window as unknown as { __spoken: Spoken }).__spoken);
+    expect(spoken[0].text).toBe((await page.locator("[data-blog-title]").innerText()).trim());
+    expect(spoken[0].lang).toBe("en-IN");
+    await expect(page.locator(".kkk-reading")).toHaveCount(1);
+    // chat button lifted above the bar
+    const bar = (await player.boundingBox())!;
+    const chat = (await page.locator("[data-chat-button]").boundingBox())!;
+    expect(chat.y + chat.height).toBeLessThanOrEqual(bar.y + 1);
+    // pause → nothing more spoken
+    await page.locator("[data-audio-toggle]").click();
+    await expect(page.locator("[data-audio-toggle]")).toHaveAttribute("data-state", "paused");
+    const n = await page.evaluate(() => (window as unknown as { __spoken: Spoken }).__spoken.length);
+    await page.waitForTimeout(700);
+    expect(await page.evaluate(() => (window as unknown as { __spoken: Spoken }).__spoken.length)).toBe(n);
+    // speed 1.5 and resume
+    await page.locator("[data-audio-speed]").selectOption("1.5");
+    await page.locator("[data-audio-toggle]").click();
+    await expect.poll(() => page.evaluate(() => (window as unknown as { __spoken: Spoken }).__spoken.at(-1)!.rate)).toBe(1.5);
+    // next paragraph
+    const before = await page.evaluate(() => (window as unknown as { __spoken: Spoken }).__spoken.at(-1)!.text);
+    await page.locator("[data-audio-fwd]").click();
+    await expect.poll(() => page.evaluate(() => (window as unknown as { __spoken: Spoken }).__spoken.at(-1)!.text)).not.toBe(before);
+    // progress moves
+    await expect.poll(async () => Number(await page.locator("[data-audio-progress]").inputValue())).toBeGreaterThan(0);
+    // follow-along toggle is remembered
+    await page.locator("[data-audio-follow]").uncheck();
+    expect(await page.evaluate(() => localStorage.getItem("kkk-audio-follow"))).toBe("0");
+    // leaving the page stops the voice
+    const cancelled = await page.evaluate(() => (window as unknown as { __cancelled: number }).__cancelled);
+    await page.locator("header a[href='/']").first().click();
+    await page.waitForURL((u) => u.pathname === "/");
+    expect(await page.evaluate(() => (window as unknown as { __cancelled: number }).__cancelled)).toBeGreaterThan(cancelled);
+    await expect(page.locator("[data-audio-player]")).toHaveCount(0);
+    expect(errors).toEqual([]);
+    await ctx.close();
+  });
+
+  for (const [lang, voiceLang, notice] of [
+    ["hi", "hi-IN", null],
+    ["bho", "hi-IN", "Hindi"],
+    ["ur", "ur-IN", "Urdu"],
+  ] as const) {
+    test(`reads in ${lang} (${voiceLang})`, async ({ browser }) => {
+      const ctx = await browser.newContext({ storageState: asLang(lang) });
+      await ctx.addInitScript(FAKE_SPEECH);
+      const page = await ctx.newPage();
+      await page.goto(`/blogs/${slug}`);
+      await expect(page.locator("[data-blog-title]")).not.toHaveText(/^Why Navaratri/); // translated title in place
+      const title = (await page.locator("[data-blog-title]").innerText()).trim();
+      await page.locator("[data-listen]").click();
+      await expect.poll(() => page.evaluate(() => ((window as unknown as { __spoken?: Spoken }).__spoken ?? []).length)).toBeGreaterThan(0);
+      const first = await page.evaluate(() => (window as unknown as { __spoken: Spoken }).__spoken[0]);
+      expect(first.lang).toBe(voiceLang);
+      expect(first.text).toBe(title); // the translated title is what is read
+      if (notice) await expect(page.locator("[data-audio-notice]")).toBeVisible();
+      else await expect(page.locator("[data-audio-notice]")).toHaveCount(0);
+      await ctx.close();
+    });
+  }
+
+  test("an MP3 added in the editor plays instead of the browser voice; ±15 s skip; mobile layout", async ({ page, browser }) => {
+    const [post] = await db<{ id: string }>("select id from posts where slug = $1", [slug]);
+    const setAudio = async (url: string) => {
+      await page.goto(`/admin/blogs/${post.id}/edit`);
+      await page.locator("details summary", { hasText: "Audio" }).click();
+      await page.locator("#post-audio").fill(url);
+      await page.getByRole("button", { name: "Update", exact: true }).click();
+      await expect.poll(async () => (await db<{ audio_url: string | null }>("select audio_url from posts where id = $1", [post.id]))[0].audio_url).toBe(url || null);
+    };
+    await adminLogin(page, `/admin/blogs/${post.id}/edit`);
+    // only https audio links are accepted
+    await page.locator("details summary", { hasText: "Audio" }).click();
+    await page.locator("#post-audio").fill("http://example.test/a.wav");
+    await page.getByRole("button", { name: "Update", exact: true }).click();
+    await expect(page.getByRole("alert").filter({ hasText: "Audio must be an https link" }).first()).toBeVisible();
+    await setAudio("https://cdn.example.test/story.mp3");
+    try {
+      const ctx = await browser.newContext({ storageState: "tests/support/storage.json", viewport: { width: 375, height: 760 }, hasTouch: true });
+      await ctx.addInitScript(FAKE_SPEECH);
+      await ctx.addInitScript(() => {
+        const w = window as unknown as Record<string, unknown>;
+        HTMLMediaElement.prototype.play = function () {
+          w.__mp3 = this.getAttribute("src");
+          this.dispatchEvent(new Event("play"));
+          return Promise.resolve();
+        };
+      });
+      await ctx.route("https://cdn.example.test/**", (r) => r.fulfill({ status: 404 }));
+      const v = await ctx.newPage();
+      await v.goto(`/blogs/${slug}`);
+      await v.locator("[data-listen]").click();
+      await expect.poll(() => v.evaluate(() => (window as unknown as { __mp3?: string }).__mp3)).toBe("https://cdn.example.test/story.mp3");
+      expect(await v.evaluate(() => ((window as unknown as { __spoken?: Spoken }).__spoken ?? []).length)).toBe(0);
+      await expect(v.locator("[data-audio-back]")).toHaveAttribute("aria-label", "Back 15 seconds");
+      const bar = (await v.locator("[data-audio-player]").boundingBox())!;
+      expect(bar.width).toBeLessThanOrEqual(375);
+      expect(bar.y + bar.height).toBeLessThanOrEqual(761);
+      expect(await v.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+      await v.screenshot({ path: "reports/screenshots/v14-audio-mobile.png" });
+      await ctx.close();
+    } finally {
+      await setAudio("");
+    }
+  });
+});

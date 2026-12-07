@@ -3,6 +3,7 @@ import { runBlogHousekeeping } from "@/lib/blog-housekeeping";
 import { isAuthorizedCron } from "@/lib/cron-auth";
 import { sendDueBlogEmails } from "@/lib/newsletter/campaigns";
 import { createServiceClient } from "@/lib/supabase/admin";
+import { translateNewPosts } from "@/lib/translate/posts";
 
 export const dynamic = "force-dynamic";
 
@@ -15,6 +16,7 @@ export async function GET(req: Request) {
   if (!isAuthorizedCron(req)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const result = await runBlogHousekeeping();
   const svc = createServiceClient();
+  const translated = svc ? await translateNewPosts(svc) : [];
   const emailed = svc ? await sendDueBlogEmails(svc) : [];
-  return NextResponse.json({ ...result, emailed }, { status: result.skipped ? 503 : 200, headers: { "Cache-Control": "no-store" } });
+  return NextResponse.json({ ...result, translated, emailed }, { status: result.skipped ? 503 : 200, headers: { "Cache-Control": "no-store" } });
 }

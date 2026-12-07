@@ -376,3 +376,49 @@ Nothing to set up: no new accounts, keys or migrations. Day-to-day edits are bel
 ### Header
 - The social bar and the navbar are both sticky (36 px + 72 px).
 - Anything else that sticks under them uses `top-[108px]`; anchors use `scroll-mt-32`.
+
+## Update v14 — chatbot, contact, newsletters, full translation, audiobook
+
+### 1. Run the new database migrations
+In Supabase → SQL Editor, run these in order (each is safe to run once):
+`supabase/migrations/0012_contact_and_double_optin.sql`, `0013_updates_and_newsletters.sql`, `0014_translations_and_audio.sql`.
+
+### 2. Brevo (email) — free plan: 300 emails/day
+1. Sign up at brevo.com with **kanpurkikahaani@gmail.com**.
+2. **Senders, Domains & Dedicated IPs → Domains → Add a domain** → `kanpurkikahaani.site`. Add the DNS records Brevo shows (DKIM, DMARC, Brevo code) at your domain registrar, then press **Verify**. Without this, emails land in spam.
+3. **Senders → Add a sender**: `news@kanpurkikahaani.site` (name: Kanpur Ki Kahaani).
+4. **SMTP & API → API keys → Generate a new API key** (name: website). Copy it once.
+5. In **Vercel → Project → Settings → Environment Variables** (Production + Preview) add:
+   - `BREVO_API_KEY` = the key (secret — never in code, never `NEXT_PUBLIC_`)
+   - `EMAIL_FROM` = `Kanpur Ki Kahaani <news@kanpurkikahaani.site>`
+   - `CONTACT_TO` = `kanpurkikahaani@gmail.com`
+   - `NEWSLETTER_TEST_EMAILS` = your own address(es), comma-separated
+6. Redeploy. **Admin → Newsletter** should show Email status "Connected".
+7. Press **Send test: latest blog email** and **Send test: today's digest** — they go only to the test list. Check them on phone and desktop before any real send.
+
+How it works:
+- Contact-form and newsletter sign-ups get a confirmation email (double opt-in). Only confirmed addresses get newsletters. The same email never appears twice.
+- Publishing a blog (or a scheduled one going live) emails it once to the list.
+- At 8:00 AM IST (`vercel.json` cron `30 2 * * *` UTC) the daily digest goes out — only if there are new Daily Updates since the last one.
+- Brevo dashboard → **Transactional → Logs / Statistics** shows deliveries, opens and clicks; Google Analytics shows visits tagged `utm_source=newsletter&utm_medium=email`.
+
+### 3. Google Cloud Translation (full-site translation)
+Free tier: 500,000 characters/month. Translating the whole site once is ≈ 730,000 characters (≈ 244k × 3 languages), so the first run costs about **US$5 once**; after that only new or changed text is translated (usually free).
+1. console.cloud.google.com → create project "kanpur-ki-kahaani" → add a billing account (required even for the free tier). Optional: **Billing → Budgets & alerts** at ₹500.
+2. **APIs & Services → Library → Cloud Translation API → Enable**.
+3. **APIs & Services → Credentials → Create credentials → API key**. Edit it: **API restrictions → Restrict key → Cloud Translation API**. Save.
+4. Vercel env var `GOOGLE_TRANSLATE_API_KEY` = the key. Redeploy.
+5. **Admin → Translations → Translate everything**. Leave the tab open until "All done". New blogs are translated automatically when published.
+6. To fix a translation: **Admin → Translations** (search any text) or, for a blog, the **Translations** section in the blog editor. Hand corrections are never overwritten.
+
+### 4. Where to edit things
+| What | Where |
+| --- | --- |
+| Chatbot answers, keywords, links | `src/data/chatbot-knowledge.json` (`topics`: question words → answer + links). Test with `npm run test:chatbot`. |
+| Menu/button wording in 4 languages | `src/i18n/en.json`, `hi.json`, `bho.json`, `ur.json` (`npm run i18n:check`) |
+| Site text translations | Admin → Translations (stored in Supabase). Fixed overrides: `src/i18n/overrides/*.json` |
+| New page text to translate | `npm run i18n:scan` lists hard-coded English; `npm run i18n:collect -- --url https://kanpurkikahaani.site` refreshes `src/i18n/source/strings.json`, then Admin → Translations |
+| Daily Updates (page, RSS, digest) | Admin → Newsletter → "Add update". Page: `/updates`, feed: `/updates/rss.xml` |
+| Email design / wording | `src/lib/email/templates.ts` (layout, button, footer) and `src/lib/newsletter/campaigns.ts` (blog + digest emails) |
+| Contact details (phone, WhatsApp, email) | `src/data/site.ts` → `contact` |
+| Blog MP3 narration | Blog editor → **Audio** → https link to an .mp3. Otherwise the browser voice reads the post. |

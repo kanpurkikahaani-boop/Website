@@ -4,6 +4,7 @@ import type { JSONContent } from "@tiptap/core";
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 import { sendDueBlogEmails } from "@/lib/newsletter/campaigns";
+import { translatePost } from "@/lib/translate/posts";
 import { createServiceClient } from "@/lib/supabase/admin";
 import { audit } from "@/lib/admin/audit";
 import { requireAdmin } from "@/lib/auth";
@@ -75,6 +76,7 @@ export async function savePost(input: PostInput): Promise<ActionResult> {
     pull_quote: p.pullQuote,
     cover_caption: p.coverCaption,
     cover_credit: p.coverCredit,
+    audio_url: p.audioUrl || null,
     key_facts: p.keyFacts,
     further_reading: p.furtherReading,
     glossary: p.glossary,
@@ -119,7 +121,7 @@ export async function savePost(input: PostInput): Promise<ActionResult> {
   if (action !== "update" || contentChanged) await audit(action, user.email!, { postId: id, detail: p.title });
 
   revalidatePost(res.data.slug as string, authorSlug);
-  if (p.status === "published") emailNewPosts();
+  if (p.status === "published") afterPublish(id);
   return { ok: true, id, slug: res.data.slug as string };
 }
 
@@ -134,15 +136,17 @@ export async function setPostStatus(id: string, status: "draft" | "published"): 
   if (error) return { ok: false, error: error.message };
   await audit(status === "draft" ? "unpublish" : isFuture(publishedAt) ? "schedule" : "publish", user.email!, { postId: id, detail: data.title });
   revalidatePost(data.slug);
-  if (status === "published") emailNewPosts();
+  if (status === "published") afterPublish(data.id);
   return { ok: true, id: data.id, slug: data.slug };
 }
 
-/** After the response: email subscribers about any post that just went live (each post once). */
-function emailNewPosts() {
+/** After the response: translate the post (hi/bho/ur) and email subscribers if it just went live (once). */
+function afterPublish(postId: string) {
   after(async () => {
     const svc = createServiceClient();
-    if (svc) await sendDueBlogEmails(svc).catch((e) => console.error("[newsletter] blog email failed", e));
+    if (!svc) return;
+    await translatePost(svc, postId).catch((e) => console.error("[translate] post failed", e));
+    await sendDueBlogEmails(svc).catch((e) => console.error("[newsletter] blog email failed", e));
   });
 }
 

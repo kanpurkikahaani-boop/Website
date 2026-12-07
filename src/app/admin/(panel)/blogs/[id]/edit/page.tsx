@@ -35,6 +35,7 @@ export default async function EditPostPage({ params }: PageProps<"/admin/blogs/[
           pullQuote: p.pull_quote ?? "",
           coverCaption: p.cover_caption ?? "",
           coverCredit: p.cover_credit ?? "",
+          audioUrl: p.audio_url ?? "",
           coverFocal: p.cover_focal ?? "",
           keyFacts: p.key_facts ?? [],
           furtherReading: p.further_reading ?? [],

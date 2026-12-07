@@ -34,7 +34,9 @@
     "outreach:kit": "tsx scripts/outreach/build.ts",
     "i18n:check": "tsx scripts/i18n/check.ts",
     "events:check": "tsx scripts/events/check.ts",
-    "test:chatbot": "tsx scripts/chatbot/test.ts"
+    "test:chatbot": "tsx scripts/chatbot/test.ts",
+    "i18n:collect": "tsx scripts/i18n/collect.ts",
+    "i18n:scan": "tsx scripts/i18n/scan.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

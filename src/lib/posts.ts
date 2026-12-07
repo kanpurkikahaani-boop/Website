@@ -72,6 +72,8 @@ export interface Post extends PostSummary {
   pullQuote: string | null;
   coverCaption: string | null;
   coverCredit: string | null;
+  /** Optional MP3 for the audiobook player (posts.audio_url). */
+  audioUrl: string | null;
   coverFocal: string | null;
   keyFacts: KeyFact[];
   furtherReading: ReadingItem[];
@@ -82,7 +84,7 @@ export interface Post extends PostSummary {
 // `authors(*)`: works both before and after migration 0009 adds `title`.
 const AUTHOR_COLS = "authors(*)";
 const SUMMARY_COLS = `id, slug, title, excerpt, cover_url, cover_alt, city, tags, published_at, reading_minutes, category, author, ${AUTHOR_COLS}`;
-export const FULL_COLS = `${SUMMARY_COLS}, content_html, seo_title, seo_description, updated_at, standfirst, title_emphasis, pull_quote, cover_caption, cover_credit, key_facts, further_reading, glossary, plan_visit`;
+export const FULL_COLS = `${SUMMARY_COLS}, content_html, seo_title, seo_description, updated_at, standfirst, title_emphasis, pull_quote, cover_caption, cover_credit, audio_url, key_facts, further_reading, glossary, plan_visit`;
 
 function toAuthor(a: unknown): Author | null {
   const r = (Array.isArray(a) ? a[0] : a) as Row | null | undefined;
@@ -152,6 +154,7 @@ export function toPost(r: Row): Post {
     pullQuote: (r.pull_quote as string) ?? null,
     coverCaption: (r.cover_caption as string) ?? null,
     coverCredit: (r.cover_credit as string) ?? null,
+    audioUrl: (r.audio_url as string) ?? null,
     coverFocal: (r.cover_focal as string) ?? null,
     keyFacts: arr<KeyFact>(r.key_facts),
     furtherReading: arr<ReadingItem>(r.further_reading),

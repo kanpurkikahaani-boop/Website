@@ -607,5 +607,25 @@
     "failedTitle": "That link didn't work",
     "failedBody": "The link may be incomplete or expired. Try subscribing again from the footer.",
     "readBlogs": "Read our latest stories"
+  },
+  "audio": {
+    "listen": "Listen to this blog",
+    "minutes": "{n} min listen",
+    "player": "Audio player",
+    "play": "Play",
+    "pause": "Pause",
+    "prevPara": "Previous paragraph",
+    "nextPara": "Next paragraph",
+    "back15": "Back 15 seconds",
+    "fwd15": "Forward 15 seconds",
+    "progress": "Listening progress",
+    "left": "{n} min left",
+    "speed": "Speed",
+    "follow": "Follow along",
+    "close": "Close player",
+    "noUrduVoice": "This device has no Urdu voice, so it may not read aloud. Try Chrome on Android or Windows, or switch to Hindi or English.",
+    "bhojpuriHindi": "Read with a Hindi voice (no Bhojpuri voice is available).",
+    "unsupported": "Your browser can't read aloud. Try Chrome, Edge or Safari.",
+    "error": "Reading stopped. Press play to try again."
   }
 }

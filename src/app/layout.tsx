@@ -15,6 +15,7 @@ import { LANG_BOOT_SCRIPT } from "@/i18n/config";
 import { LanguagePopup } from "@/components/layout/LanguageSwitcher";
 import { ChatWidget } from "@/components/chat/ChatWidget";
 import { LangUrlSync } from "@/i18n/LangUrlSync";
+import { ContentTranslator } from "@/i18n/ContentTranslator";
 import "./globals.css";
 
 // Both are variable fonts: one file each covers every weight we use (fewer preloads → faster LCP).
@@ -108,6 +109,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <LanguagePopup />
         <ChatWidget />
         <LangUrlSync />
+        <ContentTranslator />
         </LanguageProvider>
       </body>
     </html>
