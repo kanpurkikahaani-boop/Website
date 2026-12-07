@@ -12,6 +12,7 @@ export type AddResult = "new" | "pending" | "confirmed" | "resubscribed";
  */
 export async function addSubscriber(db: SupabaseClient, email: string, source: string, cities: string[] = []): Promise<AddResult> {
   const { data: existing, error } = await db.from("subscribers").select("id, unsubscribed_at, confirmed_at, confirmation_sent_at").eq("email", email).maybeSingle();
+  if (error?.code === "42703") return addSubscriberLegacy(db, email, source, cities);
   if (error) throw error;
   let result: AddResult;
   if (!existing) {
@@ -30,6 +31,23 @@ export async function addSubscriber(db: SupabaseClient, email: string, source: s
     if (sent) await db.from("subscribers").update({ confirmation_sent_at: new Date().toISOString() }).eq("email", email);
   }
   return result;
+}
+
+/**
+ * Until migration 0012 runs (no confirmed_at column, older source list): the old single opt-in,
+ * so sign-ups keep working. Confirmation emails start once the migration is in.
+ */
+async function addSubscriberLegacy(db: SupabaseClient, email: string, source: string, cities: string[]): Promise<AddResult> {
+  const { data: existing } = await db.from("subscribers").select("id, unsubscribed_at").eq("email", email).maybeSingle();
+  if (existing?.unsubscribed_at) {
+    await db.from("subscribers").update({ unsubscribed_at: null, consent: true }).eq("id", existing.id);
+    return "resubscribed";
+  }
+  if (existing) return "confirmed";
+  const legacySource = ["home_popup", "home_band", "blog"].includes(source) ? source : "home_band";
+  const { error } = await db.from("subscribers").insert({ email, cities, source: legacySource, consent: true });
+  if (error && error.code !== "23505") throw error;
+  return error ? "confirmed" : "new";
 }
 
 export async function sendConfirmation(email: string) {

@@ -42,7 +42,9 @@ export async function POST(req: Request) {
     .insert({ name: m.name, email: m.email, phone: m.phone || null, kind: m.kind, message: m.message, page: m.page ?? null })
     .select("id")
     .single();
-  if (error) return json({ status: "error", message: "Something went wrong. Please try again." }, 500);
+  // Before migration 0012 runs the table doesn't exist: the message can still go out by email.
+  const noTable = error && (error.code === "42P01" || error.code === "PGRST205");
+  if (error && !noTable) return json({ status: "error", message: "Something went wrong. Please try again." }, 500);
 
   const sent = await sendMail({
     to: [{ email: contactInbox(), name: "Kanpur Ki Kahaani" }],
@@ -60,7 +62,8 @@ export async function POST(req: Request) {
     text: `${KIND_LABEL[m.kind]} from ${m.name} <${m.email}> ${m.phone ?? ""}\n\n${m.message}`,
     tags: ["contact"],
   });
-  if (sent.ok) await db.from("contact_messages").update({ emailed_at: new Date().toISOString() }).eq("id", row.id);
+  if (noTable && !sent.ok) return json({ status: "error", message: "The form isn't open yet — please email or WhatsApp us instead." }, 503);
+  if (sent.ok && row) await db.from("contact_messages").update({ emailed_at: new Date().toISOString() }).eq("id", row.id);
 
   // Everyone who writes to us joins the newsletter list (double opt-in; no duplicates).
   try {

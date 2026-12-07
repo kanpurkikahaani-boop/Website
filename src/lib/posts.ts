@@ -84,6 +84,8 @@ export interface Post extends PostSummary {
 // `authors(*)`: works both before and after migration 0009 adds `title`.
 const AUTHOR_COLS = "authors(*)";
 const SUMMARY_COLS = `id, slug, title, excerpt, cover_url, cover_alt, city, tags, published_at, reading_minutes, category, author, ${AUTHOR_COLS}`;
+/** Columns that only exist once a migration has run: reads fall back without them until then. */
+const NEW_COLS = /, (audio_url|cover_focal)/g;
 export const FULL_COLS = `${SUMMARY_COLS}, content_html, seo_title, seo_description, updated_at, standfirst, title_emphasis, pull_quote, cover_caption, cover_credit, audio_url, key_facts, further_reading, glossary, plan_visit`;
 
 function toAuthor(a: unknown): Author | null {
@@ -214,8 +216,8 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
   const db = createPublicClient();
   if (!db) return null;
   let { data, error } = await db.from("posts").select(`${FULL_COLS}, cover_focal, content_json`).eq("slug", slug).maybeSingle();
-  // Before migration 0008 runs, cover_focal doesn't exist yet: read the post without it.
-  if (error?.code === "42703") ({ data, error } = await db.from("posts").select(FULL_COLS).eq("slug", slug).maybeSingle());
+  // Before migrations 0008 / 0014 run, cover_focal / audio_url don't exist yet: read the post without them.
+  if (error?.code === "42703") ({ data, error } = await db.from("posts").select(`${FULL_COLS.replace(NEW_COLS, "")}, content_json`).eq("slug", slug).maybeSingle());
   if (error) console.error("[posts] get failed:", error.message);
   return data ? toPost(data as unknown as Row) : null;
 }
@@ -233,12 +235,14 @@ export async function getRedirectSlug(oldSlug: string): Promise<string | null> {
 export async function getAllPublished(): Promise<Post[]> {
   const db = createPublicClient();
   if (!db) return [];
-  const { data, error } = await db.from("posts").select(FULL_COLS).order("published_at", { ascending: false }).limit(500);
+  const all = (cols: string) => db.from("posts").select(cols).order("published_at", { ascending: false }).limit(500);
+  let { data, error } = await all(FULL_COLS);
+  if (error?.code === "42703") ({ data, error } = await all(FULL_COLS.replace(NEW_COLS, "")));
   if (error) {
     console.error("[posts] all failed:", error.message);
     return [];
   }
-  return (data ?? []).map(toPost);
+  return ((data ?? []) as unknown as Row[]).map(toPost);
 }
 
 /** Same city or shared tag first, then newest. */

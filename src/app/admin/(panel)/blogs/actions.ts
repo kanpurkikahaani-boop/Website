@@ -88,9 +88,17 @@ export async function savePost(input: PostInput): Promise<ActionResult> {
     const { data } = await db.from("posts").select("slug, title, content_json, status, published_at").eq("id", p.id).maybeSingle();
     prev = data;
   }
-  const res = p.id
-    ? await db.from("posts").update(row).eq("id", p.id).select("id, slug, authors(slug)").single()
-    : await db.from("posts").insert(row).select("id, slug, authors(slug)").single();
+  const write = (r: Partial<typeof row>) =>
+    p.id ? db.from("posts").update(r).eq("id", p.id).select("id, slug, authors(slug)").single() : db.from("posts").insert(r).select("id, slug, authors(slug)").single();
+  let res = await write(row);
+  // Before migration 0014 runs there is no audio_url column: save everything else.
+  if (res.error && /audio_url/.test(res.error.message) && !p.audioUrl) {
+    const { audio_url: _skip, ...rest } = row;
+    void _skip;
+    res = await write(rest);
+  } else if (res.error && /audio_url/.test(res.error.message)) {
+    return { ok: false, error: "The audio field needs database update 0014 (see SETUP.md). Clear the audio link to save without it." };
+  }
 
   if (res.error) {
     if (res.error.code === "23505") return { ok: false, error: "That slug is already used by another post." };
