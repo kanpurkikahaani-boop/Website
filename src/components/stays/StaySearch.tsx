@@ -190,7 +190,7 @@ function OffersStrip({ today }: { today: string }) {
   const live = currentOffers.filter((o) => offerActive(o, today));
   if (!live.length) return null;
   return (
-    <section aria-labelledby="offers-title" className="mb-6" data-offers-strip>
+    <section id="offers" aria-labelledby="offers-title" className="mb-6 scroll-mt-32" data-offers-strip>
       <div className="mb-3 flex items-end justify-between gap-3">
         <h2 id="offers-title" className="flex items-center gap-2 text-lg font-bold text-ink">
           <BadgePercent size={20} className="text-accent" aria-hidden /> {t("stays.offers.title")}

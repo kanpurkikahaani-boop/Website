@@ -26,8 +26,8 @@ export default function ContactPage() {
       />
       <Section labelledBy="form-title">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_340px]">
-          <div className="rounded-3xl border border-border bg-surface p-5 sm:p-8">
-            <h2 id="form-title" className="mb-5 text-2xl font-bold text-primary">
+          <div id="feedback" className="scroll-mt-32 rounded-3xl border border-border bg-surface p-5 sm:p-8">
+            <h2 id="form-title" className="mb-5 scroll-mt-32 text-2xl font-bold text-primary">
               <T k="contact.formTitle" fallback="Send us a message" />
             </h2>
             <ContactForm />

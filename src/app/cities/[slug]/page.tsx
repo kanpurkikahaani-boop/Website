@@ -127,7 +127,7 @@ export default async function CityPage({ params }: PageProps<"/cities/[slug]">) 
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {foods.map((f) => (
             <li key={f.slug}>
-              <ImageCard image={f.image} alt={f.alt} imageLabel={f.name} imageSublabel={city.name} eyebrow={f.eyebrow} title={f.name} description={f.description} chips={[f.area, f.price]} google={foodLinks(f)} />
+              <ImageCard anchorId={f.slug} image={f.image} alt={f.alt} imageLabel={f.name} imageSublabel={city.name} eyebrow={f.eyebrow} title={f.name} description={f.description} chips={[f.area, f.price]} google={foodLinks(f)} />
             </li>
           ))}
         </ul>
@@ -138,7 +138,7 @@ export default async function CityPage({ params }: PageProps<"/cities/[slug]">) 
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {shops.map((s) => (
             <li key={s.slug}>
-              <ImageCard image={s.image} alt={s.alt} imageLabel={s.name} imageSublabel={s.area} eyebrow={s.area} title={s.name} description={s.knownFor} chips={[s.bestTime]} google={shopLinks(s)} />
+              <ImageCard anchorId={s.slug} image={s.image} alt={s.alt} imageLabel={s.name} imageSublabel={s.area} eyebrow={s.area} title={s.name} description={s.knownFor} chips={[s.bestTime]} google={shopLinks(s)} />
             </li>
           ))}
         </ul>

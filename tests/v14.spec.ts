@@ -38,7 +38,10 @@ test.describe("1. Chatbot", () => {
       // quick reply chip
       await panel.locator("[data-chat-chips] button", { hasText: "Where to stay" }).click();
       await expect(panel.locator('[data-chat-msg="user"]').last()).toContainText("where to stay");
-      await expect(panel.locator('[data-chat-msg="bot"]').last()).toContainText("stays");
+      // no city yet → the bot asks which one, with city chips
+      await expect(panel.locator('[data-chat-msg="bot"]').last()).toContainText("Which city");
+      await panel.locator("[data-chat-chips] button", { hasText: "Lucknow" }).click();
+      await expect(panel.locator('[data-chat-msg="bot"]').last()).toContainText("stays in Lucknow");
       // free text with a typo + a city → link to the filtered page
       await ask(page, "best hotls in agra");
       const link = panel.locator('[data-chat-link="/discover-stay/accommodation?city=agra"]').last();
@@ -471,10 +474,10 @@ test.describe("4. Full translation", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "bho");
     await expect(page).toHaveURL(/lang=bho/); // shareable
     await page.locator("[data-chat-button]").click();
-    await expect(page.locator('[data-chat-msg="bot"]').first()).toContainText("[bho]");
+    await expect(page.locator('[data-chat-msg="bot"]').first()).toContainText("प्रणाम"); // written in Bhojpuri
     await ask(page, "hotels in agra");
     const link = page.locator('[data-chat-link="/discover-stay/accommodation?city=agra"]').last();
-    await expect(link).toContainText("[bho]");
+    await expect(link).toContainText("आगरा में ठहरे के जगह");
     expect(await link.getAttribute("href")).toBe("/discover-stay/accommodation?city=agra&lang=bho");
     await ctx.close();
   });

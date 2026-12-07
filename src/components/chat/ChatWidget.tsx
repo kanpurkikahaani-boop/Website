@@ -8,23 +8,32 @@ import { useI18n } from "@/i18n/LanguageProvider";
 import { loadContent, tx, useContentVersion } from "@/i18n/content";
 import { withLang } from "@/i18n/url";
 import { track } from "@/lib/analytics";
-import { knowledge, reply, type ChatChip, type ChatLink } from "@/lib/chatbot";
+import type { ChatChip, ChatContext, ChatLink, L as Localised } from "@/lib/chatbot";
+
+/** The bot (matcher + 240 KB knowledge file) is loaded after the page, not in the first bundle. */
+type Bot = typeof import("@/lib/chatbot");
+let botPromise: Promise<Bot> | null = null;
+const loadBot = () => (botPromise ??= import("@/lib/chatbot"));
 import { cn } from "@/lib/utils";
 
 interface Msg {
   id: string;
   from: "bot" | "user";
-  text: string;
-  links?: ChatLink[];
+  /** user text, or the bot's reply in all four languages (so switching language re-renders it) */
+  text: string | Localised;
+  /** English-only text from site data: shown through the content dictionary */
+  translate?: boolean;
+  link?: ChatLink;
   chips?: ChatChip[];
   at: string;
 }
 interface Saved {
   messages: Msg[];
   open: boolean;
+  ctx?: ChatContext;
 }
 
-const KEY = "kkk-chat-v1";
+const KEY = "kkk-chat-v2";
 const POPPED = "kkk-chat-popped";
 const AUTO_OPEN_MS = 3000;
 
@@ -44,7 +53,10 @@ const write = (s: Saved) => {
   }
 };
 const uid = () => Math.random().toString(36).slice(2, 10);
-const welcome = (): Msg => ({ id: uid(), from: "bot", text: knowledge.welcome, chips: knowledge.chips, at: new Date().toISOString() });
+const welcome = async (): Promise<Msg> => {
+  const w = (await loadBot()).welcome();
+  return { id: uid(), from: "bot", text: w.text, chips: w.chips, at: new Date().toISOString() };
+};
 
 /**
  * Floating chat (bottom-right on every page). Conversation lives in sessionStorage, so it survives
@@ -52,13 +64,15 @@ const welcome = (): Msg => ({ id: uid(), from: "bot", text: knowledge.welcome, c
  * Opens itself once per session, 3 s after the first page loads.
  */
 export function ChatWidget() {
-  const { t, lang } = useI18n();
+  const { t, lang, setLang } = useI18n();
   useContentVersion();
   const [messages, setMessages] = useState<Msg[]>([]);
   const [open, setOpen] = useState(false);
   const [typing, setTyping] = useState(false);
   const [input, setInput] = useState("");
   const [ready, setReady] = useState(false);
+  const [ctx, setCtx] = useState<ChatContext>({});
+  const ctxRef = useRef<ChatContext>({});
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const panelId = useId();
@@ -83,6 +97,7 @@ export function ChatWidget() {
       if (saved?.messages.length) {
         setMessages(saved.messages);
         setOpen(saved.open);
+        if (saved.ctx) setCtx(saved.ctx);
       }
       setReady(true);
       let popped = false;
@@ -95,9 +110,11 @@ export function ChatWidget() {
       }
       if (!popped && !saved?.messages.length) {
         timer = setTimeout(() => {
-          setMessages((m) => (m.length ? m : [welcome()]));
-          setOpen(true);
-          track("chat_open", { auto: true });
+          void welcome().then((w) => {
+            setMessages((m) => (m.length ? m : [w]));
+            setOpen(true);
+            track("chat_open", { auto: true });
+          });
         }, AUTO_OPEN_MS);
       }
     }, 0);
@@ -108,8 +125,12 @@ export function ChatWidget() {
   }, []);
 
   useEffect(() => {
-    if (ready) write({ messages, open });
-  }, [messages, open, ready]);
+    ctxRef.current = ctx;
+  }, [ctx]);
+
+  useEffect(() => {
+    if (ready) write({ messages, open, ctx });
+  }, [messages, open, ready, ctx]);
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
@@ -128,26 +149,37 @@ export function ChatWidget() {
     setMessages((m) => [...m, { id: uid(), from: "user", text: q, at: new Date().toISOString() }]);
     setInput("");
     setTyping(true);
-    const r = reply(q);
-    track("chat_message", { match: r.match });
-    setTimeout(() => {
-      setTyping(false);
-      setMessages((m) => [...m, { id: uid(), from: "bot", text: r.text, links: r.links, chips: r.chips, at: new Date().toISOString() }]);
-    }, 650 + Math.min(900, r.text.length * 8));
+    void loadBot().then(({ reply }) => {
+      const r = reply(q, ctxRef.current);
+      ctxRef.current = { city: r.city ?? ctxRef.current.city, pending: r.pending };
+      setCtx(ctxRef.current);
+      track("chat_message", { match: r.match });
+      setTimeout(() => {
+        setTyping(false);
+        setMessages((m) => [...m, { id: uid(), from: "bot", text: r.text, translate: r.translate, link: r.link, chips: r.chips, at: new Date().toISOString() }]);
+      }, 650 + Math.min(900, r.text.en.length * 8));
+    });
   }, []);
 
   const toggle = () => {
-    setOpen((o) => {
-      if (!o && !messages.length) setMessages([welcome()]);
-      if (!o) track("chat_open", { auto: false });
-      return !o;
+    if (open) return setOpen(false);
+    track("chat_open", { auto: false });
+    if (messages.length) return setOpen(true);
+    void welcome().then((w) => {
+      setMessages((m) => (m.length ? m : [w]));
+      setOpen(true);
     });
   };
   const endChat = () => {
     setOpen(false);
     setMessages([]);
+    setCtx({});
   };
-  const L = (s: string) => tx(lang, s);
+  /** pick the visitor's language; English-only site text goes through the content dictionary */
+  const L = (v: string | Localised, translate = false) => {
+    if (typeof v === "string") return tx(lang, v);
+    return translate ? tx(lang, v.en) : (v[lang] ?? v.en);
+  };
   const time = (iso: string) => new Date(iso).toLocaleTimeString(lang === "en" ? "en-IN" : lang === "ur" ? "ur-IN" : "hi-IN", { hour: "numeric", minute: "2-digit" });
 
   return (
@@ -182,12 +214,18 @@ export function ChatWidget() {
             {messages.map((m) => (
               <div key={m.id} className={cn("flex flex-col", m.from === "user" ? "items-end" : "items-start")} data-chat-msg={m.from}>
                 <div className={cn("max-w-[85%] rounded-2xl px-3.5 py-2.5 text-[14.5px] leading-snug", m.from === "user" ? "rounded-ee-md bg-primary text-white" : "rounded-es-md border border-border bg-surface text-ink")}>
-                  {m.from === "bot" ? L(m.text) : <span data-no-translate>{m.text}</span>}
-                  {m.links && m.links.length > 0 && (
+                  {m.from === "bot" ? <span data-no-translate>{L(m.text, m.translate)}</span> : <span data-no-translate>{m.text as string}</span>}
+                  {m.link && (
                     <div className="mt-2 flex flex-wrap gap-1.5">
-                      {m.links.map((l) => (
-                        <ChatLinkButton key={l.href + l.label} link={l} label={L(l.label)} lang={lang} onClick={() => track("chat_link_click", { href: l.href })} />
-                      ))}
+                      <ChatLinkButton
+                        link={m.link}
+                        label={L(m.link.label, m.translate)}
+                        lang={lang}
+                        onClick={() => {
+                          track("chat_link_click", { href: m.link!.href });
+                          if (m.link!.setLang) setLang(m.link!.setLang);
+                        }}
+                      />
                     </div>
                   )}
                 </div>
@@ -195,7 +233,7 @@ export function ChatWidget() {
                 {m.chips && m.chips.length > 0 && m.id === messages[messages.length - 1]?.id && (
                   <div className="mt-1.5 flex flex-wrap gap-1.5" data-chat-chips>
                     {m.chips.map((c) => (
-                      <button key={c.label} type="button" onClick={() => send(c.query)} className="min-h-9 rounded-full border border-primary/40 bg-surface px-3 text-[13px] font-medium text-primary transition hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral">
+                      <button key={c.query} type="button" onClick={() => send(c.query)} data-no-translate className="min-h-9 rounded-full border border-primary/40 bg-surface px-3 text-[13px] font-medium text-primary transition hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral">
                         {L(c.label)}
                       </button>
                     ))}
@@ -261,6 +299,14 @@ export function ChatWidget() {
 
 function ChatLinkButton({ link, label, lang, onClick }: { link: ChatLink; label: string; lang: ReturnType<typeof useI18n>["lang"]; onClick: () => void }) {
   const cls = "inline-flex min-h-9 items-center gap-1 rounded-full bg-primary px-3 text-[13px] font-semibold text-white hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-1";
+  if (link.setLang) {
+    // "show the site in Hindi": switch language in place (and keep it in the URL)
+    return (
+      <button type="button" onClick={onClick} className={cls} data-chat-link={link.href} data-no-translate>
+        🌐 {label}
+      </button>
+    );
+  }
   if (/^https?:\/\//.test(link.href)) {
     return (
       <a href={link.href} target="_blank" rel="noopener noreferrer" onClick={onClick} className={cls} data-chat-link={link.href}>
@@ -269,7 +315,7 @@ function ChatLinkButton({ link, label, lang, onClick }: { link: ChatLink; label:
     );
   }
   return (
-    <Link href={withLang(link.href, lang)} onClick={onClick} className={cls} data-chat-link={link.href}>
+    <Link href={withLang(link.href, lang)} onClick={onClick} className={cls} data-chat-link={link.href} data-no-translate>
       👉 {label}
     </Link>
   );

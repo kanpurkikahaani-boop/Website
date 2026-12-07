@@ -34,7 +34,9 @@
     "outreach:kit": "tsx scripts/outreach/build.ts",
     "i18n:check": "tsx scripts/i18n/check.ts",
     "events:check": "tsx scripts/events/check.ts",
-    "test:chatbot": "tsx scripts/chatbot/test.ts",
+    "test:chatbot": "tsx tests/chatbot.test.ts",
+    "test:chatbot:links": "tsx tests/chatbot.test.ts --links",
+    "chatbot:build": "tsx scripts/chatbot/build-knowledge.ts",
     "i18n:collect": "tsx scripts/i18n/collect.ts",
     "i18n:scan": "tsx scripts/i18n/scan.ts"
   },

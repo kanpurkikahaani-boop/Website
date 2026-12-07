@@ -22,7 +22,6 @@ import { allPlaces } from "../../src/data/places";
 import { shopping } from "../../src/data/shopping";
 import { team } from "../../src/data/team";
 import { site } from "../../src/data/site";
-import knowledge from "../../src/data/chatbot-knowledge.json";
 import staysFile from "../../src/data/stays.json";
 import eventsFile from "../../src/data/events.json";
 
@@ -61,28 +60,8 @@ for (const c of cities) walk(cityFaqs(c));
 walk(staysFile);
 walk((eventsFile as { genres: unknown; events: { shortDescription: string; venue: string }[] }).genres);
 for (const e of (eventsFile as { events: { shortDescription: string }[] }).events) add(e.shortDescription);
-// chatbot: fixed answers, and every intent answer/label filled in for each city
-const k = knowledge as unknown as { welcome: string; fallback: string; chips: { label: string }[]; cities: { name: string; slug: string }[]; intents: Record<string, string>[]; topics: { answer: string; links: { label: string }[] }[] };
-add(k.welcome);
-add(k.fallback);
-k.chips.forEach((c) => add(c.label));
-for (const i of k.intents) {
-  add(i.defaultAnswer);
-  add(i.defaultLabel);
-  for (const c of k.cities) {
-    add(i.answer.replace(/\{city\}/g, c.name));
-    add(i.label.replace(/\{city\}/g, c.name));
-  }
-}
-for (const c of k.cities) {
-  add(`Here's our guide to ${c.name} ✨`);
-  add(`Explore ${c.name}`);
-  add(`Stays in ${c.name}`);
-}
-for (const t of k.topics) {
-  add(t.answer);
-  t.links.forEach((l) => add(l.label));
-}
+// chatbot: answers are written in all four languages in the knowledge file itself; the place/food/shop
+// texts it quotes come from the data walked above.
 add("Contact & Feedback");
 // text written directly in pages and components
 for (const c of codeStrings().strings) add(c.text);
