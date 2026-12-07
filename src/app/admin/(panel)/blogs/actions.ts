@@ -241,10 +241,11 @@ export async function restoreRevision(postId: string, revisionId: string): Promi
     .from("posts")
     .update({ title: rev.title, content_json: rev.content_json, content_html: html, reading_minutes: minutes })
     .eq("id", postId)
-    .select("id, slug")
+    .select("id, slug, status")
     .single();
   if (error) return { ok: false, error: error.message };
   await pruneRevisions(db, postId);
+  if (data.status === "published") afterPublish(data.id); // re-translate the restored text
   await audit("revision_restore", user.email!, { postId, detail: rev.title });
   revalidatePost(data.slug);
   return { ok: true, id: data.id, slug: data.slug, contentJson: rev.content_json, title: rev.title };

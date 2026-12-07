@@ -3,7 +3,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { tagLabel } from "@/components/blog/ArticleSections";
 import { ArticleView } from "@/components/blog/ArticleView";
 import { createPublicClient } from "@/lib/supabase/public";
-import { getPostTranslationsPublic } from "@/lib/translate/posts";
+import { getPostTranslationLangs } from "@/lib/translate/posts";
 import { absoluteUrl } from "@/data/site";
 import { categoryName } from "@/lib/blog-categories";
 import { getAdjacentPosts, getAllPublished, getPostBySlug, getRedirectSlug, getRelatedPosts } from "@/lib/posts";
@@ -58,6 +58,6 @@ export default async function BlogPostPage({ params }: PageProps<"/blogs/[slug]"
     notFound();
   }
   const db = createPublicClient();
-  const [related, adjacent, translations] = await Promise.all([getRelatedPosts(post, 3), getAdjacentPosts(post), db ? getPostTranslationsPublic(db, post.id) : []]);
-  return <ArticleView post={post} related={related} adjacent={adjacent} translations={translations} />;
+  const [related, adjacent, translatedLangs] = await Promise.all([getRelatedPosts(post, 3), getAdjacentPosts(post), db ? getPostTranslationLangs(db, post.id) : []]);
+  return <ArticleView post={post} related={related} adjacent={adjacent} translatedLangs={translatedLangs} />;
 }

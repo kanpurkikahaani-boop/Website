@@ -47,6 +47,9 @@ function headingPairs(en: string, tr: string) {
   return a.length === b.length ? a.map((x, i) => [x, b[i]] as const) : [];
 }
 
+const unescapeAttr = (s: string) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+const escapeAttr = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
 export async function translatePost(db: SupabaseClient, postId: string, opts: { force?: boolean; langs?: Target[] } = {}) {
   if (!translateConfigured()) return { skipped: "GOOGLE_TRANSLATE_API_KEY is not set" };
   const { data: post } = await db.from("posts").select("*").eq("id", postId).maybeSingle();
@@ -59,8 +62,14 @@ export async function translatePost(db: SupabaseClient, postId: string, opts: { 
   for (const lang of opts.langs ?? TARGETS) {
     const cur = existing?.find((e) => e.lang === lang);
     if (cur && !opts.force && (cur.edited || cur.source_hash === hash)) continue;
-    const [trHtml] = await translate([html], lang, "html");
-    const trStrings = strings.length ? await translate(strings, lang, "text") : [];
+    let [trHtml] = await translate([html], lang, "html");
+    // Google leaves attributes alone: image alt text is translated with the other strings
+    const alts = [...new Set([...html.matchAll(/\salt="([^"]+)"/g)].map((m) => m[1]))];
+    const all = [...strings, ...alts.map(unescapeAttr)];
+    const trAll = all.length ? await translate(all, lang, "text") : [];
+    const trStrings = trAll.slice(0, strings.length);
+    const altMap = new Map(alts.map((a, i) => [a, trAll[strings.length + i]]));
+    trHtml = trHtml.replace(/\salt="([^"]+)"/g, (m, a: string) => (altMap.get(a) ? ` alt="${escapeAttr(altMap.get(a)!)}"` : m));
     const dict: Record<string, string> = {};
     strings.forEach((s, i) => (dict[textKey(s)] = trStrings[i]));
     for (const [a, b] of headingPairs(html, trHtml)) dict[textKey(a)] = b;
@@ -108,7 +117,14 @@ export async function translateNewPosts(db: SupabaseClient) {
 }
 
 /** Published translations of one post, for the blog page. */
-export async function getPostTranslationsPublic(db: SupabaseClient, postId: string) {
-  const { data } = await db.from("post_translations").select("lang, title, standfirst, excerpt, html, dict").eq("post_id", postId);
-  return (data ?? []) as { lang: Target; title: string; standfirst: string | null; excerpt: string | null; html: string; dict: Record<string, string> }[];
+/** Which languages a published post has a saved translation for (the page loads one on demand). */
+export async function getPostTranslationLangs(db: SupabaseClient, postId: string) {
+  const { data } = await db.from("post_translations").select("lang").eq("post_id", postId);
+  return (data ?? []).map((r) => r.lang as Target);
+}
+
+/** One saved translation of a published post (RLS: published posts only). */
+export async function getPostTranslationPublic(db: SupabaseClient, postId: string, lang: Target) {
+  const { data } = await db.from("post_translations").select("lang, title, standfirst, excerpt, html, dict").eq("post_id", postId).eq("lang", lang).maybeSingle();
+  return data as { lang: Target; title: string; standfirst: string | null; excerpt: string | null; html: string; dict: Record<string, string> } | null;
 }

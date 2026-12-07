@@ -202,13 +202,21 @@ test.describe("3. Floating toolbar in the blog editor", () => {
 
 test.describe("4. Accommodation search", () => {
   const ACC = "/discover-stay/accommodation";
+  // The sample stays' booked dates are in December 2026: run these tests "on" 3 Dec 2026.
+  const TODAY = "2026-12-03";
+  test.beforeEach(async ({ page }) => {
+    await page.clock.setFixedTime(new Date(`${TODAY}T10:00:00+05:30`));
+  });
 
   test("Kanpur, 5–10 Dec 2026, budget + type: results, nights, totals and booking links", async ({ page }) => {
     const errors = watchErrors(page);
     await page.goto(`${ACC}?city=kanpur`);
     // dates through the calendar
     await page.locator("[data-dates-button]").click();
-    await page.locator('[data-day="2026-12-05"]').first().click();
+    const first = page.locator('[data-day="2026-12-05"]').first();
+    await expect(first).toBeEnabled();
+    await first.click();
+    await expect(first).toHaveAttribute("aria-pressed", "true"); // check-in registered before picking check-out
     await page.locator('[data-day="2026-12-10"]').first().click();
     await expect(page.locator("[data-nights]")).toHaveText("5 nights");
     await expect(page).toHaveURL(/checkin=2026-12-05&checkout=2026-12-10/);
@@ -267,8 +275,7 @@ test.describe("4. Accommodation search", () => {
   test("calendar blocks past dates and check-out before check-in", async ({ page }) => {
     await page.goto(`${ACC}?city=agra`);
     await page.locator("[data-dates-button]").click();
-    const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
-    const d = new Date(`${today}T12:00:00Z`);
+    const d = new Date(`${TODAY}T12:00:00Z`);
     if (d.getUTCDate() > 1) {
       d.setUTCDate(d.getUTCDate() - 1);
       await expect(page.locator(`[data-day="${d.toISOString().slice(0, 10)}"]`).first()).toBeDisabled();
@@ -316,6 +323,7 @@ test.describe("4. Accommodation search", () => {
 
   test("phone: filters open as a bottom sheet, cards stack, no sideways scroll", async ({ browser }) => {
     const ctx = await browser.newContext({ viewport: { width: 375, height: 800 }, storageState: "tests/support/storage.json" });
+    await ctx.clock.setFixedTime(new Date(`${TODAY}T10:00:00+05:30`));
     const page = await ctx.newPage();
     await page.goto(`${ACC}?city=lucknow&checkin=2026-12-20&checkout=2026-12-22`);
     await expect(page.locator("[data-stays-count]")).toContainText("Lucknow");

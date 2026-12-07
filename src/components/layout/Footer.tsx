@@ -11,7 +11,7 @@ import { NewsletterMini } from "@/components/contact/NewsletterMini";
 export function Footer() {
   return (
     <footer className="bg-dark text-cream/75">
-      <div className="container-site grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.5fr_repeat(5,1fr)] lg:gap-8">
+      <div className="container-site grid grid-cols-[minmax(0,1fr)] gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.5fr_repeat(5,1fr)] lg:gap-8">
         <div className="md:col-span-2 lg:col-span-1">
           <Logo tone="dark" size={44} />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-cream/70">
@@ -25,7 +25,7 @@ export function Footer() {
       </div>
       {/* Contact & Feedback block (every page) */}
       <div className="border-t border-cream/10" id="contact-footer">
-        <div className="container-site grid gap-8 py-10 md:grid-cols-3">
+        <div className="container-site grid grid-cols-[minmax(0,1fr)] gap-8 py-10 md:grid-cols-3">
           <div>
             <h2 className="font-sans text-[11.5px] font-bold uppercase tracking-[0.2em] text-accent">
               <T k="nav.contactFull" fallback="Contact & Feedback" />

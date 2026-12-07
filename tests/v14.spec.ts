@@ -401,12 +401,14 @@ test.describe("4. Full translation", () => {
   }
 
   test("blogs: translated body (formatting kept), title; hand corrections win", async ({ page, browser }) => {
-    const [post] = await db<{ id: string; slug: string; title: string }>("select p.id, p.slug, p.title from posts p join post_translations t on t.post_id = p.id where p.status = 'published' and p.published_at <= now() limit 1");
+    const [post] = await db<{ id: string; slug: string; title: string }>("select p.id, p.slug, p.title from posts p join post_translations t on t.post_id = p.id where p.status = 'published' and p.published_at <= now() and t.lang = 'hi' and not t.edited and length(t.html) > 300 order by (t.html like '%<figure%') desc, p.published_at limit 1");
     const ctx = await browser.newContext({ storageState: asLang("hi") });
     const v = await ctx.newPage();
     await v.goto(`/blogs/${post.slug}`);
     await expect(v.locator("h1")).toContainText("[hi]");
     await expect(v.locator("#introduction")).toContainText("[hi]");
+    // image alt text is translated too (Google leaves attributes alone, so it's done separately)
+    for (const alt of await v.locator("[data-blog-body] img").evaluateAll((imgs) => imgs.map((i) => i.getAttribute("alt") ?? ""))) if (alt) expect(alt).toContain("[hi]");
     // formatting intact: same tags as the English
     const tagsHi = await v.locator("[data-blog-body]").evaluateAll((els) => els.map((e) => [...e.querySelectorAll("*")].map((x) => x.tagName).join(",")).join("|"));
     await v.locator("[data-lang-switcher]").click();
@@ -414,6 +416,7 @@ test.describe("4. Full translation", () => {
     await expect(v.locator("h1")).not.toContainText("[hi]");
     const tagsEn = await v.locator("[data-blog-body]").evaluateAll((els) => els.map((e) => [...e.querySelectorAll("*")].map((x) => x.tagName).join(",")).join("|"));
     expect(tagsHi).toBe(tagsEn);
+    const figsEn = await v.locator("[data-blog-body] figure").evaluateAll((f) => f.map((x) => `${x.className}|${(x as HTMLElement).style.width}`));
 
     // correct the Hindi title in the blog editor
     await adminLogin(page, `/admin/blogs/${post.id}/edit`);
@@ -429,6 +432,13 @@ test.describe("4. Full translation", () => {
     await v.locator('[data-lang-option="hi"]').first().click();
     await v.goto(`/blogs/${post.slug}`);
     await expect(v.locator("h1")).toContainText("हाथ से सुधारा गया शीर्षक");
+    // a hand-saved version keeps the page extras: same tags (hidden "opens in new tab" notes) and heading anchors
+    await expect(v.locator("#introduction")).toContainText("[hi]");
+    const tagsFixed = await v.locator("[data-blog-body]").evaluateAll((els) => els.map((e) => [...e.querySelectorAll("*")].map((x) => x.tagName).join(",")).join("|"));
+    expect(tagsFixed).toBe(tagsEn);
+    const figs = (p: Page) => p.locator("[data-blog-body] figure").evaluateAll((f) => f.map((x) => `${x.className}|${(x as HTMLElement).style.width}`));
+    expect(await figs(v)).toEqual(figsEn);
+    expect(await v.locator("[data-blog-body] h2:not([id])").count()).toBe(0);
     await ctx.close();
   });
 

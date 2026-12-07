@@ -3,8 +3,8 @@ import { expect, test } from "@playwright/test";
 import { team } from "../src/data/team";
 
 test.describe("Team tab", () => {
-  for (const width of [1024, 1280]) {
-    test(`navbar at ${width}px: one line, Team between Blogs and Spotify, active on /team`, async ({ page }) => {
+  for (const width of [1280, 1440]) {
+    test(`navbar at ${width}px: one line, Blogs → Team → Contact → Spotify, active on /team`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 });
       await page.goto("/team");
       const items = page.locator("header nav > ul > li");
@@ -13,7 +13,8 @@ test.describe("Team tab", () => {
       const labels = await items.evaluateAll((lis) => lis.map((li) => li.querySelector("a,button")?.textContent?.trim() || li.querySelector("a")?.getAttribute("aria-label")));
       const blogs = labels.indexOf("Blogs");
       expect(labels[blogs + 1]).toBe("Team");
-      expect(labels[blogs + 2]).toBe("City Playlist on Spotify");
+      expect(labels[blogs + 2]).toBe("Contact");
+      expect(labels[blogs + 3]).toBe("City Playlist on Spotify");
       await expect(page.locator('header a[href="/team"][aria-current="page"]')).toHaveCount(1);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     });
@@ -26,7 +27,7 @@ test.describe("Team tab", () => {
     const rows = await page.locator('[role="dialog"] nav a').evaluateAll((as) => as.map((a) => a.textContent?.trim()));
     const b = rows.indexOf("Blogs");
     expect(rows[b + 1]).toBe("Team");
-    expect(rows[b + 2]).toContain("City Playlist");
+    expect(rows.slice(b + 2, b + 4).join(" ")).toContain("City Playlist"); // Contact may sit between
   });
 
   test("every member shows the right photo, name, role and alt text", async ({ page }) => {

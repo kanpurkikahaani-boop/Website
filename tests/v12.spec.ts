@@ -200,14 +200,15 @@ test.describe("Part B — languages", () => {
       await expect(card.locator(`[data-lang-option="${code}"]`)).toContainText(label);
     }
     await expect(card.locator("[data-lang-option]")).toHaveCount(4);
-    let reloaded = false;
-    page.on("framenavigated", (f) => f === page.mainFrame() && (reloaded = true));
+    // a marker on window survives an in-page switch (the ?lang= address update is not a reload)
+    await page.evaluate(() => ((window as unknown as { __noReload: boolean }).__noReload = true));
     await card.locator('[data-lang-option="hi"]').click();
     await expect(page.locator("html")).toHaveAttribute("lang", "hi");
     await expect(page.locator("header nav").getByRole("link", { name: "होम" })).toBeVisible();
     await expect(page.locator("footer")).toContainText("अक्सर पूछे जाने वाले सवाल");
     await expect(card).toBeHidden();
-    expect(reloaded).toBe(false);
+    expect(await page.evaluate(() => (window as unknown as { __noReload?: boolean }).__noReload)).toBe(true);
+    await expect(page).toHaveURL(/lang=hi/);
     await page.reload();
     await expect(page.locator("html")).toHaveAttribute("lang", "hi");
     await expect(page.locator("[data-lang-popup]")).toHaveCount(0);

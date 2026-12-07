@@ -15,16 +15,17 @@ const KIND_LABEL = { feedback: "Feedback", query: "Query", appreciation: "Apprec
  * sender to the newsletter list with a double opt-in email. Honeypot + rate limit against spam.
  */
 export async function POST(req: Request) {
-  const limit = rateLimit(`contact:${clientIp(req.headers)}`, 5, 10 * 60 * 1000);
-  if (!limit.ok) return json({ status: "error", message: "Too many messages — please try again in a few minutes." }, 429);
-
   let body: unknown;
   try {
     body = await req.json();
   } catch {
     return json({ status: "error", message: "Invalid request." }, 400);
   }
+  // Honeypot first: bots get a quiet "sent" and don't use up real visitors' rate limit.
   if (typeof body === "object" && body && "website" in body && (body as { website?: unknown }).website) return json({ status: "sent" });
+
+  const limit = rateLimit(`contact:${clientIp(req.headers)}`, 5, 10 * 60 * 1000);
+  if (!limit.ok) return json({ status: "error", message: "Too many messages — please try again in a few minutes." }, 429);
 
   const parsed = contactSchema.safeParse(body);
   if (!parsed.success) {

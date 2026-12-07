@@ -32,6 +32,7 @@ const BASE = urlArg > 0 ? process.argv[urlArg + 1] : "http://localhost:3100";
 const SKIP_KEYS = /^(slug|id|key|href|url|src|image|images|photos|cover|lat|lon|lng|value|city|mapsQuery|imagesQuery|placeId|query|bookingLinks|bookMyShowUrl|districtUrl|posterImage|link|links\.href|ref|kind|tier|type|monthIndex|date|endDate|time|validTill|lastVerified|unavailableDates|from|to|_readme|_comment)$/;
 
 const strings = new Map<string, string>(); // normalised → original
+const blogText = new Set<string>(); // blog titles/excerpts: translated with each post instead
 const add = (v: unknown) => {
   if (typeof v !== "string") return;
   const t = normaliseSource(v);
@@ -91,6 +92,10 @@ const fromData = strings.size;
 async function crawl() {
   const sitemap = await fetch(`${BASE}/sitemap.xml`).then((r) => (r.ok ? r.text() : "")).catch(() => "");
   const paths = new Set(["/", "/contact", "/updates", "/subscribe/confirm", "/this-page-does-not-exist", ...[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname)]);
+  // Blog titles and excerpts are translated with each post (Admin → Translations → blogs), so they're left out below.
+  const rss = await fetch(`${BASE}/blogs/rss.xml`).then((r) => (r.ok ? r.text() : "")).catch(() => "");
+  const decode = (t: string) => t.replace(/^<!\[CDATA\[|\]\]>$/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+  for (const m of rss.matchAll(/<item>[\s\S]*?<\/item>/g)) for (const f of m[0].matchAll(/<(title|description)>([\s\S]*?)<\/\1>/g)) blogText.add(normaliseSource(decode(f[2])));
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   await ctx.addInitScript(() => {
@@ -138,7 +143,7 @@ const pages = process.argv.includes("--data-only") ? 0 : await crawl();
 const keyed = new Set<string>();
 const flat = (o: unknown) => (typeof o === "string" ? keyed.add(normaliseSource(o)) : o && typeof o === "object" && Object.values(o).forEach(flat));
 flat(JSON.parse(readFileSync("src/i18n/en.json", "utf8")));
-const list = [...strings.keys()].filter((s) => !keyed.has(s)).sort();
+const list = [...strings.keys()].filter((s) => !keyed.has(s) && !blogText.has(s)).sort();
 mkdirSync("src/i18n/source", { recursive: true });
 writeFileSync(OUT, JSON.stringify(list, null, 0).replace(/","/g, '",\n"') + "\n");
 console.log(`${OUT}: ${list.length} strings (${fromData} from data, ${pages} pages crawled), ${list.reduce((a, s) => a + s.length, 0).toLocaleString()} characters`);

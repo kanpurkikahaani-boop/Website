@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BlogTranslations, type BlogTranslation } from "./BlogTranslations";
+import { BlogTranslations } from "./BlogTranslations";
 import { AudioPlayer } from "./AudioPlayer";
 import { Clock } from "lucide-react";
 import { Breadcrumbs } from "@/components/sections/Breadcrumbs";
@@ -60,10 +60,11 @@ export function ArticleView({
   related,
   adjacent,
   preview = false,
-  translations = [],
+  translatedLangs = [],
 }: {
   post: Post;
-  translations?: BlogTranslation[];
+  /** Languages with a saved translation; each is fetched only when a reader picks it. */
+  translatedLangs?: string[];
   related: PostSummary[];
   adjacent: { newer: PostSummary | null; older: PostSummary | null };
   preview?: false | "draft" | "scheduled" | "published";
@@ -88,7 +89,7 @@ export function ArticleView({
 
   return (
     <>
-      <BlogTranslations translations={translations} title={post.title} standfirst={post.standfirst ?? null} excerpt={post.excerpt ?? null} />
+      <BlogTranslations postId={post.id} langs={translatedLangs} title={post.title} standfirst={post.standfirst ?? null} excerpt={post.excerpt ?? null} />
       {preview && (
         <p role="status" className="sticky top-0 z-[95] bg-dark px-4 py-2 text-center text-sm font-semibold text-accent">
           Preview — {preview === "published" ? "this is how the live post looks with your latest saved changes" : preview === "scheduled" ? "scheduled, not visible to readers yet" : "draft, not visible to readers"}
