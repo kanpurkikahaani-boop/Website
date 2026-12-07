@@ -20,6 +20,8 @@ import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
 import { PhotoCreditLine } from "@/components/ui/PhotoCredit";
 import { FadeUp } from "@/components/ui/FadeUp";
 import { buttonClass } from "@/components/ui/Button";
+import { foodHref } from "@/lib/item-links";
+import { allReviewStats } from "@/lib/reviews/server";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { cities, getCity } from "@/data/cities";
 import { foodFor } from "@/data/food";
@@ -31,6 +33,8 @@ import { cityLinks, foodLinks, gettingThereLinks, routeLinks, shopLinks, stopLin
 import { GoogleLinks } from "@/components/GoogleLinks";
 import { allPlaces } from "@/data/places";
 
+// Star ratings in the page markup come from approved reviews: refresh hourly.
+export const revalidate = 3600;
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -55,6 +59,7 @@ export default async function CityPage({ params }: PageProps<"/cities/[slug]">) 
   if (!city) notFound();
 
   const places = placesFor(city.slug);
+  const ratings = await allReviewStats();
   const foods = foodFor(city.slug);
   const shops = shoppingFor(city.slug);
   const others = cities.filter((c) => c.slug !== city.slug);
@@ -127,7 +132,7 @@ export default async function CityPage({ params }: PageProps<"/cities/[slug]">) 
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {foods.map((f) => (
             <li key={f.slug}>
-              <ImageCard anchorId={f.slug} image={f.image} alt={f.alt} imageLabel={f.name} imageSublabel={city.name} eyebrow={f.eyebrow} title={f.name} description={f.description} chips={[f.area, f.price]} google={foodLinks(f)} />
+              <ImageCard anchorId={f.slug} image={f.image} alt={f.alt} imageLabel={f.name} imageSublabel={city.name} eyebrow={f.eyebrow} title={f.name} description={f.description} chips={[f.area, f.price]} google={foodLinks(f)} save={{ type: "food", id: f.slug, title: f.name, city: f.city, href: foodHref(f.city, f.kind, f.slug), image: f.image }} review={{ type: "food", id: f.slug, sample: !!f.sample }} />
             </li>
           ))}
         </ul>
@@ -138,7 +143,7 @@ export default async function CityPage({ params }: PageProps<"/cities/[slug]">) 
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {shops.map((s) => (
             <li key={s.slug}>
-              <ImageCard anchorId={s.slug} image={s.image} alt={s.alt} imageLabel={s.name} imageSublabel={s.area} eyebrow={s.area} title={s.name} description={s.knownFor} chips={[s.bestTime]} google={shopLinks(s)} />
+              <ImageCard anchorId={s.slug} image={s.image} alt={s.alt} imageLabel={s.name} imageSublabel={s.area} eyebrow={s.area} title={s.name} description={s.knownFor} chips={[s.bestTime]} google={shopLinks(s)} save={{ type: "place", id: s.slug, title: s.name, city: s.city, href: `/cities/${s.city}#${s.slug}`, image: s.image }} />
             </li>
           ))}
         </ul>
@@ -213,7 +218,7 @@ export default async function CityPage({ params }: PageProps<"/cities/[slug]">) 
             includes: places.map((p) => p.name),
           }),
           touristAttractionsJsonLd(
-            places.map((p) => ({ name: p.name, description: p.description, area: p.area, city: city.name })),
+            places.map((p) => ({ name: p.name, description: p.description, area: p.area, city: city.name, rating: ratings[`place:${p.slug}`] })),
             `Places to visit in ${city.name}`,
           ),
         ]}

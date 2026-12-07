@@ -36,7 +36,7 @@ export default function ShoppingPage() {
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {markets.map((m, i) => (
             <FadeUp as="li" key={m.slug} delay={(i % 3) * 0.06}>
-              <ImageCard image={m.image} alt={m.alt} imageLabel={m.name} imageSublabel={m.area} eyebrow={m.area} title={m.name} description={m.knownFor} chips={[m.bestTime]} google={shopLinks(m)} anchorId={m.slug} metroRef={`shopping:${m.slug}`} />
+              <ImageCard image={m.image} alt={m.alt} imageLabel={m.name} imageSublabel={m.area} eyebrow={m.area} title={m.name} description={m.knownFor} chips={[m.bestTime]} google={shopLinks(m)} anchorId={m.slug} metroRef={`shopping:${m.slug}`} save={{ type: "place", id: m.slug, title: m.name, city: "kanpur", href: `/shopping#${m.slug}`, image: m.image }} />
             </FadeUp>
           ))}
         </ul>

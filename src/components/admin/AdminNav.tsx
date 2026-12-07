@@ -9,6 +9,7 @@ const links = [
   { href: "/admin/syndication", label: "Syndication" },
   { href: "/admin/authors", label: "Authors" },
   { href: "/admin/events", label: "Events" },
+  { href: "/admin/reviews", label: "Reviews" },
   { href: "/admin/subscribers", label: "Subscribers" },
   { href: "/admin/newsletter", label: "Newsletter" },
   { href: "/admin/translations", label: "Translations" },

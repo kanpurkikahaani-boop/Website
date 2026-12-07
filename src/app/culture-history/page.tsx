@@ -57,7 +57,7 @@ export default function CultureHistoryPage() {
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {landmarks.map((l, i) => (
             <FadeUp as="li" key={l.slug} delay={(i % 3) * 0.06}>
-              <ImageCard image={l.image} alt={l.alt} imageLabel={l.name} imageSublabel={l.era} eyebrow={l.era} title={l.name} description={l.description} google={landmarkLinks(l)} anchorId={l.slug} metroRef={`landmarks:${l.slug}`} />
+              <ImageCard image={l.image} alt={l.alt} imageLabel={l.name} imageSublabel={l.era} eyebrow={l.era} title={l.name} description={l.description} google={landmarkLinks(l)} anchorId={l.slug} metroRef={`landmarks:${l.slug}`} save={{ type: "place", id: l.slug, title: l.name, city: "kanpur", href: `/culture-history#${l.slug}`, image: l.image }} />
             </FadeUp>
           ))}
         </ul>

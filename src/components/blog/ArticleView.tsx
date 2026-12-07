@@ -13,6 +13,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { ViewBadge, ViewCount } from "./ViewCount";
 import { CiteThisPage } from "@/components/seo/CiteThisPage";
 import { ReadingProgress } from "@/components/blog/ReadingProgress";
+import { SaveButton } from "@/components/saved/SaveButton";
 import { ArticleToc, MobileToc } from "@/components/blog/ArticleToc";
 import {
   AuthorAvatar,
@@ -114,8 +115,9 @@ export function ArticleView({
           <h1 className="mt-3 text-[32px] font-bold leading-[1.12] tracking-tight text-ink md:text-[50px]" data-blog-title>
             <Title title={post.title} emphasis={post.titleEmphasis} />
           </h1>
-          <div className="mt-4 flex justify-center">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
             <AudioPlayer audioUrl={post.audioUrl} wordCount={wordCount} />
+            {!preview && <SaveButton variant="pill" item={{ type: "blog", id: post.slug, title: post.title, city: post.city ?? "", href: `/blogs/${post.slug}`, image: post.coverUrl ?? undefined }} />}
           </div>
           {(post.standfirst || post.excerpt) && (
             <p className="mx-auto mt-4 max-w-[680px] text-[18px] leading-relaxed text-muted md:text-[20px]">{post.standfirst || post.excerpt}</p>

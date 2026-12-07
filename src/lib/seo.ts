@@ -66,7 +66,7 @@ export function breadcrumbJsonLd(crumbs: Crumb[]) {
 }
 
 export function touristAttractionsJsonLd(
-  items: { name: string; description: string; area?: string; city: string; image?: string }[],
+  items: { name: string; description: string; area?: string; city: string; image?: string; rating?: { average: number; count: number } }[],
   listName: string,
 ) {
   return {
@@ -81,6 +81,9 @@ export function touristAttractionsJsonLd(
         name: p.name,
         description: p.description,
         ...(p.image ? { image: absoluteUrl(p.image) } : {}),
+        ...(p.rating && p.rating.count > 0
+          ? { aggregateRating: { "@type": "AggregateRating", ratingValue: Number(p.rating.average.toFixed(1)), reviewCount: p.rating.count, bestRating: 5, worstRating: 1 } }
+          : {}),
         address: {
           "@type": "PostalAddress",
           ...(p.area ? { streetAddress: p.area } : {}),

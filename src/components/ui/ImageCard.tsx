@@ -6,6 +6,10 @@ import { cn } from "@/lib/utils";
 import { GoogleLinks } from "@/components/GoogleLinks";
 import type { GoogleItem } from "@/lib/googleQueries";
 import { MetroChip } from "@/components/metro/MetroChip";
+import { SaveButton } from "@/components/saved/SaveButton";
+import { ReviewSummary } from "@/components/reviews/ReviewSummary";
+import type { SavedItem } from "@/lib/saved";
+import type { ReviewType } from "@/lib/reviews/shared";
 
 export interface ImageCardProps {
   image: string;
@@ -33,6 +37,10 @@ export interface ImageCardProps {
   priority?: boolean;
   className?: string;
   onClick?: () => void;
+  /** ♡ Save button on the photo ("My Saved"). */
+  save?: Omit<SavedItem, "savedAt">;
+  /** Star rating + "Reviews" (places, food spots, stays). */
+  review?: { type: ReviewType; id: string; sample?: boolean };
 }
 
 /**
@@ -60,6 +68,8 @@ export function ImageCard({
   onClick,
   anchorId,
   metroRef,
+  save,
+  review,
 }: ImageCardProps) {
   return (
     <article
@@ -84,6 +94,7 @@ export function ImageCard({
           />
         </div>
         <PhotoCreditBadge imageKey={image} />
+        {save && <SaveButton item={save} className="absolute start-3 top-3" />}
       </div>
       <div className="flex flex-1 flex-col p-5">
         {eyebrow && <p className="eyebrow mb-1.5 text-[11px]">{eyebrow}</p>}
@@ -101,6 +112,7 @@ export function ImageCard({
             </span>
           )}
         </H>
+        {review && <ReviewSummary type={review.type} id={review.id} name={title} sample={review.sample} className="mt-1.5" />}
         {description && <p className="mt-1.5 text-sm leading-relaxed text-muted">{description}</p>}
         {chips && chips.length > 0 && (
           <ul className="mt-3.5 flex flex-wrap gap-1.5" aria-label="Details">

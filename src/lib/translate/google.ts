@@ -10,7 +10,11 @@ export const translateConfigured = () => !!process.env.GOOGLE_TRANSLATE_API_KEY;
 
 const decode = (s: string) => s.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 
-export async function translate(texts: string[], target: Target, format: "text" | "html" = "text"): Promise<string[]> {
+/**
+ * `source` defaults to English (site content); pass null to let Google detect it (visitor reviews).
+ * `target` may also be "en" for reviews written in another language.
+ */
+export async function translate(texts: string[], target: Target | "en", format: "text" | "html" = "text", source: string | null = "en"): Promise<string[]> {
   const key = process.env.GOOGLE_TRANSLATE_API_KEY;
   if (!key) throw new Error("GOOGLE_TRANSLATE_API_KEY is not set");
   const base = process.env.GOOGLE_TRANSLATE_URL || "https://translation.googleapis.com";
@@ -23,7 +27,7 @@ export async function translate(texts: string[], target: Target, format: "text" 
     const res = await fetch(`${base}/language/translate/v2`, {
       method: "POST",
       headers: { "X-Goog-Api-Key": key, "content-type": "application/json" },
-      body: JSON.stringify({ q: batch, target, source: "en", format }),
+      body: JSON.stringify({ q: batch, target, ...(source ? { source } : {}), format }),
       cache: "no-store",
     });
     if (!res.ok) throw new Error(`Google Translate ${res.status}: ${(await res.text()).slice(0, 300)}`);

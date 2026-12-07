@@ -422,3 +422,25 @@ Free tier: 500,000 characters/month. Translating the whole site once is ≈ 730,
 | Email design / wording | `src/lib/email/templates.ts` (layout, button, footer) and `src/lib/newsletter/campaigns.ts` (blog + digest emails) |
 | Contact details (phone, WhatsApp, email) | `src/data/site.ts` → `contact` |
 | Blog MP3 narration | Blog editor → **Audio** → https link to an .mp3. Otherwise the browser voice reads the post. |
+
+## Update v16 — chatbot v2, faster images, ♡ Save and reviews
+
+### 1. Run the new database migration
+In Supabase → SQL Editor, run `supabase/migrations/0015_reviews.sql`. It is safe to run more than once. It creates:
+- `reviews`, readable only by admins, with Row Level Security;
+- the public, approved-only views `public_reviews` and `review_stats` (no email column);
+- the `vote_review_helpful` function and its vote table;
+- `review` as a newsletter sign-up source.
+
+Until it is run:
+- the site shows "Write a review" with no stars;
+- the review form answers "Reviews aren't open yet";
+- Admin → Reviews says the migration is missing.
+
+### 2. Nothing else to set up
+- **No new services or accounts.** Reviews use the existing Supabase project, and their Translate button uses the existing `GOOGLE_TRANSLATE_API_KEY`.
+- **♡ Save / My Saved** works entirely in the visitor's browser (localStorage), with no account. Nothing about saved items is sent to the server.
+- **Images:** `npm run images:optimize` runs automatically before each build. The untouched originals are in `images-original/`, which `.vercelignore` keeps out of deployments.
+
+### 3. Approving reviews
+See **ADMIN_GUIDE.md → 8a. Approving visitor reviews**.

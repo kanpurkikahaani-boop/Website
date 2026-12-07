@@ -8,6 +8,7 @@ import { placeCategories } from "@/data/places";
 import type { Place, PlaceCategory } from "@/data/types";
 import { useQueryState } from "@/lib/url-state";
 import { placeLinks } from "@/lib/googleQueries";
+import { placeHref } from "@/lib/item-links";
 
 type Filter = "all" | PlaceCategory;
 
@@ -79,6 +80,8 @@ function PlaceGridView({ places, cityLabel, filter, onChange }: Props & { filter
                 chips={[p.area, p.duration]}
                 google={placeLinks(p)}
                 metroRef={`places:${p.slug}`}
+                save={{ type: "place", id: p.slug, title: p.name, city: p.city, href: placeHref(p.city, p.slug), image: p.image }}
+                review={{ type: "place", id: p.slug }}
               />
             </motion.li>
           ))}

@@ -2,6 +2,7 @@ import { FaqSection } from "@/components/faq/FaqSection";
 import { faqPageInfo, faqs } from "@/data/faqs";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SaveButton } from "@/components/saved/SaveButton";
 import { Search } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/ui/Section";
@@ -73,7 +74,9 @@ export default async function BlogsPage({ searchParams }: PageProps<"/blogs">) {
           <>
 
         {featured && (
-          <Link href={`/blogs/${featured.slug}`} className="group mb-12 grid overflow-hidden rounded-3xl border border-border bg-surface md:grid-cols-2">
+          <div className="relative mb-12">
+          <SaveButton item={{ type: "blog", id: featured.slug, title: featured.title, city: featured.city ?? "", href: `/blogs/${featured.slug}`, image: featured.coverUrl ?? undefined }} className="absolute start-3 top-3" />
+          <Link href={`/blogs/${featured.slug}`} className="group grid overflow-hidden rounded-3xl border border-border bg-surface md:grid-cols-2">
             <div className="relative aspect-[16/10] overflow-hidden md:aspect-auto md:min-h-[340px]">
               <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.03]">
                 <ImageWithFallback src={featured.coverUrl ?? "/images/kanpur/blog-cover.jpg"} alt={featured.coverAlt ?? featured.title} label={featured.title} fill preload fetchPriority="high" sizes="(min-width: 768px) 560px, 100vw" className="object-cover" />
@@ -89,6 +92,7 @@ export default async function BlogsPage({ searchParams }: PageProps<"/blogs">) {
               <span className="mt-5 text-sm font-semibold text-primary">Read the story →</span>
             </div>
           </Link>
+          </div>
         )}
 
         <div className="mb-8 space-y-4 rounded-2xl border border-border bg-surface p-4 md:p-5">
@@ -135,6 +139,7 @@ export default async function BlogsPage({ searchParams }: PageProps<"/blogs">) {
                   description={p.excerpt}
                   chips={[formatDate(p.publishedAt.slice(0, 10)), `${p.readingMinutes} min read`]}
                   href={`/blogs/${p.slug}`}
+                  save={{ type: "blog", id: p.slug, title: p.title, city: p.city ?? "", href: `/blogs/${p.slug}`, image: p.coverUrl ?? undefined }}
                 />
               </li>
             ))}

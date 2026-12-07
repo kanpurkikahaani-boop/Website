@@ -286,10 +286,6 @@ async function checkLinks() {
     const [pathQuery, anchor] = href.split("#");
     const res = await get(pathQuery).catch((e) => ({ status: 0, html: String(e) }));
     if (res.status !== 200) {
-      if (href === "/saved" && process.env.ALLOW_SAVED !== "0") {
-        linkFails.push(`(allowed until Task 3) ${href} → ${res.status}`);
-        continue;
-      }
       linkFails.push(`${href} → HTTP ${res.status}`);
       failures.push(`✗ link ${href} → HTTP ${res.status}`);
       continue;

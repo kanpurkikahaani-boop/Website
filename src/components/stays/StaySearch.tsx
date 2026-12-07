@@ -8,6 +8,9 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
 import { GoogleLinks } from "@/components/GoogleLinks";
+import { SaveButton } from "@/components/saved/SaveButton";
+import { ReviewSummary } from "@/components/reviews/ReviewSummary";
+import { stayHref } from "@/lib/item-links";
 import { amenityLabels, citiesWithMetro, currentOffers, stayTypes, type CurrentOffer } from "@/data/stays";
 import type { Stay, StayType } from "@/data/types";
 import { useI18n } from "@/i18n/LanguageProvider";
@@ -647,7 +650,10 @@ function StayCard({ stay: s, q, nights, today }: { stay: Stay; q: Search; nights
   const scoreWord = s.guestRating >= 9 ? "superb" : s.guestRating >= 8 ? "veryGood" : s.guestRating >= 7 ? "good" : "pleasant";
   return (
     <article className="grid overflow-hidden rounded-2xl border border-border bg-surface transition hover:shadow-[0_14px_34px_-18px_rgba(60,30,20,0.35)] md:grid-cols-[260px_1fr]" id={s.id} data-stay={s.id} data-type={s.type} data-price={s.pricePerNight}>
-      <Gallery stay={s} />
+      <div className="relative">
+        <Gallery stay={s} />
+        <SaveButton item={{ type: "stay", id: s.id, title: s.name, city: s.city, href: stayHref(s.city, s.id), image: s.photos[0] }} className="absolute end-3 top-3" />
+      </div>
       <div className="grid min-w-0 gap-4 p-4 sm:p-5 xl:grid-cols-[1fr_210px]">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
@@ -670,6 +676,7 @@ function StayCard({ stay: s, q, nights, today }: { stay: Stay; q: Search; nights
           <p className="text-sm font-medium text-ink/80">
             {s.area}, {t(`cities.${s.city}`, undefined, CITY_NAMES[s.city])} · {t("stays.card.fromCentre", { km: s.distanceFromCentreKm })}
           </p>
+          <ReviewSummary type="stay" id={s.id} name={s.name} sample={s.sample} className="mt-1" />
           <p className="mt-2 text-sm">{s.description}</p>
           {offer && <p className="mt-2 text-[13px] font-semibold text-[#1f7a4d]">{offer.text}</p>}
 

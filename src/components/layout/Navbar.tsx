@@ -9,6 +9,7 @@ import { SpotifyIcon } from "@/components/ui/BrandIcons";
 import { cn } from "@/lib/utils";
 import { MobileMenu } from "./MobileMenu";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { SavedHeaderLink } from "@/components/saved/SavedHeaderLink";
 import { useI18n } from "@/i18n/LanguageProvider";
 
 export function Navbar({ logo }: { logo: React.ReactNode }) {
@@ -132,6 +133,7 @@ export function Navbar({ logo }: { logo: React.ReactNode }) {
         </nav>
         <div className="flex items-center gap-1">
         <LanguageSwitcher />
+        <SavedHeaderLink className="xl:hidden" />
         <button
           type="button"
           className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink hover:bg-primary-soft xl:hidden"

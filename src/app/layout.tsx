@@ -14,6 +14,7 @@ import { LanguageProvider } from "@/i18n/LanguageProvider";
 import { LANG_BOOT_SCRIPT } from "@/i18n/config";
 import { LanguagePopup } from "@/components/layout/LanguageSwitcher";
 import { ChatWidget } from "@/components/chat/ChatWidget";
+import { SavedToast } from "@/components/saved/SavedToast";
 import { LangUrlSync } from "@/i18n/LangUrlSync";
 import { ContentTranslator } from "@/i18n/ContentTranslator";
 import "./globals.css";
@@ -108,6 +109,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <AdminIsland />
         <LanguagePopup />
         <ChatWidget />
+        <SavedToast />
         <LangUrlSync />
         <ContentTranslator />
         </LanguageProvider>

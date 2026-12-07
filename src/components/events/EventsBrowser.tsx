@@ -8,6 +8,7 @@ import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { bookMyShowCityUrls } from "@/data/site";
 import { GoogleLinks } from "@/components/GoogleLinks";
+import { SaveButton } from "@/components/saved/SaveButton";
 import { eventLinks } from "@/lib/googleQueries";
 import {
   DISTRICT_EVENTS_URL,
@@ -228,11 +229,12 @@ export function EventCard({ event: e, genreLabel, cityLabel }: { event: EventIte
 
   return (
     <>
-    <article className="group relative grid h-full grid-cols-[112px_1fr] overflow-hidden rounded-2xl min-[440px]:flex min-[440px]:flex-col border border-border bg-surface transition hover:shadow-[0_14px_34px_-18px_rgba(60,30,20,0.35)]" data-event-card={e.id} data-city={e.city} data-genre={e.genre} data-date={e.date} data-end={e.endDate ?? e.date}>
+    <article className="group relative grid h-full grid-cols-[112px_1fr] overflow-hidden rounded-2xl min-[440px]:flex min-[440px]:flex-col border border-border bg-surface transition hover:shadow-[0_14px_34px_-18px_rgba(60,30,20,0.35)]" id={e.id} data-event-card={e.id} data-city={e.city} data-genre={e.genre} data-date={e.date} data-end={e.endDate ?? e.date}>
       {/* Phones: small poster beside the details; wider screens: full poster on top */}
       <div className="p-3 pe-0 min-[440px]:p-0">
         <Poster event={e} genreLabel={genreLabel} cityLabel={cityLabel} compact />
       </div>
+      <SaveButton item={{ type: "event", id: e.id, title: e.title, city: e.city, href: `/events#${e.id}` }} className="absolute end-3 top-3 h-9 w-9 min-[440px]:start-3 min-[440px]:end-auto" />
       <div className="flex min-w-0 flex-1 flex-col p-3 min-[440px]:p-4">
         <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
           <span className="rounded-full bg-primary-soft px-2.5 py-0.5 font-bold text-primary">{genreLabel}</span>

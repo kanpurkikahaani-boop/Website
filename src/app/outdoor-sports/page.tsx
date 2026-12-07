@@ -36,7 +36,7 @@ export default function OutdoorPage() {
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {outdoor.map((o, i) => (
             <FadeUp as="li" key={o.slug} delay={(i % 3) * 0.06}>
-              <ImageCard image={o.image} alt={o.alt} imageLabel={o.name} imageSublabel={o.type} eyebrow={o.type} title={o.name} description={o.description} chips={[o.area]} google={outdoorLinks(o)} anchorId={o.slug} metroRef={`outdoor:${o.slug}`} />
+              <ImageCard image={o.image} alt={o.alt} imageLabel={o.name} imageSublabel={o.type} eyebrow={o.type} title={o.name} description={o.description} chips={[o.area]} google={outdoorLinks(o)} anchorId={o.slug} metroRef={`outdoor:${o.slug}`} save={{ type: "place", id: o.slug, title: o.name, city: "kanpur", href: `/outdoor-sports#${o.slug}`, image: o.image }} />
             </FadeUp>
           ))}
         </ul>

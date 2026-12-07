@@ -9,6 +9,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { InlineLink } from "@/components/ui/InlineLink";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { kanpurPlaces } from "@/data/places";
+import { allReviewStats } from "@/lib/reviews/server";
 import { buildMetadata, touristAttractionsJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -19,7 +20,11 @@ export const metadata: Metadata = buildMetadata({
   ogImage: "/og/tourism",
 });
 
-export default function TourismPage() {
+// Star ratings in the page markup come from approved reviews: refresh hourly.
+export const revalidate = 3600;
+
+export default async function TourismPage() {
+  const ratings = await allReviewStats();
   return (
     <>
       <PageHero
@@ -52,7 +57,7 @@ export default function TourismPage() {
       </Section>
       <JsonLd
         data={touristAttractionsJsonLd(
-          kanpurPlaces.map((p) => ({ name: p.name, description: p.description, area: p.area, city: "Kanpur" })),
+          kanpurPlaces.map((p) => ({ name: p.name, description: p.description, area: p.area, city: "Kanpur", rating: ratings[`place:${p.slug}`] })),
           "Places to visit in Kanpur",
         )}
       />

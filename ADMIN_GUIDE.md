@@ -137,6 +137,39 @@ Click **History** in the publish panel. Every save that changed the title or tex
 
 **Authors** lets you edit each writer's name, bio, photo, website and Instagram, or add a new writer.
 
+## 8a. Approving visitor reviews
+
+Visitors can review places, food spots and (once they are real, verified listings) stays. Every review waits for the team before anyone else can see it.
+
+1. Open **Admin → Reviews**. The **Pending** tab lists new reviews, oldest first. Each one shows:
+   - the place, with a link to its card;
+   - the stars and the title;
+   - the reviewer's name and email (the email is for you only and is never shown on the site);
+   - the language it was written in;
+   - the month of the visit.
+2. Click one of:
+   - **Approve**: the review appears on the site at once. The card's stars and count update, and so does the rating Google sees.
+   - **Reject**: the review stays hidden. You can still find it in the **Rejected** tab and approve it later.
+   - **Delete**: the review is removed for good. You are asked to confirm.
+3. **Approved** lists everything that is live, with its 👍 count. You can reject or delete from there too.
+
+**What to approve:** honest, first-hand reviews of the right place, good or bad.
+
+**What to reject:**
+- ads and spam;
+- personal attacks, or someone's phone number or address;
+- reviews of a different place;
+- copy-pasted text.
+
+**What the site checks before a review reaches you:**
+- It refuses common swear words (English, Hindi and Urdu) and any links.
+- It quietly drops bot submissions (a hidden "honeypot" field).
+- It allows one review per email address per place, and about ten reviews an hour from one connection.
+
+**If the reviewer ticked "send me the newsletter":** they join the same list as the contact form and get a confirmation email first. The box is unticked by default.
+
+**Translation:** reviews are shown exactly as written. Readers using another language see a **Translate** button that shows a machine translation, using the same Google key as blog translations.
+
 ## 9. Signing out
 
 Click **Sign out** in the dark admin bar, or in the thin bar on the website. You go back to the blog. Using the browser's back button afterwards won't show the admin.

@@ -2,6 +2,7 @@ import { FaqSection } from "@/components/faq/FaqSection";
 import { faqPageInfo, faqs } from "@/data/faqs";
 import type { Metadata } from "next";
 import { PageHero } from "@/components/sections/PageHero";
+import { foodHref } from "@/lib/item-links";
 import { FilterableCards } from "@/components/sections/FilterableCards";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -39,7 +40,7 @@ export default function FoodPage() {
           items={foodFor("kanpur").map((f) => ({
             key: f.slug,
             tags: [f.kind],
-            card: { image: f.image, alt: f.alt, imageLabel: f.name, imageSublabel: f.eyebrow, eyebrow: f.eyebrow, title: f.name, description: f.description, chips: [f.area, f.price], google: foodLinks(f), metroRef: `food:${f.slug}` },
+            card: { image: f.image, alt: f.alt, imageLabel: f.name, imageSublabel: f.eyebrow, eyebrow: f.eyebrow, title: f.name, description: f.description, chips: [f.area, f.price], google: foodLinks(f), metroRef: `food:${f.slug}`, save: { type: "food", id: f.slug, title: f.name, city: f.city, href: foodHref(f.city, f.kind, f.slug), image: f.image }, review: { type: "food", id: f.slug, sample: !!f.sample } },
           }))}
         />
         <SampleNote className="mt-8">Prices are indicative and some venue names are illustrative — check locally before you go.</SampleNote>
