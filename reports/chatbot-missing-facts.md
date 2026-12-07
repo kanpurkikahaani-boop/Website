@@ -33,7 +33,6 @@ The bot says honestly that it doesn't know these and links the closest page. Add
 | where to eat tunday kababi (`lucknow-tunday`) | Tunday Kababi (and other named Lucknow eateries) | `/cities/lucknow#food-title` |
 | veg food in lucknow (`lucknow-veg`) | Vegetarian restaurants in Lucknow | `/cities/lucknow#food-title` |
 | banarasi paan kahan milega (`varanasi-paan`) | Named paan shops in Varanasi | `/cities/varanasi#food-title` |
-| stay near kanpur central station (`stay-kanpur-central`) | Distance of each stay from Kanpur Central station | `/discover-stay/accommodation?city=kanpur` |
 | ghat facing hotel in banaras (`stay-ghat-varanasi`) | Which stays have a Ganga / ghat view | `/discover-stay/accommodation?city=varanasi` |
 | agra to varanasi train (`agra-to-varanasi-train`) | Travel between the nearby cities (e.g. Agra → Varanasi), not only from Kanpur | `/cities/varanasi#getting-title` |
 | how do i get around varanasi (`varanasi-getting-around`) | A 'getting around' section for each city (autos, e-rickshaws, local transport) | `/cities/varanasi#getting-title` |

@@ -68,7 +68,7 @@ export function AuthorCard({ author }: { author: AuthorRow }) {
               e.target.value = "";
               if (!f) return;
               try {
-                set("avatarUrl", await uploadBlogImage(f));
+                set("avatarUrl", await uploadBlogImage(f, "blog-images", undefined, { maxSize: 400 }));
               } catch (err) {
                 setMsg({ ok: false, text: err instanceof Error ? err.message : "Upload failed" });
               }

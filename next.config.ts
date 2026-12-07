@@ -32,9 +32,24 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
+    // AVIF where the browser supports it, else WebP; the original JPG/PNG is the fallback.
     formats: ["image/avif", "image/webp"],
+    // Photos are stored at most 1600 px wide (heroes) — no 2048/3840 variants needed.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1600, 1920],
+    qualities: [75],
+    // Optimised images are cached for a week (a replaced photo gets a new file name anyway).
+    minimumCacheTTL: 604800,
     // Blog cover and inline images uploaded through the admin editor
     remotePatterns: storagePatterns(),
+  },
+  async headers() {
+    // Photos, logo and badges in /public: cache for a week, revalidate in the background after that.
+    const week = [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }];
+    return [
+      { source: "/images/:path*", headers: week },
+      { source: "/brand/:path*", headers: week },
+      { source: "/badges/:path*", headers: week },
+    ];
   },
   async redirects() {
     return [

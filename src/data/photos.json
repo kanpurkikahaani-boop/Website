@@ -1,8 +1,8 @@
 {
   "/images/agra/hero.jpg": {
     "src": "/images/agra.avif",
-    "width": 1632,
-    "height": 918,
+    "width": 1600,
+    "height": 900,
     "alt": "Agra, Uttar Pradesh — the Taj Mahal at sunrise",
     "objectPosition": "50% 50%",
     "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAJABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABQQG/8QAHxAAAgIBBAMAAAAAAAAAAAAAAQIAAwQFBhEyEkFh/8QAFAEBAAAAAAAAAAAAAAAAAAAAAv/EABYRAAMAAAAAAAAAAAAAAAAAAAASYf/aAAwDAQACEQMRAD8Atxd5Y1z+KY9pX03HMRr3AjoCaXBPyYvS+sXHWFaJof/Z",
@@ -10,7 +10,7 @@
     "representative": false,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed; otherwise unchanged",
+    "changes": "Resized and recompressed (no cropping or edits); metadata removed",
     "aiCheck": "Supplied by the team as \"Agra.jpg\"",
     "credit": true
   },
@@ -25,7 +25,7 @@
     "representative": false,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed; otherwise unchanged",
+    "changes": "Resized and recompressed (no cropping or edits); metadata removed",
     "aiCheck": "Supplied by the team as \"Ayodhya.jpg\"",
     "credit": true
   },
@@ -40,7 +40,7 @@
     "representative": false,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed; otherwise unchanged",
+    "changes": "Resized and recompressed (no cropping or edits); metadata removed",
     "aiCheck": "Supplied by the team as \"Allen Zoo.jpg\"",
     "credit": true
   },
@@ -56,14 +56,14 @@
     "representative": true,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed; otherwise unchanged",
+    "changes": "Renamed; otherwise unchanged (already within the size target)",
     "aiCheck": "Supplied by the team as \"chaat.avif\"",
     "credit": true
   },
   "/images/kanpur/arya-nagar-market.jpg": {
     "src": "/images/arya-nagar-market.avif",
-    "width": 2000,
-    "height": 1310,
+    "width": 800,
+    "height": 524,
     "alt": "Arya Nagar Market, Kanpur",
     "objectPosition": "50% 50%",
     "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAKABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAwQF/8QAIRAAAgEDBAMBAAAAAAAAAAAAAQIRAAMEBRIhMSJhccH/xAAVAQEBAAAAAAAAAAAAAAAAAAADBP/EABkRAAIDAQAAAAAAAAAAAAAAAAECABESIf/aAAwDAQACEQMRAD8Az8bMbJykW4hAYxsLSsflU6h437pgHYABMRHyk0lVljtEgqOvVNqiIMjHIUCVaeO+DRZBWpSGy5vs/9k=",
@@ -71,7 +71,7 @@
     "representative": false,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed; otherwise unchanged",
+    "changes": "Resized and recompressed (no cropping or edits); metadata removed",
     "aiCheck": "Supplied by the team as \"Arya Nagar Market.avif\"",
     "credit": true
   },
@@ -86,7 +86,7 @@
     "representative": false,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed; otherwise unchanged",
+    "changes": "Renamed; otherwise unchanged (already within the size target)",
     "aiCheck": "Supplied by the team as \"Bada Chauraha.jpg\"",
     "credit": true
   },
@@ -101,7 +101,7 @@
     "representative": false,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed; otherwise unchanged",
+    "changes": "Resized and recompressed (no cropping or edits); metadata removed",
     "aiCheck": "Supplied by the team as \"Ganga_Barrage_Kanpur.jpg\"",
     "credit": true
   },
@@ -116,7 +116,7 @@
     "representative": false,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed; otherwise unchanged",
+    "changes": "Renamed; otherwise unchanged (already within the size target)",
     "aiCheck": "Supplied by the team as \"Ganga Ghats Bithor.jpg\"",
     "credit": true
   },
@@ -131,7 +131,7 @@
     "representative": false,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed; otherwise unchanged",
+    "changes": "Resized and recompressed (no cropping or edits); metadata removed",
     "aiCheck": "Supplied by the team as \"Blog.jpg\"",
     "credit": true
   },
@@ -146,7 +146,7 @@
     "representative": false,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed; otherwise unchanged",
+    "changes": "Renamed; otherwise unchanged (already within the size target)",
     "aiCheck": "Supplied by the team as \"Blue World Theme Park.jpg\"",
     "credit": true
   },
@@ -161,7 +161,7 @@
     "representative": false,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed; otherwise unchanged",
+    "changes": "Resized and recompressed (no cropping or edits); metadata removed",
     "aiCheck": "Supplied by the team as \"brahmavart ghat.jpg\"",
     "credit": true
   },
@@ -177,7 +177,7 @@
     "representative": true,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed; otherwise unchanged",
+    "changes": "Resized and recompressed (no cropping or edits); metadata removed",
     "aiCheck": "Supplied by the team as \"chattandkartikpurnima.jpg\"",
     "credit": true
   },
@@ -193,14 +193,14 @@
     "representative": true,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed; otherwise unchanged",
+    "changes": "Resized and recompressed (no cropping or edits); metadata removed",
     "aiCheck": "Supplied by the team as \"dev deepawali.jpg\"",
     "credit": true
   },
   "/images/kanpur/durga-puja.jpg": {
     "src": "/images/durga-puja.jpg",
-    "width": 1200,
-    "height": 675,
+    "width": 800,
+    "height": 450,
     "alt": "Durga Puja, Kanpur",
     "caption": "Representative image — Durga Puja pandal idols",
     "objectPosition": "50% 50%",
@@ -209,7 +209,7 @@
     "representative": true,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Converted AVIF → JPEG (the AVIF could not be decoded by the image optimiser); no other changes",
+    "changes": "Resized and recompressed (no cropping or edits); metadata removed",
     "aiCheck": "Supplied by the team as \"durga puja.avif\"",
     "credit": true
   },
@@ -224,7 +224,7 @@
     "representative": false,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed; otherwise unchanged",
+    "changes": "Resized and recompressed (no cropping or edits); metadata removed",
     "aiCheck": "Supplied by the team as \"Ganga_Barrage_Kanpur.jpg\"",
     "credit": true
   },
@@ -240,7 +240,7 @@
     "representative": true,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed; otherwise unchanged",
+    "changes": "Renamed; otherwise unchanged (already within the size target)",
     "aiCheck": "Supplied by the team as \"ganga mela.webp\"",
     "credit": true
   },
@@ -255,7 +255,7 @@
     "representative": false,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed; otherwise unchanged",
+    "changes": "Resized and recompressed (no cropping or edits); metadata removed",
     "aiCheck": "Supplied by the team as \"Gumti no 5.jpg\"",
     "credit": true
   },
@@ -271,7 +271,7 @@
     "representative": true,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed; otherwise unchanged",
+    "changes": "Renamed; otherwise unchanged (already within the size target)",
     "aiCheck": "Supplied by the team as \"biriyani kanpur.avif\"",
     "credit": true
   },
@@ -286,7 +286,7 @@
     "representative": false,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed; otherwise unchanged",
+    "changes": "Renamed; otherwise unchanged (already within the size target)",
     "aiCheck": "Supplied by the team as \"Ganga Ghats Bithor.jpg\"",
     "credit": true
   },
@@ -301,7 +301,7 @@
     "representative": false,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed; otherwise unchanged",
+    "changes": "Resized and recompressed (no cropping or edits); metadata removed",
     "aiCheck": "Supplied by the team as \"jk-temple-kanpur-tourism-header.jpg\"",
     "credit": true
   },
@@ -316,7 +316,7 @@
     "representative": false,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed (.jfif → .jpg); otherwise unchanged",
+    "changes": "Resized and recompressed (no cropping or edits); metadata removed",
     "aiCheck": "Supplied by the team as \"kanpur-memorial-church-1-kanpur-attr-hero.jfif\"",
     "credit": true
   },
@@ -331,14 +331,14 @@
     "representative": false,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed; otherwise unchanged",
+    "changes": "Resized and recompressed (no cropping or edits); metadata removed",
     "aiCheck": "Supplied by the team as \"phool-bagh.jpg\"",
     "credit": true
   },
   "/images/kanpur/holi.jpg": {
     "src": "/images/holi.jpg",
-    "width": 1500,
-    "height": 938,
+    "width": 800,
+    "height": 500,
     "alt": "Holi, Kanpur",
     "caption": "Representative image — Holi colours",
     "objectPosition": "50% 50%",
@@ -347,7 +347,7 @@
     "representative": true,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed; otherwise unchanged",
+    "changes": "Resized and recompressed (no cropping or edits); metadata removed",
     "aiCheck": "Supplied by the team as \"holi.jpg\"",
     "credit": true
   },
@@ -362,14 +362,14 @@
     "representative": false,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed; otherwise unchanged",
+    "changes": "Resized and recompressed (no cropping or edits); metadata removed",
     "aiCheck": "Supplied by the team as \"Jajmau Leather Market.jpg\"",
     "credit": true
   },
   "/images/kanpur/jajmau-mound.jpg": {
     "src": "/images/jajmau.jpg",
-    "width": 1440,
-    "height": 960,
+    "width": 800,
+    "height": 533,
     "alt": "Jajmau, Kanpur — the mound above the Ganga",
     "objectPosition": "50% 50%",
     "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAALABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAwQFBv/EACAQAQEAAgEDBQAAAAAAAAAAAAECABEEAwVBBhIxYdH/xAAVAQEBAAAAAAAAAAAAAAAAAAABA//EABgRAAMBAQAAAAAAAAAAAAAAAAABAhET/9oADAMBAAIRAxEAPwCl0vUfDYaWo14TGZ79xnQWKm9FH7mK5F09GqVVtN/WsHx4m09xv485PtWaLlI//9k=",
@@ -377,7 +377,7 @@
     "representative": false,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed; otherwise unchanged",
+    "changes": "Resized and recompressed (no cropping or edits); metadata removed",
     "aiCheck": "Supplied by the team as \"jajmau.jpg\"",
     "credit": true
   },
@@ -392,7 +392,7 @@
     "representative": false,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed; otherwise unchanged",
+    "changes": "Resized and recompressed (no cropping or edits); metadata removed",
     "aiCheck": "Supplied by the team as \"jk-temple-kanpur-tourism-header.jpg\"",
     "credit": true
   },
@@ -408,7 +408,7 @@
     "representative": true,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed (.jfif → .jpg); otherwise unchanged",
+    "changes": "Renamed; otherwise unchanged (already within the size target)",
     "aiCheck": "Supplied by the team as \"kachori subzi and jalebi.jfif\"",
     "credit": true
   },
@@ -423,7 +423,7 @@
     "representative": false,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed (.jfif → .jpg); otherwise unchanged",
+    "changes": "Resized and recompressed (no cropping or edits); metadata removed",
     "aiCheck": "Supplied by the team as \"kanpur-memorial-church-1-kanpur-attr-hero.jfif\"",
     "credit": true
   },
@@ -439,7 +439,7 @@
     "representative": true,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed; otherwise unchanged",
+    "changes": "Renamed; otherwise unchanged (already within the size target)",
     "aiCheck": "Supplied by the team as \"bun maska.avif\"",
     "credit": true
   },
@@ -454,14 +454,14 @@
     "representative": false,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed (.jfif → .jpg); otherwise unchanged",
+    "changes": "Renamed; otherwise unchanged (already within the size target)",
     "aiCheck": "Supplied by the team as \"lal imli.jfif\"",
     "credit": true
   },
   "/images/kanpur/moti-jheel.jpg": {
     "src": "/images/moti-jheel.jpg",
-    "width": 1120,
-    "height": 630,
+    "width": 800,
+    "height": 450,
     "alt": "Moti Jheel, Kanpur",
     "objectPosition": "50% 50%",
     "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAJABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABAEF/8QAJxAAAQMCAgsBAAAAAAAAAAAAAQIDBAARErEFEyIyMzVBUWFygqH/xAAVAQEBAAAAAAAAAAAAAAAAAAACA//EABYRAQEBAAAAAAAAAAAAAAAAAAEAAv/aAAwDAQACEQMRAD8A1IIfZKorbjGOMhCVbBsbjtf980adpaayXWittS74QNXu36g0prmUz4yqSOMr1GdRdKQv/9k=",
@@ -469,7 +469,7 @@
     "representative": false,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed; otherwise unchanged",
+    "changes": "Resized and recompressed (no cropping or edits); metadata removed",
     "aiCheck": "Supplied by the team as \"moti jheel.jpg\"",
     "credit": true
   },
@@ -484,7 +484,7 @@
     "representative": false,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed; otherwise unchanged",
+    "changes": "Renamed; otherwise unchanged (already within the size target)",
     "aiCheck": "Supplied by the team as \"Nana Rao park.avif\"",
     "credit": true
   },
@@ -499,7 +499,7 @@
     "representative": false,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed; otherwise unchanged",
+    "changes": "Resized and recompressed (no cropping or edits); metadata removed",
     "aiCheck": "Supplied by the team as \"Naveen Market.jpg\"",
     "credit": true
   },
@@ -514,7 +514,7 @@
     "representative": false,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed; otherwise unchanged",
+    "changes": "Resized and recompressed (no cropping or edits); metadata removed",
     "aiCheck": "Supplied by the team as \"phool-bagh.jpg\"",
     "credit": true
   },
@@ -529,7 +529,7 @@
     "representative": false,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed; otherwise unchanged",
+    "changes": "Renamed; otherwise unchanged (already within the size target)",
     "aiCheck": "Supplied by the team as \"Sismau Bazar.jpg\"",
     "credit": true
   },
@@ -544,7 +544,7 @@
     "representative": false,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed (.jfif → .jpg); otherwise unchanged",
+    "changes": "Renamed; otherwise unchanged (already within the size target)",
     "aiCheck": "Supplied by the team as \"thaggu ke laddoo.jfif\"",
     "credit": true
   },
@@ -559,7 +559,7 @@
     "representative": false,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed; otherwise unchanged",
+    "changes": "Resized and recompressed (no cropping or edits); metadata removed",
     "aiCheck": "Supplied by the team as \"Z Square Mall.jpg\"",
     "credit": true
   },
@@ -574,7 +574,7 @@
     "representative": false,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed; otherwise unchanged",
+    "changes": "Resized and recompressed (no cropping or edits); metadata removed",
     "aiCheck": "Supplied by the team as \"Lucknow.jpg\"",
     "credit": true
   },
@@ -589,7 +589,7 @@
     "representative": false,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed; otherwise unchanged",
+    "changes": "Resized and recompressed (no cropping or edits); metadata removed",
     "aiCheck": "Supplied by the team as \"Prayagraj.jpg\"",
     "credit": true
   },
@@ -604,7 +604,7 @@
     "representative": false,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed; otherwise unchanged",
+    "changes": "Resized and recompressed (no cropping or edits); metadata removed",
     "aiCheck": "Supplied by the team as \"Beyond Kanpur (Other Cities Overview).jpg\"",
     "credit": true
   },
@@ -619,7 +619,7 @@
     "representative": false,
     "source": "team-supplied",
     "license": "Supplied by the Kanpur Ki Kahaani team",
-    "changes": "Renamed; otherwise unchanged",
+    "changes": "Resized and recompressed (no cropping or edits); metadata removed",
     "aiCheck": "Supplied by the team as \"Varanasi.jpg\"",
     "credit": true
   }

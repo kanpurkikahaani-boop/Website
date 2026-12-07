@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Download } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
@@ -103,7 +104,7 @@ export default async function PressPage() {
             <div key={theme} className="rounded-2xl border border-border bg-surface p-6">
               <div className={theme === "dark" ? "rounded-xl bg-[#3a2a25] p-6" : "rounded-xl bg-white p-6"}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- the exact file other sites embed */}
-                <img src={`/badges/featured-${theme}.svg`} alt={`Featured on ${site.name} (${theme} badge)`} width={240} height={64} className="mx-auto" />
+                <img src={`/badges/featured-${theme}.svg`} alt={`Featured on ${site.name} (${theme} badge)`} width={240} height={64} loading="lazy" decoding="async" className="mx-auto" />
               </div>
               <CopyBox className="mt-4" label={`${theme === "light" ? "Light" : "Dark"} badge — HTML`} value={badgeHtml(theme)} />
               <p className="mt-3 flex flex-wrap gap-3 text-sm font-semibold">
@@ -145,8 +146,7 @@ export default async function PressPage() {
           <div>
             <SectionHeader id="assets-title" eyebrow="Logo" title="Logo & usage" className="mb-5" />
             <div className="flex items-center gap-5">
-              {/* eslint-disable-next-line @next/next/no-img-element -- downloadable asset preview */}
-              <img src="/brand/logo.png" alt={`${site.name} logo`} width={96} height={96} className="rounded-full" />
+              <Image src="/brand/logo.png" alt={`${site.name} logo`} width={96} height={96} className="rounded-full" />
               <a href="/brand/logo.png" download className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-hover">
                 <Download size={15} aria-hidden /> Logo (PNG, 512 × 512)
               </a>

@@ -31,6 +31,7 @@ import { categoryName } from "@/lib/blog-categories";
 import { hasLogo } from "@/lib/assets";
 import { cityName } from "@/lib/city-names";
 import { extractToc } from "@/lib/content/enrich";
+import { responsiveImages } from "@/lib/content/responsive-images";
 import { htmlToText } from "@/lib/content/sanitize";
 import type { Post, PostSummary } from "@/lib/posts";
 import { formatDate } from "@/lib/utils";
@@ -77,8 +78,9 @@ export function ArticleView({
 
   // Split the author's text at the first H2 so site boxes can sit after the intro, outside the prose.
   const firstH2 = post.html.search(/<h2[\s>]/);
-  const intro = firstH2 > 0 ? post.html.slice(0, firstH2) : post.html;
-  const rest = firstH2 > 0 ? post.html.slice(firstH2) : "";
+  // body photos: responsive AVIF/WebP through the image optimiser (see responsive-images.ts)
+  const intro = responsiveImages(firstH2 > 0 ? post.html.slice(0, firstH2) : post.html);
+  const rest = responsiveImages(firstH2 > 0 ? post.html.slice(firstH2) : "");
   const toc = [{ id: "introduction", text: "Introduction", badge: null }, ...extractToc(post.html)];
   const wordCount = htmlToText(post.html.replace(/<span class="sr-only">[^<]*<\/span>/g, "")).split(/\s+/).length;
   const cover = post.coverUrl ?? "/images/kanpur/blog-cover.jpg";
@@ -149,7 +151,7 @@ export function ArticleView({
 
         <figure className="container-site mt-8 max-w-[1080px]">
           <div className="relative aspect-[16/9] overflow-hidden rounded-2xl">
-            <ImageWithFallback src={cover} alt={post.coverAlt ?? post.title} label={post.title} sublabel={place} fill priority sizes="(min-width: 1080px) 1040px, 100vw" className="object-cover" style={post.coverFocal ? { objectPosition: post.coverFocal } : undefined} />
+            <ImageWithFallback src={cover} alt={post.coverAlt ?? post.title} label={post.title} sublabel={place} fill preload fetchPriority="high" sizes="(min-width: 1080px) 1040px, 100vw" className="object-cover" style={post.coverFocal ? { objectPosition: post.coverFocal } : undefined} />
           </div>
           {(post.coverCaption || post.coverCredit || indexedPhoto(cover)) && (
             <figcaption className="mt-2 text-center text-xs text-muted">

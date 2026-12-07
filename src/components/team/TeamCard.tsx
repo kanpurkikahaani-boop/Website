@@ -39,7 +39,7 @@ function Portrait({ member, hasPhoto, priority }: { member: TeamMember; hasPhoto
             src={member.photo}
             alt={portraitAlt(member)}
             fill
-            priority={priority}
+            preload={priority}
             // Crop-zoomed photos need proportionally more pixels to stay sharp.
             sizes={
               narrow

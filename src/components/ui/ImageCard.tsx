@@ -79,7 +79,7 @@ export function ImageCard({
             sublabel={imageSublabel}
             fill
             sizes={sizes}
-            priority={priority}
+            preload={priority}
             className="object-cover"
           />
         </div>

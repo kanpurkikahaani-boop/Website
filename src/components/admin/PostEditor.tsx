@@ -364,11 +364,11 @@ export function PostEditor({ initial, authors: initialAuthors, routes = [] }: { 
     setSlugError(free ? null : "That slug is already used by another post.");
   }
 
-  async function upload(file: File) {
+  async function upload(file: File, original = false) {
     setUploading(true);
     setError(null);
     try {
-      return await uploadBlogImage(file, "blog-images", idRef.current);
+      return await uploadBlogImage(file, "blog-images", idRef.current, { original });
     } catch (e) {
       setError(e instanceof Error ? e.message : "Upload failed");
       return null;
@@ -413,7 +413,7 @@ export function PostEditor({ initial, authors: initialAuthors, routes = [] }: { 
     const cropped = new File([r.blob], `${base}-cropped.${ext}`, { type: r.blob.type });
     if ("file" in target) {
       // Keep the uncropped original (for re-cropping later) and the cropped file readers see.
-      const original = await upload(target.file);
+      const original = await upload(target.file, true);
       const src = original && (await upload(cropped));
       if (!original || !src) return;
       editor

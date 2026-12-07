@@ -76,7 +76,7 @@ export default async function BlogsPage({ searchParams }: PageProps<"/blogs">) {
           <Link href={`/blogs/${featured.slug}`} className="group mb-12 grid overflow-hidden rounded-3xl border border-border bg-surface md:grid-cols-2">
             <div className="relative aspect-[16/10] overflow-hidden md:aspect-auto md:min-h-[340px]">
               <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.03]">
-                <ImageWithFallback src={featured.coverUrl ?? "/images/kanpur/blog-cover.jpg"} alt={featured.coverAlt ?? featured.title} label={featured.title} fill priority sizes="(min-width: 768px) 560px, 100vw" className="object-cover" />
+                <ImageWithFallback src={featured.coverUrl ?? "/images/kanpur/blog-cover.jpg"} alt={featured.coverAlt ?? featured.title} label={featured.title} fill preload fetchPriority="high" sizes="(min-width: 768px) 560px, 100vw" className="object-cover" />
               </div>
             </div>
             <div className="flex flex-col justify-center p-7 md:p-10">

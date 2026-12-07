@@ -5,7 +5,7 @@
   "scripts": {
     "predev": "node scripts/scan-assets.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/scan-assets.mjs && tsx scripts/images/verify.ts && tsx scripts/seo/faq-coverage.ts --warn-only && tsx scripts/google/coverage.ts && tsx scripts/i18n/check.ts && tsx scripts/events/check.ts",
+    "prebuild": "node scripts/scan-assets.mjs && tsx scripts/images/optimize.ts && tsx scripts/images/verify.ts && tsx scripts/seo/faq-coverage.ts --warn-only && tsx scripts/google/coverage.ts && tsx scripts/i18n/check.ts && tsx scripts/events/check.ts",
     "google:coverage": "tsx scripts/google/coverage.ts",
     "google:export": "tsx scripts/google/export.ts",
     "google:place-ids": "tsx scripts/google/resolve-place-ids.ts",
@@ -26,6 +26,7 @@
     "check:links": "tsx scripts/check-links.ts",
     "test:e2e": "bash tests/run-e2e.sh",
     "images:verify": "tsx scripts/images/verify.ts",
+    "images:optimize": "tsx scripts/images/optimize.ts",
     "images:inventory": "tsx scripts/images/inventory.ts",
     "images:source": "tsx scripts/images/source.ts",
     "test:images": "tsx scripts/images/test-candidates.ts",

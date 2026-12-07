@@ -23,17 +23,35 @@ export function HeroCarousel({ slides }: { slides: Slide[] }) {
   );
   const [emblaRef, embla] = useEmblaCarousel({ loop: true, duration: 30 }, [Fade(), autoplay]);
   const [index, setIndex] = useState(0);
+  // Slides are stacked (fade), so every image would load at once. Only the first loads with the page;
+  // the next one after the page has finished loading, and each later one a slide ahead.
+  const [ready, setReady] = useState<Set<number>>(() => new Set([0]));
+  const want = useCallback((...ns: number[]) => setReady((r) => (ns.every((n) => r.has(n)) ? r : new Set([...r, ...ns]))), []);
+  useEffect(() => {
+    const next = () => want(1 % slides.length);
+    if (document.readyState === "complete") {
+      const id = setTimeout(next, 1500);
+      return () => clearTimeout(id);
+    }
+    const onLoad = () => setTimeout(next, 1500);
+    window.addEventListener("load", onLoad, { once: true });
+    return () => window.removeEventListener("load", onLoad);
+  }, [want, slides.length]);
 
   useEffect(() => {
     if (!embla) return;
-    const onSelect = () => setIndex(embla.selectedScrollSnap());
+    const onSelect = () => {
+      const i = embla.selectedScrollSnap();
+      setIndex(i);
+      want(i, (i + 1) % slides.length);
+    };
     embla.on("select", onSelect);
     // Respect reduced motion: no autoplay
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) autoplay.stop();
     return () => {
       embla.off("select", onSelect);
     };
-  }, [embla, autoplay]);
+  }, [embla, autoplay, want, slides.length]);
 
   const go = useCallback((i: number) => embla?.scrollTo(i), [embla]);
 
@@ -58,17 +76,18 @@ export function HeroCarousel({ slides }: { slides: Slide[] }) {
               aria-label={`${i + 1} of ${slides.length}: ${s.caption}`}
               aria-hidden={i !== index}
             >
-              <ImageWithFallback
+              {ready.has(i) && <ImageWithFallback
                 src={s.image}
                 alt={s.alt}
                 label={s.label}
                 tone={i % 2 ? "dusk" : "warm"}
                 fill
                 hideLabel
-                priority={i === 0}
+                preload={i === 0}
+                fetchPriority={i === 0 ? "high" : undefined}
                 sizes="100vw"
                 className="object-cover"
-              />
+              />}
             </div>
           ))}
         </div>

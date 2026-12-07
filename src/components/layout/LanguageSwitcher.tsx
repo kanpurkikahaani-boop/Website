@@ -33,7 +33,7 @@ function LangOptions({ onPick, current, className }: { onPick: (l: Lang) => void
                 on ? "border-primary bg-primary-soft text-primary" : "border-border bg-surface text-ink hover:border-primary/50",
               )}
             >
-              <span lang={l.htmlLang} dir={l.dir} className={cn("text-[15px] font-semibold", l.code === "ur" && "font-urdu text-[17px]", (l.code === "hi" || l.code === "bho") && "font-deva-ui")}>
+              <span lang={l.htmlLang} dir={l.dir} className={cn("text-[15px] font-semibold", l.code === "ur" && "text-[17px]", l.code === "ur" && (on ? "font-urdu" : "font-urdu-sys"), (l.code === "hi" || l.code === "bho") && (on ? "font-deva-ui" : "font-deva-sys"))}>
                 {l.native}
               </span>
               <span className="flex items-center gap-2 text-xs text-muted" lang="en">
@@ -168,7 +168,7 @@ export function LanguagePopup() {
             <Globe size={18} aria-hidden /> {t("lang.title")}
           </p>
           <p className="mt-0.5 text-xs text-muted">
-            <span lang="hi">भाषा चुनें</span> · <span lang="ur" dir="rtl" className="font-urdu">زبان منتخب کریں</span>
+            <span lang="hi">भाषा चुनें</span> · <span lang="ur" dir="rtl" className="font-urdu-sys">زبان منتخب کریں</span>
           </p>
         </div>
         <button type="button" onClick={close} aria-label={t("common.close")} className="-me-1 -mt-1 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-ink hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral">

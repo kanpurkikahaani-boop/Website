@@ -35,6 +35,9 @@ export function LiteYouTube({ id, title }: { id: string; title: string }) {
           src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
           alt=""
           loading="lazy"
+          decoding="async"
+          width={480}
+          height={360}
           className="absolute inset-0 h-full w-full object-cover opacity-80 transition group-hover:opacity-100"
         />
       ) : (

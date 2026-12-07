@@ -14,7 +14,7 @@ export function NewsCard({ item }: { item: NewsItem }) {
       <div className="flex items-center justify-between gap-3">
         <span className="inline-flex min-w-0 items-center gap-2 rounded-full border border-border bg-bg-alt py-1 ps-1 pe-3 text-xs font-semibold text-ink">
           {/* eslint-disable-next-line @next/next/no-img-element -- tiny publisher favicon, not rehosted */}
-          <img src={faviconUrl(host)} alt="" width={18} height={18} loading="lazy" className="h-[18px] w-[18px] shrink-0 rounded-full bg-white" />
+          <img src={faviconUrl(host)} alt="" width={18} height={18} loading="lazy" decoding="async" className="h-[18px] w-[18px] shrink-0 rounded-full bg-white" />
           <span className="truncate">{item.sourceName}</span>
         </span>
         <span className="shrink-0 text-xs text-muted">

@@ -781,10 +781,13 @@ function Gallery({ stay: s }: { stay: Stay }) {
   const { t } = useI18n();
   const ref = useRef<HTMLDivElement>(null);
   const [i, setI] = useState(0);
+  // Only the first photo loads with the page; the others load as the visitor moves through them.
+  const [upto, setUpto] = useState(0);
   const go = (n: number) => {
     const el = ref.current;
     if (!el) return;
     const next = (n + s.photos.length) % s.photos.length;
+    setUpto((u) => Math.max(u, next));
     el.scrollTo({ left: next * el.clientWidth * (getComputedStyle(el).direction === "rtl" ? -1 : 1), behavior: "smooth" });
     setI(next);
   };
@@ -795,12 +798,14 @@ function Gallery({ stay: s }: { stay: Stay }) {
         className="scrollbar-none absolute inset-0 flex snap-x snap-mandatory overflow-x-auto"
         onScroll={(e) => {
           const el = e.currentTarget;
-          setI(Math.round(Math.abs(el.scrollLeft) / el.clientWidth));
+          const pos = Math.abs(el.scrollLeft) / el.clientWidth;
+          setI(Math.round(pos));
+          setUpto((u) => Math.max(u, Math.ceil(pos)));
         }}
       >
         {s.photos.map((p, n) => (
           <div key={`${p}-${n}`} className="relative h-full w-full shrink-0 snap-start">
-            <ImageWithFallback src={p} alt={t("stays.card.photoAlt", { area: s.area, n: n + 1, total: s.photos.length })} label={s.area} sublabel={CITY_NAMES[s.city]} fill sizes="(min-width: 768px) 260px, 100vw" className="object-cover" />
+            {n <= upto && <ImageWithFallback src={p} alt={t("stays.card.photoAlt", { area: s.area, n: n + 1, total: s.photos.length })} label={s.area} sublabel={CITY_NAMES[s.city]} fill sizes="(min-width: 768px) 260px, 100vw" className="object-cover" />}
           </div>
         ))}
       </div>

@@ -157,6 +157,17 @@ h4 {
   font-family: var(--font-nastaliq), serif;
   line-height: 2;
 }
+/* Language names in the picker when that language isn't active: the device's own fonts, so an
+   English page never downloads the 120–250 KB Devanagari / Nastaliq web fonts just for a label. */
+@utility font-urdu-sys {
+  /* Fonts already on the visitor's device only: the web-font family names (Noto Nastaliq Urdu /
+     Noto Sans Devanagari) are left out, or the browser would download them on English pages. */
+  font-family: "Jameel Noori Nastaleeq", "Urdu Typesetting", "Geeza Pro", "Segoe UI", Tahoma, sans-serif;
+  line-height: 2;
+}
+@utility font-deva-sys {
+  font-family: "Kohinoor Devanagari", "Nirmala UI", Mangal, "Lohit Devanagari", sans-serif;
+}
 @utility font-deva-ui {
   font-family: var(--font-noto-sans-deva), var(--font-jakarta), sans-serif;
 }

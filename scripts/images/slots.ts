@@ -22,7 +22,7 @@ export interface Slot {
   component: string;
   kind: SlotKind;
   aspect: string;
-  /** Minimum source width in px for this slot (brief §1d). */
+  /** Minimum source width in px for this slot (= the size images:optimize resizes to). */
   minWidth: number;
   adjacentTitle: string;
   adjacentDescription: string;
@@ -36,7 +36,8 @@ export interface Slot {
   representativeOk: boolean;
 }
 
-const MIN: Record<SlotKind, number> = { hero: 2400, "city-hero": 1920, about: 1200, card: 1200, "blog-cover": 1920, "blog-inline": 1200 };
+// Sources are stored at these widths (scripts/images/optimize.ts); next/image serves smaller copies.
+const MIN: Record<SlotKind, number> = { hero: 1600, "city-hero": 1600, about: 1200, card: 800, "blog-cover": 1600, "blog-inline": 1200 };
 const ASPECT: Record<SlotKind, string> = { hero: "16:9 full-bleed", "city-hero": "16:9 full-bleed", about: "4:3", card: "4:3", "blog-cover": "16:9", "blog-inline": "3:2" };
 
 const briefs: Record<string, string> = JSON.parse(readFileSync(path.join(__dirname, "briefs.json"), "utf8"));

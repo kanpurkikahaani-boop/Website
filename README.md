@@ -69,6 +69,25 @@ Anything uncertain (prices, event dates, hotel names, news, distances) is flagge
 - Missing photos render as a warm gradient tile with the place name (`ImageWithFallback`), so the site always looks finished.
 - Every photo must actually show the place it is labelled as.
 
+**Sizes and speed (automatic).** `npm run images:optimize` runs before every build. It:
+
+1. Copies any new original into `images-original/`, keeping the same path. That folder is kept in git but never deployed (see `.vercelignore`).
+2. Resizes each photo to the largest size its slot needs: 1600 px wide for heroes and blog covers, 1200 px for "about" images, 800 px for cards and 800 px on the longest side for team portraits. It never upscales.
+3. Re-encodes it in its own format (JPEG mozjpeg q80, WebP q80, AVIF q60) and removes EXIF/GPS. It does not crop or edit colours.
+4. Writes the new width and height into `src/data/photos.json`, or `src/data/images.ts` for team photos.
+
+Re-running it is a no-op. To add a photo, such as a new stay photo:
+
+1. Drop it into `public/images/`.
+2. Add it to `photos.json`.
+3. Build, or run `npm run images:optimize`.
+
+Visitors never download these files directly. `next/image` serves AVIF/WebP at 640–1920 px with `srcset` and `sizes`, and lazy-loads everything below the fold. The first hero image is preloaded with `fetchpriority="high"`.
+
+**Blog-editor uploads:** images are resized in the browser to 1600 px or less and saved as WebP q80 (JPEG q80 where a browser can't encode WebP). The re-encode strips EXIF/GPS. Author avatars go to 400 px. When a post is displayed, its body images are served through the same optimiser in several sizes.
+
+To re-measure speed, run `node scripts/perf/lighthouse.mjs <label>` against a running build, then `node scripts/perf/report.mjs before <label>`. The current table is in `reports/perf/speed.md`.
+
 ---
 
 ## 4. Environment variables

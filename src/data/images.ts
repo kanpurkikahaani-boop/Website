@@ -114,12 +114,12 @@ const team = (file: string, width: number, height: number, name: string, role: s
 
 export const teamPhotoEntries: [string, Photo][] = [
   team("monisha-ms", 413, 531, "Monisha MS", "Blog Editor"),
-  team("chinmayi-srinivasan", 1367, 2048, "Chinmayi Srinivasan", "Web Designer"),
-  team("piyusha-taunk", 865, 865, "Piyusha Taunk", "Content Strategist"),
-  team("rakshaa-mukesh", 1280, 853, "Rakshaa Mukesh", "Reddit & Medium Lead"),
-  team("lakshmi-gayathri", 1536, 2048, "Lakshmi Gayathri", "Instagram & Facebook Lead"),
-  team("aksheet-dhanvijay", 928, 1027, "Aksheet Dhanvijay", "Outreach Lead"),
-  team("kallu-hasika-reddy", 960, 1111, "Kallu Hasika Reddy", "SEO & Promotions Lead"),
+  team("chinmayi-srinivasan", 534, 800, "Chinmayi Srinivasan", "Web Designer"),
+  team("piyusha-taunk", 800, 800, "Piyusha Taunk", "Content Strategist"),
+  team("rakshaa-mukesh", 800, 533, "Rakshaa Mukesh", "Reddit & Medium Lead"),
+  team("lakshmi-gayathri", 600, 800, "Lakshmi Gayathri", "Instagram & Facebook Lead"),
+  team("aksheet-dhanvijay", 723, 800, "Aksheet Dhanvijay", "Outreach Lead"),
+  team("kallu-hasika-reddy", 691, 800, "Kallu Hasika Reddy", "SEO & Promotions Lead"),
 ];
 
 /** Every photo, keyed by image path. Site photos come from photos.json (generated); team photos above. */

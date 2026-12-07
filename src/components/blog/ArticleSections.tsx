@@ -173,7 +173,7 @@ export function AuthorAvatar({ author, name, size = 48 }: { author: Author | nul
   const initials = name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
   if (author?.avatarUrl) {
     // eslint-disable-next-line @next/next/no-img-element -- small avatar from our own storage
-    return <img src={author.avatarUrl} alt="" width={size} height={size} className="shrink-0 rounded-full object-cover" style={{ width: size, height: size }} />;
+    return <img src={author.avatarUrl} alt="" width={size} height={size} loading="lazy" decoding="async" className="shrink-0 rounded-full object-cover" style={{ width: size, height: size }} />;
   }
   return (
     <span aria-hidden className="inline-flex shrink-0 items-center justify-center rounded-full bg-coral font-display font-bold text-dark" style={{ width: size, height: size, fontSize: size * 0.36 }}>

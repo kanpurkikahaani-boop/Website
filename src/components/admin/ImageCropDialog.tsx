@@ -112,7 +112,7 @@ export function ImageCropDialog({ request, busy, onCancel, onDone }: { request: 
     if (!c || !request) return;
     if (request.mode === "insert" && !alt.trim()) return setError("Add alt text: describe the photo for people who can't see it.");
     const data = c.getData(true);
-    const canvas = c.getCroppedCanvas({ maxWidth: 2400, maxHeight: 2400, imageSmoothingEnabled: true, imageSmoothingQuality: "high" });
+    const canvas = c.getCroppedCanvas({ maxWidth: 1600, maxHeight: 1600, imageSmoothingEnabled: true, imageSmoothingQuality: "high" });
     if (!canvas) return setError("Couldn't crop this image. Try another file.");
     const type = request.type === "image/png" ? "image/png" : request.type === "image/webp" ? "image/webp" : "image/jpeg";
     try {
