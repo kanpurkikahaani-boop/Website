@@ -436,3 +436,24 @@ h4 {
 .article-links [data-google-links] a:visited { color: var(--ink); }
 .prose-kkk [data-google-links] a.ext::after,
 .article-links [data-google-links] a::after { content: none; }
+
+/* v17: CSS-only motion (replaces framer-motion, ~47 KB of JavaScript).
+   .fade-up: subtle fade-up as a block scrolls into view, driven by the scroll position (no JS).
+   Browsers without scroll-driven animations simply show the content. Anything already on screen
+   at load is fully visible straight away, so it never delays the first paint. */
+@keyframes kkk-fade-up { from { opacity: 0; translate: 0 18px; } }
+@keyframes kkk-pop-in { from { opacity: 0; scale: .97; } }
+@keyframes kkk-rise-in { from { opacity: 0; translate: 0 16px; } }
+@keyframes kkk-fade-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .fade-up {
+      animation: kkk-fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--fd, 0) * 100%) entry calc(55% + var(--fd, 0) * 100%);
+    }
+  }
+  .pop-in { animation: kkk-pop-in .25s ease-out both; }
+  .rise-in { animation: kkk-rise-in .25s cubic-bezier(.22, 1, .36, 1) both; }
+  .fade-in { animation: kkk-fade-in .2s ease-out both; }
+}

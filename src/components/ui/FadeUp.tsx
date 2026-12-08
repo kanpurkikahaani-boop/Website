@@ -1,37 +1,25 @@
-"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
-
-/** Subtle fade-up on scroll. Renders statically when the user prefers reduced motion. */
+/**
+ * Subtle fade-up as the block scrolls into view. Pure CSS (`.fade-up` in globals.css, a
+ * scroll-driven animation), so it ships no JavaScript and never hides content that is already
+ * on screen when the page loads. Static when the visitor prefers reduced motion.
+ */
 export function FadeUp({
   children,
   delay = 0,
   className,
-  as = "div",
+  as: Tag = "div",
   id,
 }: {
   children: React.ReactNode;
+  /** Seconds in the old API; now a small stagger in how far into view the block must be. */
   delay?: number;
   className?: string;
   as?: "div" | "li" | "article";
   id?: string;
 }) {
-  const reduce = useReducedMotion();
-  const Comp = motion[as];
-  if (reduce) {
-    const Tag = as;
-    return <Tag id={id} className={className}>{children}</Tag>;
-  }
   return (
-    <Comp
-      id={id}
-      className={className}
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -60px 0px" }}
-      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay }}
-    >
+    <Tag id={id} className={className ? `fade-up ${className}` : "fade-up"} style={delay ? ({ "--fd": Math.min(delay, 0.3) } as React.CSSProperties) : undefined}>
       {children}
-    </Comp>
+    </Tag>
   );
 }

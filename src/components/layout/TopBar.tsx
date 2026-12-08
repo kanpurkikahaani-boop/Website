@@ -11,8 +11,8 @@ export function TopBar() {
     <div className="sticky top-0 z-[60] h-9 bg-dark" data-topbar>
       <div className="container-site flex h-9 items-center justify-end">
         <SocialLinks variant="bar" />
-        {/* Wide screens: "♡ My Saved" lives here (the navbar row is full); smaller screens: in the navbar */}
-        <SavedHeaderLink variant="bar" className="ms-3 hidden border-s border-cream/20 ps-3 xl:inline-flex" />
+        {/* Wide screens: the ♡ My Saved icon lives here (the navbar row is full); smaller screens: in the navbar */}
+        <SavedHeaderLink variant="bar" className="ms-2 hidden xl:inline-flex" />
       </div>
     </div>
   );

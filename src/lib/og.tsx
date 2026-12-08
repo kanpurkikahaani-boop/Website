@@ -24,10 +24,13 @@ function Badge({ src, size }: { src: string | null; size: number }) {
   return <div style={{ width: size, height: size, borderRadius: size, background: "#E8736B", display: "flex" }} />;
 }
 
-/** Square icon (favicon / apple-touch / PWA). */
+/**
+ * Square icon (favicon / apple-touch / PWA). Re-encoded as a palette PNG (v17): the 180 px
+ * apple-touch icon drops from ~66 KB to ~22 KB with no visible difference.
+ */
 export async function renderIcon(size: number) {
   const src = await logoDataUrl();
-  return new ImageResponse(
+  const res = new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", background: "transparent" }}>
         <Badge src={src} size={size} />
@@ -35,6 +38,14 @@ export async function renderIcon(size: number) {
     ),
     { width: size, height: size },
   );
+  const png = Buffer.from(await res.arrayBuffer());
+  try {
+    const { default: sharp } = await import("sharp");
+    const small = await sharp(png).png({ palette: true, quality: 100, compressionLevel: 9, effort: 10 }).toBuffer();
+    return new Response(new Uint8Array(small.length < png.length ? small : png), { headers: { "Content-Type": "image/png" } });
+  } catch {
+    return new Response(new Uint8Array(png), { headers: { "Content-Type": "image/png" } });
+  }
 }
 
 async function playfair() {

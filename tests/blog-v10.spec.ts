@@ -114,7 +114,7 @@ test.describe("v10 blog editor → published page", () => {
     await crop.getByRole("button", { name: "Insert image" }).click();
     const fig = body.locator("figure.kkk-figure");
     const img = fig.locator("img");
-    await expect(img).toHaveAttribute("src", /aarti-cropped-[0-9a-f]{8}\.png$/);
+    await expect(img).toHaveAttribute("src", /aarti-cropped-[0-9a-f]{8}\.(webp|jpg)$/);
     await expect.poll(() => img.evaluate((i: HTMLImageElement) => Math.round((i.naturalWidth / i.naturalHeight) * 100))).toBe(133);
 
     // Resize to 50 % and align right from the image toolbar.
@@ -188,12 +188,12 @@ test.describe("v10 blog editor → published page", () => {
     await expect(fig).toHaveClass(/align-right/);
     await expect(fig).toHaveAttribute("style", /width:\s*50%/);
     const img = fig.locator("img");
-    await expect(img).toHaveAttribute("src", /aarti-cropped-[0-9a-f]{8}\.png$/);
+    await expect(img).toHaveAttribute("src", /aarti-cropped-[0-9a-f]{8}\.(webp|jpg)$/);
     await expect(img).toHaveAttribute("alt", "Evening aarti lamps on the Ganga at Bithoor");
     await img.scrollIntoViewIfNeeded();
     await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth > 0 && i.naturalWidth === i.naturalHeight)).toBe(true);
     const html = await page.content();
-    expect(html).not.toMatch(/aarti-[0-9a-f]{8}\.png/); // the uncropped original is never loaded
+    expect(html).not.toMatch(/aarti-[0-9a-f]{8}\.(png|webp|jpg)/); // the uncropped original is never loaded
     expect(html).not.toContain("data-original-src");
     expect(await fig.evaluate((f) => getComputedStyle(f).float)).toBe("right");
     const col = await art.evaluate((a) => a.getBoundingClientRect().width);

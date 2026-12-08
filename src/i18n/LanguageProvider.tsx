@@ -3,12 +3,47 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useSyncExternalStore } from "react";
 import { DEFAULT_LANG, LANG_STORAGE_KEY, isLang, langInfo, type Lang } from "./config";
 import en from "./en.json";
-import hi from "./hi.json";
-import bho from "./bho.json";
-import ur from "./ur.json";
 
 type Dict = Record<string, unknown>;
-const DICTS: Record<Lang, Dict> = { en, hi, bho, ur };
+/** English ships with the page; Hindi, Bhojpuri and Urdu download only for visitors who pick them (v17, ~35 KB less JS for everyone else). */
+const DICTS: Partial<Record<Lang, Dict>> = { en };
+const LOADERS: Record<Exclude<Lang, "en">, () => Promise<{ default: Dict }>> = {
+  hi: () => import("./hi.json"),
+  bho: () => import("./bho.json"),
+  ur: () => import("./ur.json"),
+};
+const pendingDicts: Partial<Record<Lang, Promise<void>>> = {};
+const dictListeners = new Set<() => void>();
+let dictVersion = 0;
+
+/** Make sure a language's dictionary is loaded (resolves at once for English or one already loaded). */
+export function loadDict(lang: Lang): Promise<void> {
+  if (DICTS[lang] || lang === "en") return Promise.resolve();
+  return (pendingDicts[lang] ??= LOADERS[lang]()
+    .then((m) => {
+      DICTS[lang] = m.default;
+      dictVersion++;
+      dictListeners.forEach((l) => l());
+    })
+    .catch(() => {
+      delete pendingDicts[lang]; // offline: English stays, try again next time
+    }));
+}
+const subscribeDicts = (cb: () => void) => {
+  dictListeners.add(cb);
+  return () => dictListeners.delete(cb);
+};
+const getDictVersion = () => dictVersion;
+
+// A returning Hindi/Bhojpuri/Urdu reader: start downloading their dictionary as soon as this script runs.
+if (typeof window !== "undefined") {
+  try {
+    const saved = localStorage.getItem(LANG_STORAGE_KEY);
+    if (isLang(saved) && saved !== "en") void loadDict(saved);
+  } catch {
+    // storage blocked
+  }
+}
 
 /** Look up "a.b.c" in a nested dictionary. */
 function lookup(dict: Dict, key: string): string | undefined {
@@ -25,7 +60,7 @@ const fill = (s: string, vars?: Vars) => (vars ? s.replace(/\{(\w+)\}/g, (m, k) 
 
 /** Translate without React (used by tests and server-side helpers). Falls back to English, then to `fallback`, then the key. */
 export function translate(lang: Lang, key: string, vars?: Vars, fallback?: string) {
-  const s = lookup(DICTS[lang], key) ?? lookup(DICTS.en, key) ?? fallback ?? key;
+  const s = (DICTS[lang] && lookup(DICTS[lang], key)) ?? lookup(en, key) ?? fallback ?? key;
   return fill(s, vars);
 }
 
@@ -50,8 +85,12 @@ export function storeLang(next: Lang) {
   } catch {
     // storage blocked: the choice lasts for this page view
   }
-  applyLang(next);
-  listeners.forEach((l) => l());
+  // Switch once the new language's words are here, so the page never shows a half-translated mix.
+  void loadDict(next).then(() => {
+    if (memory !== next) return; // the visitor picked another language meanwhile
+    applyLang(next);
+    listeners.forEach((l) => l());
+  });
 }
 
 /** <html lang/dir> + data-lang (fonts and line heights hang off it in globals.css). */
@@ -86,14 +125,17 @@ const LanguageContext = createContext<Ctx | null>(null);
 /** Whole-site language switching with no reload. Server HTML is English; the chosen language applies on hydration. */
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const lang = useSyncExternalStore(subscribe, readLang, () => DEFAULT_LANG);
+  const version = useSyncExternalStore(subscribeDicts, getDictVersion, () => 0);
   useEffect(() => {
     applyLang(lang);
+    void loadDict(lang);
   }, [lang]);
   const setLang = useCallback((l: Lang) => storeLang(l), []);
   const value = useMemo<Ctx>(() => {
     const info = langInfo(lang);
     return { lang, setLang, t: (k, v, f) => translate(lang, k, v, f), locale: info.locale, dir: info.dir };
-  }, [lang, setLang]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `version` re-creates t() when a dictionary arrives
+  }, [lang, setLang, version]);
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
 

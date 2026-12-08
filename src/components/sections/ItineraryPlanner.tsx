@@ -1,6 +1,5 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Check, Copy, Printer, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -51,7 +50,6 @@ function defaultDays(n: number) {
 }
 
 function Planner({ preselected, initialDays }: { preselected: NearbyCitySlug[]; initialDays: number | null }) {
-  const reduce = useReducedMotion();
   const [days, setDays] = useState(() => initialDays ?? defaultDays(preselected.length));
   const [interests, setInterests] = useState<Interest[]>(["history", "food"]);
   const [chosen, setChosen] = useState<NearbyCitySlug[]>(preselected);
@@ -183,14 +181,10 @@ function Planner({ preselected, initialDays }: { preselected: NearbyCitySlug[]; 
         </div>
       </div>
 
-      <AnimatePresence mode="wait">
-        {plan && (
-          <motion.div
+      {plan && (
+          <div
             key={plan.summary + plan.days.length}
-            initial={reduce ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduce ? undefined : { opacity: 0 }}
-            className="mt-10 border-t border-border pt-10"
+            className="rise-in mt-10 border-t border-border pt-10"
           >
             <div
               id="planner-print-root"
@@ -267,9 +261,8 @@ function Planner({ preselected, initialDays }: { preselected: NearbyCitySlug[]; 
                 </p>
               )}
             </div>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
     </div>
   );
 }

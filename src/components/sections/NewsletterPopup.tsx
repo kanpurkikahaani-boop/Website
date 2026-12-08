@@ -1,6 +1,5 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { CheckCircle2, X } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
@@ -34,7 +33,6 @@ function suppressed() {
  */
 export function NewsletterPopup() {
   const [open, setOpen] = useState(false);
-  const reduce = useReducedMotion();
   const triggered = useRef(false);
   const lastFocus = useRef<HTMLElement | null>(null);
 
@@ -79,25 +77,16 @@ export function NewsletterPopup() {
   }, []);
 
   return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          key="nl-popup"
-          className="fixed inset-0 z-[80] flex items-end justify-center sm:items-center sm:p-4"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: reduce ? 0 : 0.2 }}
-        >
-          <div className="absolute inset-0 bg-dark/55" onClick={() => close("dismiss")} aria-hidden />
-          <PopupDialog onClose={close} reduce={!!reduce} />
-        </motion.div>
-      )}
-    </AnimatePresence>
+    open && (
+      <div key="nl-popup" className="fade-in fixed inset-0 z-[80] flex items-end justify-center sm:items-center sm:p-4">
+        <div className="absolute inset-0 bg-dark/55" onClick={() => close("dismiss")} aria-hidden />
+        <PopupDialog onClose={close} />
+      </div>
+    )
   );
 }
 
-function PopupDialog({ onClose, reduce }: { onClose: (r: "dismiss" | "done") => void; reduce: boolean }) {
+function PopupDialog({ onClose }: { onClose: (r: "dismiss" | "done") => void }) {
   const { t } = useI18n();
   const titleId = useId();
   const descId = useId();
@@ -148,18 +137,14 @@ function PopupDialog({ onClose, reduce }: { onClose: (r: "dismiss" | "done") => 
   }
 
   return (
-    <motion.div
+    <div
       ref={ref}
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
       aria-describedby={descId}
-      initial={reduce ? false : { y: 24, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      exit={reduce ? undefined : { y: 24, opacity: 0 }}
-      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
       className={cn(
-        "relative w-full overflow-y-auto bg-bg text-start shadow-2xl",
+        "rise-in relative w-full overflow-y-auto bg-bg text-start shadow-2xl",
         // mobile: bottom sheet (≤40% of the screen); desktop: centred card
         "max-h-[40vh] rounded-t-2xl px-5 pb-5 pt-4",
         "sm:max-h-[90vh] sm:max-w-[440px] sm:rounded-2xl sm:p-8",
@@ -268,6 +253,6 @@ function PopupDialog({ onClose, reduce }: { onClose: (r: "dismiss" | "done") => 
           </form>
         </>
       )}
-    </motion.div>
+    </div>
   );
 }

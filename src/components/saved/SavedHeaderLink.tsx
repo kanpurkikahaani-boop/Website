@@ -14,19 +14,20 @@ export function SavedHeaderLink({ className, variant = "nav" }: { className?: st
     <Link
       href="/saved"
       className={cn(
-        "relative inline-flex items-center justify-center rounded-full",
-        variant === "nav" ? "h-11 w-11 text-ink hover:bg-primary-soft" : "h-9 gap-1.5 px-2 text-[13px] font-semibold text-cream/90 hover:text-accent",
+        // display comes from the caller for the top bar (`hidden xl:inline-flex`), else the two would clash
+        "relative items-center justify-center rounded-full",
+        variant === "nav" ? "inline-flex h-11 w-11 text-ink hover:bg-primary-soft" : "h-8 w-8 text-cream transition-colors hover:text-accent",
         className,
       )}
       aria-label={n ? t("saved.headerCount", { n }) : t("saved.title")}
       title={t("saved.title")}
       data-saved-link
     >
-      <Heart size={variant === "nav" ? 21 : 16} fill={n ? "currentColor" : "none"} className={n ? (variant === "nav" ? "text-primary" : "text-accent") : undefined} aria-hidden />
-      {variant === "bar" && (
-        <span aria-hidden>
-          {t("saved.title")}
-          {n > 0 && <span className="ms-1.5 rounded-full bg-primary px-1.5 py-px text-[11px] text-white" data-saved-count>{n > 99 ? "99+" : n}</span>}
+      <Heart size={variant === "nav" ? 21 : 18} fill={n ? "currentColor" : "none"} className={n ? (variant === "nav" ? "text-primary" : "text-accent") : undefined} aria-hidden />
+      {/* Top bar: icon only, like the social icons beside it (the name is in the label and tooltip) */}
+      {variant === "bar" && n > 0 && (
+        <span className="absolute -end-1 -top-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold leading-none text-white" data-saved-count aria-hidden>
+          {n > 99 ? "99+" : n}
         </span>
       )}
       {variant === "nav" && n > 0 && (

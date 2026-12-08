@@ -1,7 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Suspense } from "react";
+import { Suspense, useState } from "react";
 import { ImageCard } from "@/components/ui/ImageCard";
 import { FilterPills } from "@/components/ui/FilterPills";
 import { placeCategories } from "@/data/places";
@@ -46,8 +45,12 @@ function PlaceGridWithQuery(props: Props) {
 
 function PlaceGridView({ places, cityLabel, filter, onChange }: Props & { filter: Filter; onChange?: (f: Filter) => void }) {
   const options = optionsFor(places);
-  const setFilter = onChange ?? (() => {});
-  const reduce = useReducedMotion();
+  // Cards pop in only after the visitor changes the filter, never on first paint.
+  const [filtered, setFiltered] = useState(false);
+  const setFilter = (f: Filter) => {
+    setFiltered(true);
+    onChange?.(f);
+  };
   const shown = filter === "all" ? places : places.filter((p) => p.category === filter);
 
   return (
@@ -56,18 +59,12 @@ function PlaceGridView({ places, cityLabel, filter, onChange }: Props & { filter
       <p className="sr-only" aria-live="polite">
         Showing {shown.length} places
       </p>
-      <motion.ul layout={!reduce} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        <AnimatePresence mode="popLayout" initial={false}>
+      <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((p) => (
-            <motion.li
+            <li
               key={p.slug}
               id={p.slug}
-              layout={!reduce}
-              initial={reduce ? false : { opacity: 0, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={reduce ? undefined : { opacity: 0, scale: 0.97 }}
-              transition={{ duration: 0.25 }}
-              className="scroll-mt-32"
+              className={filtered ? "pop-in scroll-mt-32" : "scroll-mt-32"}
             >
               <ImageCard
                 image={p.image}
@@ -83,10 +80,9 @@ function PlaceGridView({ places, cityLabel, filter, onChange }: Props & { filter
                 save={{ type: "place", id: p.slug, title: p.name, city: p.city, href: placeHref(p.city, p.slug), image: p.image }}
                 review={{ type: "place", id: p.slug }}
               />
-            </motion.li>
+            </li>
           ))}
-        </AnimatePresence>
-      </motion.ul>
+        </ul>
     </>
   );
 }

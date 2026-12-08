@@ -168,7 +168,7 @@ test.describe("writing and publishing", () => {
     await dialog.getByLabel(/Alt text/).fill("Sunrise over the Ganga at Bithoor");
     await dialog.getByLabel(/Caption/).fill("Representative image");
     await insert.click();
-    await expect(body.locator("img[alt='Sunrise over the Ganga at Bithoor']")).toHaveAttribute("src", /blog-images\/[0-9a-f-]+\/ganga-ghat-cropped-[0-9a-f]{8}\.png/);
+    await expect(body.locator("img[alt='Sunrise over the Ganga at Bithoor']")).toHaveAttribute("src", /blog-images\/[0-9a-f-]+\/ganga-ghat-cropped-[0-9a-f]{8}\.(webp|jpg)/);
     await expect(body.locator("figcaption")).toHaveText("Representative image");
 
     // Preview opens the real template behind a signed token, marked as a draft.

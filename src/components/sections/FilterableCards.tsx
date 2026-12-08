@@ -1,7 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Suspense } from "react";
+import { Suspense, useState } from "react";
 import { FilterPills } from "@/components/ui/FilterPills";
 import { Tabs } from "@/components/ui/Tabs";
 import { ImageCard, type ImageCardProps } from "@/components/ui/ImageCard";
@@ -59,8 +58,12 @@ function View({
   onChange,
   emptyText = "Nothing here yet — try another filter.",
 }: Props & { value: string; onChange?: (v: string) => void }) {
-  const reduce = useReducedMotion();
-  const set = onChange ?? (() => {});
+  // Cards pop in only after the visitor changes the filter, never on first paint.
+  const [filtered, setFiltered] = useState(false);
+  const set = (v: string) => {
+    setFiltered(true);
+    onChange?.(v);
+  };
   const shown = value === "all" ? items : items.filter((i) => i.tags.includes(value));
   const idPrefix = `fc-${param}`;
 
@@ -82,24 +85,17 @@ function View({
           Showing {shown.length} results
         </p>
         {shown.length === 0 && <p className="rounded-2xl border border-dashed border-border p-8 text-center">{emptyText}</p>}
-        <motion.ul layout={!reduce} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <AnimatePresence mode="popLayout" initial={false}>
+        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {shown.map((it) => (
-              <motion.li
+              <li
                 key={it.key}
                 id={it.key}
-                layout={!reduce}
-                initial={reduce ? false : { opacity: 0, scale: 0.97 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={reduce ? undefined : { opacity: 0, scale: 0.97 }}
-                transition={{ duration: 0.25 }}
-                className="scroll-mt-32"
+                className={filtered ? "pop-in scroll-mt-32" : "scroll-mt-32"}
               >
                 <ImageCard {...it.card} />
-              </motion.li>
+              </li>
             ))}
-          </AnimatePresence>
-        </motion.ul>
+          </ul>
       </div>
     </>
   );

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { EMPTY_STATS, statsKey, type ReviewStats, type ReviewType } from "@/lib/reviews/shared";
+import { EMPTY_STATS, statsKey, type ReviewStats, type ReviewType } from "@/lib/reviews/basics";
 
 /** All stats are fetched once per page load (one small request), then shared by every card. */
 let pending: Promise<Record<string, ReviewStats>> | null = null;
