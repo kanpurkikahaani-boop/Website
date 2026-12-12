@@ -63,7 +63,9 @@ export function ViewCount({ slug, record = true, title }: { slug: string; record
       </p>
     );
   }
+  const team = isTeamBrowser();
   return (
+    <>
     <p ref={ref} data-testid="view-count" aria-live="polite" className="mt-10 flex items-center gap-2 text-sm text-muted">
       {s.status === "ok" ? (
         <>
@@ -74,5 +76,14 @@ export function ViewCount({ slug, record = true, title }: { slug: string; record
         <span aria-hidden className="inline-block h-4 w-24 animate-pulse rounded bg-border/70" />
       )}
     </p>
+    {/* Only the signed-in team sees why the number didn't go up. */}
+    {team && s.status === "ok" && record && (
+      <p data-testid="view-count-team-note" role="note" className="mt-2 rounded-lg bg-primary-soft px-3 py-2 text-sm text-primary">
+        {s.reason === "no_server_key"
+          ? <>Only the team sees this: visits are NOT being recorded — {REASONS.no_server_key}</>
+          : <>Only the team sees this: your own visits aren&apos;t counted while you&apos;re signed in to the admin, and each reader counts once per 24 hours. Open the story in a private window to see a reader&apos;s view.</>}
+      </p>
+    )}
+    </>
   );
 }

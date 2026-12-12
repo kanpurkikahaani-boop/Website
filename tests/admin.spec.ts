@@ -335,7 +335,8 @@ test.describe("travel experiences (team)", () => {
     await page.getByRole("dialog").getByRole("textbox").fill(title);
     await page.getByRole("button", { name: "Move to Trash" }).click();
     await expect(page.getByText("No posts match.")).toBeVisible();
-    await expect((await request.get("/blogs/travel-experiences")).text()).resolves.not.toContain(title);
+    // The page is re-rendered in the background after each change; allow a moment for the last one.
+    await expect.poll(async () => (await request.get("/blogs/travel-experiences")).text(), { timeout: 15_000 }).not.toContain(title);
   });
 });
 

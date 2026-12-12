@@ -134,3 +134,33 @@ test("10. new photos load in their slots (no fallback tile, real alt text)", asy
 
 // The team flow (public link → sign in → add/edit/delete a Travel Experience) is in admin.spec.ts,
 // before that file changes the test password and turns on 2-step sign-in.
+
+test("8. card counts are live: read a story, go back to the list, the card shows the new total", async ({ browser, request }) => {
+  const ctx = await browser.newContext({
+    userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    storageState: asLang("en"),
+  });
+  const page = await ctx.newPage();
+  // A story that has a card on the (5-minute cached) home page.
+  await page.goto("/");
+  const homeCard = page.locator("li").filter({ has: page.locator("[data-views-chip]") }).filter({ has: page.locator('a[href^="/blogs/"]') }).first();
+  const href = (await homeCard.locator('a[href^="/blogs/"]').first().getAttribute("href"))!;
+  const slug = href.split("/")[2];
+  const base = (await (await request.get(`/api/views/${slug}`)).json()).views as number;
+  await expect(homeCard.locator("[data-views-chip]")).toContainText(`${base} view`);
+  await page.goto("/blogs");
+  const listChip = page.locator("li, div.relative").filter({ has: page.locator(`a[href="${href}"]`) }).locator("[data-views-chip]").first();
+  await expect(listChip).toContainText(`${base} view`);
+  // Read it (a new visitor: counted), then go back to both lists.
+  await page.goto(href);
+  await expect(page.getByTestId("view-badge")).toContainText(`${base + 1} view`);
+  await page.goto("/blogs");
+  await expect(listChip).toContainText(`${base + 1} view`);
+  await page.goto("/");
+  await expect(page.locator("li").filter({ has: page.locator(`a[href="${href}"]`) }).locator("[data-views-chip]").first()).toContainText(`${base + 1} view`);
+  // The batch endpoint only reads.
+  const batch = await (await request.get(`/api/views?slugs=${slug},not-a-post`)).json();
+  expect(batch.views[slug]).toBe(base + 1);
+  expect(batch.views["not-a-post"]).toBeUndefined();
+  await ctx.close();
+});

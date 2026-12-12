@@ -80,6 +80,7 @@ export default async function TravelExperiencesPage() {
                     description={p.excerpt}
                     chips={[<T key="by" k="blog.by" vars={{ name: p.authorName }} fallback={`By ${p.authorName}`} />, formatDate(p.publishedAt.slice(0, 10)), `${p.readingMinutes} min read`]}
                     views={p.views}
+                  viewsSlug={p.slug}
                     href={`/blogs/${p.slug}`}
                     save={{ type: "blog", id: p.slug, title: p.title, city: p.city ?? "", href: `/blogs/${p.slug}`, image: p.coverUrl ?? undefined }}
                   />

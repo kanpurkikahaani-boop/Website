@@ -31,6 +31,8 @@ test.describe("1. Chatbot", () => {
       await expect(panel).toContainText("Hi, I'm Kio! What can I help you with?");
       await expect(panel.locator("[data-chat-chips] button")).toHaveCount(5);
       if (width === 375) {
+        // Measure after the open animation (it slides up a few px), not mid-way.
+        await panel.evaluate((el) => Promise.all(el.getAnimations().map((an) => an.finished)));
         const box = (await panel.boundingBox())!;
         expect(Math.round(box.y)).toBe(108); // below the sticky header: its icons stay visible
         expect(box.width).toBe(375);

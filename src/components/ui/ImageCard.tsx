@@ -8,7 +8,7 @@ import type { GoogleItem } from "@/lib/googleQueries";
 import { MetroChip } from "@/components/metro/MetroChip";
 import { SaveButton } from "@/components/saved/SaveButton";
 import { ReviewSummary } from "@/components/reviews/ReviewSummary";
-import { ViewsChipText } from "@/components/blog/ViewsChip";
+import { CardViewsItem } from "@/components/blog/ViewsChip";
 import type { SavedItem } from "@/lib/saved";
 import type { ReviewType } from "@/lib/reviews/shared";
 
@@ -27,6 +27,8 @@ export interface ImageCardProps {
   chips?: React.ReactNode[];
   /** Blog cards: real view count shown as an eye icon + "N views" after the chips (null/undefined = hidden). */
   views?: number | null;
+  /** Blog cards: the post's slug, so the view count is refreshed live in the browser. */
+  viewsSlug?: string;
   href?: string;
   /** Extra content under the chips (links, prices…) */
   footer?: React.ReactNode;
@@ -63,6 +65,7 @@ export function ImageCard({
   description,
   chips,
   views,
+  viewsSlug,
   href,
   footer,
   google,
@@ -119,20 +122,14 @@ export function ImageCard({
         </H>
         {review && <ReviewSummary type={review.type} id={review.id} name={title} sample={review.sample} className="mt-1.5" />}
         {description && <p className="mt-1.5 text-sm leading-relaxed text-muted">{description}</p>}
-        {((chips && chips.length > 0) || views != null) && (
+        {((chips && chips.length > 0) || views != null || viewsSlug) && (
           <ul className="mt-3.5 flex flex-wrap gap-1.5" aria-label="Details">
             {chips?.map((c, i) => (
               <li key={typeof c === "string" ? c : i}>
                 <TagChip>{c}</TagChip>
               </li>
             ))}
-            {views != null && (
-              <li>
-                <TagChip>
-                  <ViewsChipText n={views} />
-                </TagChip>
-              </li>
-            )}
+            {(views != null || viewsSlug) && <CardViewsItem n={views ?? null} slug={viewsSlug} />}
           </ul>
         )}
         {metroRef && <MetroChip refId={metroRef} className="mt-3" />}

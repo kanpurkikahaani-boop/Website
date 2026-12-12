@@ -236,6 +236,7 @@ export default async function HomePage() {
                 description={p.excerpt}
                 chips={[formatDate(p.publishedAt.slice(0, 10)), `${p.readingMinutes} min read`]}
                 views={p.views}
+                  viewsSlug={p.slug}
                 href={`/blogs/${p.slug}`}
               />
             </FadeUp>

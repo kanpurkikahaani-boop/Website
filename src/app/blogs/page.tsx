@@ -94,12 +94,7 @@ export default async function BlogsPage({ searchParams }: PageProps<"/blogs">) {
               <p className="mt-3">{featured.excerpt}</p>
               <p className="mt-4 text-sm">
                 {formatDate(featured.publishedAt.slice(0, 10))} · {featured.readingMinutes} min read
-                {featured.views != null && (
-                  <>
-                    {" · "}
-                    <ViewsChipText n={featured.views} />
-                  </>
-                )}
+                <ViewsChipText n={featured.views} slug={featured.slug} prefix=" · " />
               </p>
               <span className="mt-5 text-sm font-semibold text-primary">Read the story →</span>
             </div>
@@ -151,6 +146,7 @@ export default async function BlogsPage({ searchParams }: PageProps<"/blogs">) {
                   description={p.excerpt}
                   chips={[formatDate(p.publishedAt.slice(0, 10)), `${p.readingMinutes} min read`]}
                   views={p.views}
+                  viewsSlug={p.slug}
                   href={`/blogs/${p.slug}`}
                   save={{ type: "blog", id: p.slug, title: p.title, city: p.city ?? "", href: `/blogs/${p.slug}`, image: p.coverUrl ?? undefined }}
                 />
