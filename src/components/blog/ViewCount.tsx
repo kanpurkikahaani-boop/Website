@@ -1,11 +1,10 @@
 "use client";
 
+import { Eye } from "lucide-react";
 import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useViewsLabel } from "./ViewsChip";
 import { track } from "@/lib/analytics";
 import { getViewState, isTeamBrowser, loadViews, serverViewState, subscribeViews } from "@/lib/view-store";
-
-const fmt = new Intl.NumberFormat("en-IN");
-const label = (n: number) => `${fmt.format(n)} ${n === 1 ? "view" : "views"}`;
 
 const REASONS: Record<string, string> = {
   not_set_up: "the view-count tables are missing — run supabase/migrations/0010_views_and_syndication.sql in the Supabase SQL editor (SETUP.md → Update v10).",
@@ -23,10 +22,11 @@ function useViews(slug: string, record: boolean) {
 /** "👁 N views" next to the reading time at the top of a story (v10.1). */
 export function ViewBadge({ slug, record = true }: { slug: string; record?: boolean }) {
   const s = useViews(slug, record);
+  const label = useViewsLabel();
   if (s.status === "unavailable") return null;
   return (
     <span data-testid="view-badge" className="inline-flex items-center gap-1.5">
-      <span aria-hidden>👁</span>
+      <Eye size={15} aria-hidden />
       {s.status === "ok" ? label(s.views) : <span aria-hidden className="inline-block h-3.5 w-14 animate-pulse rounded bg-border/70" />}
     </span>
   );
@@ -39,6 +39,7 @@ export function ViewBadge({ slug, record = true }: { slug: string; record?: bool
  */
 export function ViewCount({ slug, record = true, title }: { slug: string; record?: boolean; title?: string }) {
   const s = useViews(slug, record);
+  const label = useViewsLabel();
   const ref = useRef<HTMLParagraphElement>(null);
   // GA4 "blog_read": the reader reached the end of the story (this line), once per page view.
   useEffect(() => {
@@ -66,7 +67,7 @@ export function ViewCount({ slug, record = true, title }: { slug: string; record
     <p ref={ref} data-testid="view-count" aria-live="polite" className="mt-10 flex items-center gap-2 text-sm text-muted">
       {s.status === "ok" ? (
         <>
-          <span aria-hidden>👁</span>
+          <Eye size={16} aria-hidden />
           <span>{label(s.views)}</span>
         </>
       ) : (

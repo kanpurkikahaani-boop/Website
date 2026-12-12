@@ -5,7 +5,6 @@ import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { CiteThisPage } from "@/components/seo/CiteThisPage";
 import { kanpurInfo } from "@/data/cities";
 import { absoluteUrl, site } from "@/data/site";
 import { DISTANCES_PATH, DISTANCES_TITLE, DISTANCES_UPDATED, distanceRows } from "@/lib/distances";
@@ -131,7 +130,6 @@ export default function DistancesPage() {
             Planning more than one city? Our <Link href="/nearby" className="font-semibold text-primary underline">nearby cities guide</Link> suggests multi-city circuits, and the{" "}
             <Link href="/weather" className="font-semibold text-primary underline">weather page</Link> has the forecast for each city.
           </p>
-          <CiteThisPage url={url} title={DISTANCES_TITLE} updated={DISTANCES_UPDATED} />
         </div>
       </Section>
     </>

@@ -26,7 +26,6 @@
     "weather": "Weather",
     "news": "News",
     "discover": "Discover & Stay",
-    "discoverOverview": "Overview",
     "accommodation": "Accommodation",
     "campus": "Campus Life",
     "metro": "Metro Lines",
@@ -41,7 +40,8 @@
     "planTrip": "Plan your trip",
     "contact": "Contact",
     "contactFull": "Contact & Feedback",
-    "updates": "Daily Updates"
+    "blogsAll": "Stories",
+    "travelExperiences": "Travel Experiences"
   },
   "cities": {
     "kanpur": "Kanpur",
@@ -236,6 +236,11 @@
       "eyebrow": "Your list",
       "title": "My Saved",
       "subtitle": "Places, food, stays, events and blogs you've tapped ♡ on."
+    },
+    "travel": {
+      "eyebrow": "Stories",
+      "title": "Travel Experiences",
+      "subtitle": "First-hand trips, journeys and day-outs around Kanpur and its neighbouring cities."
     }
   },
   "events": {
@@ -560,9 +565,9 @@
     }
   },
   "chat": {
-    "title": "Kahaani Guide",
-    "subtitle": "Usually replies instantly",
-    "open": "Open chat",
+    "title": "Kio",
+    "mascotAlt": "Kio, our Sarus crane mascot",
+    "open": "Chat with Kio",
     "minimise": "Minimise chat",
     "close": "End chat",
     "placeholder": "Ask about places, stays, food…",
@@ -732,5 +737,19 @@
       "sample": "Reviews are closed for sample listings.",
       "failed": "Something went wrong. Please try again."
     }
+  },
+  "blog": {
+    "views": "{n} views",
+    "viewsOne": "1 view",
+    "viewsLabel": "Views",
+    "by": "By {name}",
+    "sections": "Blog sections",
+    "sample": "Sample post",
+    "travelEyebrow": "Stories",
+    "travelTitle": "Travel Experiences",
+    "travelSubtitle": "First-hand trips, journeys and day-outs around Kanpur and its neighbouring cities.",
+    "travelEmpty": "No travel experiences yet. The first ones are on their way.",
+    "sampleNote": "Posts marked “Sample post” are placeholders that show the layout. They will be replaced by the team's real travel experiences.",
+    "readMore": "Read the experience →"
   }
 }

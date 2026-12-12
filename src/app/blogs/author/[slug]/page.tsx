@@ -70,6 +70,7 @@ export default async function AuthorPage({ params }: PageProps<"/blogs/author/[s
                   title={p.title}
                   description={p.excerpt}
                   chips={[formatDate(p.publishedAt.slice(0, 10)), `${p.readingMinutes} min read`]}
+                  views={p.views}
                   href={`/blogs/${p.slug}`}
                 />
               </li>

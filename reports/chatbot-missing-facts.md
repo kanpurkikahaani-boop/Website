@@ -19,7 +19,7 @@ The bot says honestly that it doesn't know these and links the closest page. Add
 | can tourists go to manikarnika ghat (`varanasi-manikarnika`) | Manikarnika Ghat visitor etiquette (photography, entry) | `/cities/varanasi#ghats-boat-ride` |
 | dev deepawali kab hai (`varanasi-dev-deepawali`) | This year's Dev Deepawali date | `/celebrations#dev-deepawali` |
 | famous lassi shop in varanasi (`varanasi-lassi`) | Named lassi shops in Varanasi (e.g. Blue Lassi) | `/cities/varanasi#food-title` |
-| when is the next magh mela (`prayagraj-magh-mela`) | Next Magh Mela dates (snan days) | `/updates` |
+| when is the next magh mela (`prayagraj-magh-mela`) | Next Magh Mela dates (snan days) | `/events` |
 | anand bhawan visit (`prayagraj-anand-bhawan`) | Anand Bhawan opening hours and ticket price | `/cities/prayagraj#anand-bhawan` |
 | kumbh mela information (`prayagraj-kumbh`) | A Kumbh Mela guide with next dates | `/cities/prayagraj#about-title` |
 | is allahabad fort open for public (`prayagraj-fort`) | Allahabad Fort public access rules and timings | `/cities/prayagraj#allahabad-fort` |
@@ -27,7 +27,7 @@ The bot says honestly that it doesn't know these and links the closest page. Add
 | ram mandir darshan timings (`ayodhya-ram-mandir-timings`) | Ram Mandir darshan and aarti timings | `/cities/ayodhya#ram-janmabhoomi-mandir` |
 | how to reach ayodhya from lucknow (`ayodhya-from-lucknow`) | Lucknow → Ayodhya travel times (road/train) | `/cities/ayodhya#getting-title` |
 | saryu aarti (`ayodhya-saryu-aarti`) | Saryu Aarti start times | `/cities/ayodhya#saryu-aarti` |
-| deepotsav ayodhya dates (`ayodhya-deepotsav`) | This year's Deepotsav dates | `/updates` |
+| deepotsav ayodhya dates (`ayodhya-deepotsav`) | This year's Deepotsav dates | `/events` |
 | places to stay near ram mandir (`ayodhya-stay-ram-mandir`) | Distance of each stay from Ram Mandir | `/discover-stay/accommodation?city=ayodhya` |
 | is there a dress code for ram mandir (`ayodhya-dress-code`) | Ram Mandir dress code and what you can carry | `/cities/ayodhya#ram-janmabhoomi-mandir` |
 | where to eat tunday kababi (`lucknow-tunday`) | Tunday Kababi (and other named Lucknow eateries) | `/cities/lucknow#food-title` |

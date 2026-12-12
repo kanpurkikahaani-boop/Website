@@ -457,3 +457,14 @@ h4 {
   .rise-in { animation: kkk-rise-in .25s cubic-bezier(.22, 1, .36, 1) both; }
   .fade-in { animation: kkk-fade-in .2s ease-out both; }
 }
+
+/* v18: Kio, the Sarus crane chat mascot. A gentle idle bob and blink; the head tilts on hover. */
+.kio-head { transform-box: fill-box; transform-origin: 70% 90%; transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+.kio-eye { transform-box: fill-box; transform-origin: center; }
+@keyframes kio-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+@keyframes kio-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@media (prefers-reduced-motion: no-preference) {
+  .kio-launcher .kio-body { animation: kio-bob 3.2s ease-in-out infinite; }
+  .kio-launcher .kio-eye, .kio-avatar .kio-eye { animation: kio-blink 5s ease-in-out infinite; }
+  .kio-launcher:hover .kio-head, .kio-launcher:focus-visible .kio-head { transform: rotate(-12deg); }
+}

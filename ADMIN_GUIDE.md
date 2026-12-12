@@ -39,7 +39,7 @@ The dark bar at the top switches between **Blogs · Authors · Events · Subscri
 
 ## 4. Writing a new post
 
-Click **+ New post**. The left side is the page as readers will see it; the right side holds the settings. On a phone, the settings open from the **Settings** button at the bottom.
+Click **+ New post**. For a **Travel Experience**, set **Category** to *Travel Experiences* (or start from **+ New travel experience** on `/blogs/travel-experiences`); it then appears under Blogs → Travel Experiences instead of the main list. The left side is the page as readers will see it; the right side holds the settings. On a phone, the settings open from the **Settings** button at the bottom.
 
 ![Editor](docs/admin-guide/04-editor.png)
 
@@ -185,3 +185,7 @@ Click **Sign out** in the dark admin bar, or in the thin bar on the website. You
 - Lost your phone with the authenticator app? Contact the developer, who can remove the factor in Supabase (Authentication → Users).
 
 For anything else, contact the developer with a screenshot and the time it happened.
+
+## Note (v18): Daily Updates
+The public **Live → Daily Updates** page has been removed (its address now opens Upcoming Events). Updates you write in the dashboard are still sent in the email digest to subscribers; they are no longer shown on the website.
+

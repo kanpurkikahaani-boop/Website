@@ -6,46 +6,78 @@ Rules for every photo (update v5): a real photograph — never AI-generated or A
 
 | Image | Subject | Author | Source | Licence | Changes |
 |---|---|---|---|---|---|
-| `/images/agra/hero.jpg` | Taj Mahal, Agra | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
-| `/images/ayodhya/hero.jpg` | Ayodhya riverfront | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
-| `/images/kanpur/allen-forest-zoo.jpg` | Leopard at Allen Forest Zoo | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
-| `/images/kanpur/arya-nagar-chaat.jpg` | Plate of chaat *(representative)* | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
-| `/images/kanpur/arya-nagar-market.jpg` | Arya Nagar Market | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
-| `/images/kanpur/bada-chauraha.jpg` | Bada Chauraha at night | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
-| `/images/kanpur/barrage-night.jpg` | Ganga Barrage at sunset | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
-| `/images/kanpur/bithoor-ghats.jpg` | The Ganga at Bithoor | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
-| `/images/kanpur/blog-cover.jpg` | Writing desk | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
-| `/images/kanpur/blue-world-theme-park.jpg` | Blue World Theme Park | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
-| `/images/kanpur/brahmavart-ghat.jpg` | Brahmavart Ghat | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
-| `/images/kanpur/chhath.jpg` | Lamp offered on the river *(representative)* | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
-| `/images/kanpur/dev-deepawali.jpg` | Dev Deepawali lamps on the ghats *(representative)* | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
-| `/images/kanpur/durga-puja.jpg` | Durga Puja pandal idols *(representative)* | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Converted AVIF → JPEG (the AVIF could not be decoded by the image optimiser); no other changes |
-| `/images/kanpur/ganga-barrage.jpg` | Ganga Barrage at sunset | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
-| `/images/kanpur/ganga-mela.jpg` | Crowds at the Ganga Mela *(representative)* | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
-| `/images/kanpur/gumti-no-5.jpg` | Bag stalls at Gumti No. 5 | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
-| `/images/kanpur/handi-biryani.jpg` | Handi biryani *(representative)* | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
-| `/images/kanpur/hero-bithoor-ghats.jpg` | The Ganga at Bithoor | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
-| `/images/kanpur/hero-jk-temple.jpg` | JK Temple (Shri Radhakrishna Mandir) | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
-| `/images/kanpur/hero-memorial-church.jpg` | Kanpur Memorial Church | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed (.jfif → .jpg); otherwise unchanged |
-| `/images/kanpur/hero-phool-bagh.jpg` | Phool Bagh | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
-| `/images/kanpur/holi.jpg` | Holi colours *(representative)* | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
-| `/images/kanpur/jajmau-leather.jpg` | Leather bags at Jajmau | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
-| `/images/kanpur/jajmau-mound.jpg` | Jajmau mound and the Ganga | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
-| `/images/kanpur/jk-temple.jpg` | JK Temple (Shri Radhakrishna Mandir) | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
-| `/images/kanpur/kachori-sabzi.jpg` | Kachori, sabzi and jalebi *(representative)* | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed (.jfif → .jpg); otherwise unchanged |
-| `/images/kanpur/kanpur-memorial-church.jpg` | Kanpur Memorial Church | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed (.jfif → .jpg); otherwise unchanged |
-| `/images/kanpur/kulhad-chai.jpg` | Kulhad chai with bun maska *(representative)* | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
-| `/images/kanpur/lal-imli-mill.jpg` | Lal Imli mill and clock tower | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed (.jfif → .jpg); otherwise unchanged |
-| `/images/kanpur/moti-jheel.jpg` | Moti Jheel | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
-| `/images/kanpur/nana-rao-park.jpg` | Nana Rao Park gate | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
-| `/images/kanpur/naveen-market.jpg` | Naveen Market | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
-| `/images/kanpur/phool-bagh.jpg` | Phool Bagh | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
-| `/images/kanpur/sisamau-bazaar.jpg` | Shop in Sisamau Bazaar | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
-| `/images/kanpur/thaggu-ke-laddu.jpg` | Thaggu Ke Laddu box | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed (.jfif → .jpg); otherwise unchanged |
-| `/images/kanpur/z-square.jpg` | Z Square Mall | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
-| `/images/lucknow/hero.jpg` | Rumi Darwaza, Lucknow | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
-| `/images/prayagraj/hero.jpg` | Boats at Prayagraj | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
-| `/images/varanasi/hero-beyond-kanpur.jpg` | Varanasi ghats from the air | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
-| `/images/varanasi/hero.jpg` | Varanasi ghats | undefined | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
+| `/images/agra/hero.jpg` | Taj Mahal, Agra | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
+| `/images/agra/taj-mahal.jpg` | Taj Mahal | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Converted to WebP (q78) and resized to fit the slot; no cropping or edits; metadata removed |
+| `/images/ayodhya/hero.jpg` | Ayodhya riverfront | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
+| `/images/ayodhya/ram-janmabhoomi-mandir.jpg` | Ram Mandir, Ayodhya | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Converted to WebP (q78) and resized to fit the slot; no cropping or edits; metadata removed |
+| `/images/ayodhya/ram-ki-paidi.jpg` | Ram ki Paidi, Ayodhya | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Converted to WebP (q78) and resized to fit the slot; no cropping or edits; metadata removed |
+| `/images/kanpur/about-kanpur.jpg` | Block-printed fabrics *(representative)* | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Converted to WebP (q78) and resized to fit the slot; no cropping or edits; metadata removed |
+| `/images/kanpur/allen-forest-zoo.jpg` | Leopard at Allen Forest Zoo | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
+| `/images/kanpur/arya-nagar-chaat.jpg` | Plate of chaat *(representative)* | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
+| `/images/kanpur/arya-nagar-food-lane.jpg` | Thali with naan and curries *(representative)* | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Converted to WebP (q78) and resized to fit the slot; no cropping or edits; metadata removed |
+| `/images/kanpur/arya-nagar-market.jpg` | Arya Nagar Market | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
+| `/images/kanpur/bada-chauraha.jpg` | Bada Chauraha at night | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
+| `/images/kanpur/barrage-night.jpg` | Ganga Barrage at sunset | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
+| `/images/kanpur/bithoor-boating.jpg` | Riverside ghats at sunset *(representative)* | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Converted to WebP (q78) and resized to fit the slot; no cropping or edits; metadata removed |
+| `/images/kanpur/bithoor-ghats.jpg` | The Ganga at Bithoor | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
+| `/images/kanpur/blog-cover.jpg` | Writing desk | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
+| `/images/kanpur/blue-world-theme-park.jpg` | Blue World Theme Park | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
+| `/images/kanpur/brahmavart-ghat.jpg` | Brahmavart Ghat | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
+| `/images/kanpur/chhath.jpg` | Lamp offered on the river *(representative)* | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
+| `/images/kanpur/dev-deepawali.jpg` | Dev Deepawali lamps on the ghats *(representative)* | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
+| `/images/kanpur/diwali.jpg` | Diwali diyas *(representative)* | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Converted to WebP (q78) and resized to fit the slot; no cropping or edits; metadata removed |
+| `/images/kanpur/durga-puja.jpg` | Durga Puja pandal idols *(representative)* | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Converted AVIF → JPEG (the AVIF could not be decoded by the image optimiser); no other changes |
+| `/images/kanpur/explore-celebrations.jpg` | Sky lanterns at night *(representative)* | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Converted to WebP (q78) and resized to fit the slot; no cropping or edits; metadata removed |
+| `/images/kanpur/explore-culture.jpg` | Antique map and compass *(representative)* | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Converted to WebP (q78) and resized to fit the slot; no cropping or edits; metadata removed |
+| `/images/kanpur/explore-food.jpg` | Restaurant dining room at night *(representative)* | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Converted to WebP (q78) and resized to fit the slot; no cropping or edits; metadata removed |
+| `/images/kanpur/explore-outdoor.jpg` | Street cricket *(representative)* | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Converted to WebP (q78) and resized to fit the slot; no cropping or edits; metadata removed |
+| `/images/kanpur/explore-shopping.jpg` | Jhumka earring stall *(representative)* | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Converted to WebP (q78) and resized to fit the slot; no cropping or edits; metadata removed |
+| `/images/kanpur/explore-tourism.jpg` | Ram ki Paidi, Ayodhya | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Converted to WebP (q78) and resized to fit the slot; no cropping or edits; metadata removed |
+| `/images/kanpur/ganga-barrage.jpg` | Ganga Barrage at sunset | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
+| `/images/kanpur/ganga-mela.jpg` | Crowds at the Ganga Mela *(representative)* | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
+| `/images/kanpur/green-park-stadium.jpg` | Green Park Stadium | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Converted to WebP (q78) and resized to fit the slot; no cropping or edits; metadata removed |
+| `/images/kanpur/gumti-no-5.jpg` | Bag stalls at Gumti No. 5 | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
+| `/images/kanpur/handi-biryani.jpg` | Handi biryani *(representative)* | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
+| `/images/kanpur/hero-bithoor-ghats.jpg` | The Ganga at Bithoor | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
+| `/images/kanpur/hero-jk-temple.jpg` | JK Temple (Shri Radhakrishna Mandir) | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
+| `/images/kanpur/hero-memorial-church.jpg` | Kanpur Memorial Church | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed (.jfif → .jpg); otherwise unchanged |
+| `/images/kanpur/hero-phool-bagh.jpg` | Phool Bagh | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
+| `/images/kanpur/holi.jpg` | Holi colours *(representative)* | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
+| `/images/kanpur/jajmau-leather.jpg` | Leather bags at Jajmau | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
+| `/images/kanpur/jajmau-mound.jpg` | Jajmau mound and the Ganga | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
+| `/images/kanpur/jk-temple.jpg` | JK Temple (Shri Radhakrishna Mandir) | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
+| `/images/kanpur/kachori-sabzi.jpg` | Kachori, sabzi and jalebi *(representative)* | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed (.jfif → .jpg); otherwise unchanged |
+| `/images/kanpur/kanpur-memorial-church.jpg` | Kanpur Memorial Church | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed (.jfif → .jpg); otherwise unchanged |
+| `/images/kanpur/kanpur-sangrahalaya.jpg` | Kanpur Sangrahalaya (museum) | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Converted to WebP (q78) and resized to fit the slot; no cropping or edits; metadata removed |
+| `/images/kanpur/kulhad-chai.jpg` | Kulhad chai with bun maska *(representative)* | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
+| `/images/kanpur/lal-imli-mill.jpg` | Lal Imli mill and clock tower | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed (.jfif → .jpg); otherwise unchanged |
+| `/images/kanpur/moti-jheel.jpg` | Moti Jheel | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
+| `/images/kanpur/nana-rao-park.jpg` | Nana Rao Park gate | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
+| `/images/kanpur/naveen-market.jpg` | Naveen Market | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
+| `/images/kanpur/phool-bagh.jpg` | Phool Bagh | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
+| `/images/kanpur/sisamau-bazaar.jpg` | Shop in Sisamau Bazaar | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
+| `/images/kanpur/thaggu-ke-laddu.jpg` | Thaggu Ke Laddu box | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed (.jfif → .jpg); otherwise unchanged |
+| `/images/kanpur/z-square.jpg` | Z Square Mall | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
+| `/images/lucknow/bara-imambara.jpg` | Bara Imambara | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Converted to WebP (q78) and resized to fit the slot; no cropping or edits; metadata removed |
+| `/images/lucknow/hero.jpg` | Rumi Darwaza, Lucknow | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
+| `/images/prayagraj/about.jpg` | Ghat at sunrise, Prayagraj | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Converted to WebP (q78) and resized to fit the slot; no cropping or edits; metadata removed |
+| `/images/prayagraj/hero.jpg` | Boats at Prayagraj | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
+| `/images/varanasi/about.jpg` | Varanasi riverfront | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Converted to WebP (q78) and resized to fit the slot; no cropping or edits; metadata removed |
+| `/images/varanasi/hero-beyond-kanpur.jpg` | Varanasi ghats from the air | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
+| `/images/varanasi/hero.jpg` | Varanasi ghats | Kanpur Ki Kahaani team (supplied) | team-supplied | Supplied by the Kanpur Ki Kahaani team | Renamed; otherwise unchanged |
+
+## Review notes on team-supplied photos
+
+The team supplied these photos and asked for them to be used. On review we found the concerns below, which go against the v5 rules above (real photo, shows exactly what the card names, licence known). They are credited as team-supplied, not as the team's own work. Replace them when better photos are available.
+
+- `/images/ayodhya/ram-janmabhoomi-mandir.jpg` (Ram Mandir, Ayodhya): Looks like a news/press photo (dignitaries in frame); rights not confirmed
+- `/images/ayodhya/ram-ki-paidi.jpg` (Ram ki Paidi, Ayodhya): Shows Ayodhya, used for the Tourism & Itinerary Planner card as the team named it
+- `/images/kanpur/about-kanpur.jpg` (Block-printed fabrics): Generic textile photo, not taken in Kanpur
+- `/images/kanpur/bithoor-boating.jpg` (Riverside ghats at sunset): Looks AI-generated (melted brickwork, impossible reflections)
+- `/images/kanpur/diwali.jpg` (Diwali diyas): Looks AI-generated (smooth, repeated flame shapes)
+- `/images/kanpur/explore-celebrations.jpg` (Sky lanterns at night): Appears to show the Yi Peng lantern festival in Thailand, not Kanpur
+- `/images/kanpur/explore-tourism.jpg` (Ram ki Paidi, Ayodhya): Shows Ayodhya, used for the Tourism & Itinerary Planner card as the team named it
+
+Not used: the "Kamla Club Sports Grounds" photo — it carries an Unsplash+ watermark (a paid-licence preview) and shows an American football field, not Kamla Club.
 
 Team portraits (`/images/team/*`) are the team's own photos (© Kanpur Ki Kahaani team, used with permission) and are not listed here.

@@ -24,7 +24,7 @@ const CASES: Case[] = [
   [5, "Can you plan a weekend trip from Kanpur?", "weekend-trip", "/nearby#circuits-title", ["weekend trip from kanpur", "kanpr se weekend getaway", "plan weekend getaway from kanpur"]],
   [6, "Which city is best for a family trip?", "family-trip", "/nearby#compare-title", ["best city for family trip", "family ke sath kaha ghume", "family trip which city"]],
   [7, "is it safe for solo female travellers?", "solo-safety", "/contact#feedback", ["is it safe for women travelling alone", "solo female traveller safety", "safe for solo women travellers?"]],
-  [8, "what's new on the site?", "whats-new", "/updates", ["whats new", "any latest updates", "site par kya naya hai"]],
+  [8, "what's new on the site?", "whats-new", "/events", ["whats new", "any latest updates", "site par kya naya hai"]],
   // B. Kanpur
   [9, "What are the top places to visit in Kanpur?", "places:kanpur", "/tourism#sights-title", ["places to visit in kanpur", "kanpur me ghumne ki jagah", "kanpr sightseeing"]],
   [10, "tell me about JK temple", "kanpur-jk-temple", "/tourism#jk-temple", ["jk mandir kanpur", "j k temple details", "जेके मंदिर के बारे में बताइए"]],
@@ -71,7 +71,7 @@ const CASES: Case[] = [
   [48, "famous lassi shop in varanasi", "varanasi-lassi", "/cities/varanasi#food-title", ["best lassi in banaras", "varanasi lassi shop", "बनारस की लस्सी"]],
   // F. Prayagraj
   [49, "What is Triveni Sangam?", "prayagraj-sangam", "/cities/prayagraj#triveni-sangam", ["triveni sangam kya hai", "tell me about sangam allahabad", "त्रिवेणी संगम क्या है"]],
-  [50, "When is the next Magh Mela?", "prayagraj-magh-mela", "/updates", ["magh mela kab hai", "next magh mela date", "माघ मेला कब लगेगा"]],
+  [50, "When is the next Magh Mela?", "prayagraj-magh-mela", "/events", ["magh mela kab hai", "next magh mela date", "माघ मेला कब लगेगा"]],
   [51, "places to visit in allahabad", "places:prayagraj", "/cities/prayagraj#places-title", ["prayagraj sightseeing", "allahbad me ghumne ki jagah", "what to see in prayagraj"]],
   [52, "Anand Bhawan visit", "prayagraj-anand-bhawan", "/cities/prayagraj#anand-bhawan", ["anand bhavan allahabad", "visiting anand bhawan", "आनंद भवन प्रयागराज"]],
   [53, "Kumbh mela information", "prayagraj-kumbh", "/cities/prayagraj#about-title", ["kumbh mela info", "kumbh kab lagega", "कुंभ मेला जानकारी"]],
@@ -83,7 +83,7 @@ const CASES: Case[] = [
   [58, "how to reach ayodhya from lucknow", "ayodhya-from-lucknow", "/cities/ayodhya#getting-title", ["lucknow to ayodhya how to go", "lakhnau se ayodhya kaise jaye", "लखनऊ से अयोध्या कैसे पहुँचें"]],
   [59, "Hanuman Garhi", "ayodhya-hanuman-garhi", "/cities/ayodhya#hanuman-garhi", ["hanumangarhi ayodhya", "hanuman garhi temple", "हनुमान गढ़ी अयोध्या"]],
   [60, "Saryu aarti", "ayodhya-saryu-aarti", "/cities/ayodhya#saryu-aarti", ["sarayu aarti ayodhya", "saryu ghat arti", "सरयू आरती"]],
-  [61, "Deepotsav Ayodhya dates", "ayodhya-deepotsav", "/updates", ["deepotsav date", "ayodhya deepotsav kab hai", "दीपोत्सव अयोध्या कब है"]],
+  [61, "Deepotsav Ayodhya dates", "ayodhya-deepotsav", "/events", ["deepotsav date", "ayodhya deepotsav kab hai", "दीपोत्सव अयोध्या कब है"]],
   [62, "places to stay near Ram Mandir", "ayodhya-stay-ram-mandir", "/discover-stay/accommodation?city=ayodhya", ["hotel near ram mandir", "ram mandir ke paas rukne ki jagah", "राम मंदिर के पास होटल"]],
   [63, "is there a dress code for Ram Mandir?", "ayodhya-dress-code", "/cities/ayodhya#ram-janmabhoomi-mandir", ["ram mandir dress code", "what to wear ram mandir", "राम मंदिर में ड्रेस कोड"]],
   [64, "Ayodhya one day plan", "itinerary:ayodhya", "/cities/ayodhya#itinerary", ["ayodhya 1 day itinerary", "ayodhya ek din me kya dekhe", "ayodya one day trip"]],

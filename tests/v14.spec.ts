@@ -28,7 +28,7 @@ test.describe("1. Chatbot", () => {
       const panel = page.locator("[data-chat-panel]");
       await expect(panel).toHaveCount(0);
       await expect(panel).toBeVisible({ timeout: 6000 }); // auto-opens after ~3 s
-      await expect(panel).toContainText("Hey, what can I help you with?");
+      await expect(panel).toContainText("Hi, I'm Kio! What can I help you with?");
       await expect(panel.locator("[data-chat-chips] button")).toHaveCount(5);
       if (width === 375) {
         const box = (await panel.boundingBox())!;
@@ -67,7 +67,7 @@ test.describe("1. Chatbot", () => {
       await page.reload();
       await page.locator("[data-chat-button]").click();
       await expect(page.locator("[data-chat-msg]")).toHaveCount(1);
-      await expect(page.locator("[data-chat-panel]")).toContainText("Hey, what can I help you with?");
+      await expect(page.locator("[data-chat-panel]")).toContainText("Hi, I'm Kio! What can I help you with?");
       expect(errors).toEqual([]);
       await ctx.close();
     });
@@ -306,11 +306,9 @@ test.describe("3. Email marketing", () => {
     await page.locator("[data-test-blog]").click();
     await expect(page.locator("[data-test-result]")).toContainText("Test email for");
 
-    // public page + RSS
+    // v18: the public Daily Updates page was removed; its old URL lands on Upcoming Events
     await page.goto("/updates");
-    await expect(page.locator("[data-update]")).toContainText("Lucknow Mahotsav opens this weekend");
-    const rss = await (await request.get("/updates/rss.xml")).text();
-    expect(rss).toContain("<title>Lucknow Mahotsav opens this weekend</title>");
+    await expect(page).toHaveURL(/\/events$/);
 
     await clearMails();
     const r = await (await request.get("/api/cron/daily-digest", { headers: CRON })).json();
@@ -388,13 +386,16 @@ test.describe("4. Full translation", () => {
       const ctx = await browser.newContext({ storageState: asLang(lang) });
       const page = await ctx.newPage();
       const report: Record<string, string[]> = {};
-      for (const path of ["/", "/tourism", "/culture-history", "/food-nightlife", "/cities/agra", "/events", "/discover-stay/accommodation?city=lucknow", "/discover-stay/metro-lines", "/contact", "/updates", "/weather", "/this-page-does-not-exist"]) {
+      for (const path of ["/", "/tourism", "/culture-history", "/food-nightlife", "/cities/agra", "/events", "/discover-stay/accommodation?city=lucknow", "/discover-stay/metro-lines", "/contact", "/weather", "/this-page-does-not-exist"]) {
         await page.goto(path);
         await page.waitForTimeout(1500);
         const left = await englishLeft(page, lang);
         if (left.length) report[path] = left;
       }
-      expect(await page.title()).toContain(`[${lang}]`);
+      // Machine translation ("[hi] …" in the test stack) or a hand correction (overrides/<lang>.json,
+      // e.g. the v18 site title) — either way, no longer the English title.
+      const title = await page.title();
+      expect(title.includes(`[${lang}]`) || !/^[\x20-\x7E]+$/.test(title), title).toBe(true);
       await page.goto("/");
       await page.waitForTimeout(1200);
       expect(await page.locator('meta[name="description"]').first().getAttribute("content")).toContain(`[${lang}]`);

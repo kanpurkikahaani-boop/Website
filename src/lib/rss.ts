@@ -1,6 +1,6 @@
 import "server-only";
 import { absoluteUrl, site } from "@/data/site";
-import { getAllPublished } from "@/lib/posts";
+import { getAllPublished, isSamplePost } from "@/lib/posts";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /** CDATA can't contain "]]>": split it so the HTML survives intact. */
@@ -12,7 +12,8 @@ const cdata = (s: string) => `<![CDATA[${s.replace(/]]>/g, "]]]]><![CDATA[>")}]]
  * importers that copy the post keep the link back). Served at /rss.xml, /feed and /blogs/rss.xml.
  */
 export async function rssResponse() {
-  const posts = (await getAllPublished()).slice(0, 50);
+  // Placeholder (sample) posts stay out of the feed.
+  const posts = (await getAllPublished()).filter((p) => !isSamplePost(p)).slice(0, 50);
   const items = posts
     .map((p) => {
       const link = absoluteUrl(`/blogs/${p.slug}`);

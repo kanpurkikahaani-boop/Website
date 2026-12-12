@@ -242,7 +242,7 @@ test.describe("v10 view counts", () => {
     // The page visits earlier in this file were real visitors too: start from the current total.
     const base = (await (await request.get(`/api/views/${slug}`)).json()).views as number;
     expect(base).toBeGreaterThanOrEqual(1);
-    const label = (n: number) => `👁${n} ${n === 1 ? "view" : "views"}`;
+    const label = (n: number) => `${n} ${n === 1 ? "view" : "views"}`; // v18: lucide eye icon instead of the 👁 emoji
 
     const a = await visitor(browser);
     await a.page.goto(`/blogs/${slug}`);

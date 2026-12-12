@@ -11,7 +11,6 @@ import { indexedPhoto } from "@/lib/photo-index";
 import { PhotoCreditLine } from "@/components/ui/PhotoCredit";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ViewBadge, ViewCount } from "./ViewCount";
-import { CiteThisPage } from "@/components/seo/CiteThisPage";
 import { ReadingProgress } from "@/components/blog/ReadingProgress";
 import { SaveButton } from "@/components/saved/SaveButton";
 import { ArticleToc, MobileToc } from "@/components/blog/ArticleToc";
@@ -29,6 +28,8 @@ import {
 } from "@/components/blog/ArticleSections";
 import { absoluteUrl, site } from "@/data/site";
 import { categoryName } from "@/lib/blog-categories";
+import { isSamplePost, isTravelPost } from "@/lib/posts";
+import { T } from "@/i18n/T";
 import { hasLogo } from "@/lib/assets";
 import { cityName } from "@/lib/city-names";
 import { extractToc } from "@/lib/content/enrich";
@@ -99,12 +100,25 @@ export function ArticleView({
         </p>
       )}
       <ReadingProgress targetId="article-body" />
-      <Breadcrumbs crumbs={[{ name: "Home", href: "/" }, { name: "Blogs", href: "/blogs" }, { name: shortTitle }]} />
+      <Breadcrumbs
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Blogs", href: "/blogs" },
+          ...(isTravelPost(post) ? [{ name: "Travel Experiences", href: "/blogs/travel-experiences", tKey: "nav.travelExperiences" }] : []),
+          { name: shortTitle },
+        ]}
+      />
+      {isSamplePost(post) && (
+        <p className="container-site mt-4 max-w-[800px] rounded-2xl border border-accent/40 bg-accent/10 px-4 py-3 text-center text-sm text-ink" data-sample-banner>
+          <strong><T k="blog.sample" fallback="Sample post" />:</strong>{" "}
+          <T k="blog.sampleNote" fallback="Posts marked “Sample post” are placeholders that show the layout." />
+        </p>
+      )}
 
       <article className="pb-16">
         <header className="container-site max-w-[800px] pt-10 text-center md:pt-14">
           <p className="eyebrow">
-            {category ? <Link href={`/blogs?category=${post.category}`} className="hover:text-primary">{category}</Link> : "Stories"}
+            {category ? <Link href={isTravelPost(post) ? "/blogs/travel-experiences" : `/blogs?category=${post.category}`} className="hover:text-primary">{category}</Link> : "Stories"}
             {place && (
               <>
                 {" · "}
@@ -191,7 +205,6 @@ export function ArticleView({
             <MoreToExplore city={post.city} />
             <TagChips tags={post.tags} />
             <AuthorBox author={post.authorInfo} name={post.author} />
-            {!preview && <CiteThisPage url={url} title={post.title} updated={post.updatedAt.slice(0, 10)} />}
             <InlineSignup />
             <PrevNext newer={adjacent.newer} older={adjacent.older} />
           </div>

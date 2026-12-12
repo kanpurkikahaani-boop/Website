@@ -2,6 +2,8 @@ import { z } from "zod";
 import { CITY_SLUGS } from "@/lib/newsletter/schema";
 
 export const slugRe = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+/** Slugs taken by real pages under /blogs (a post with one of these would be unreachable). */
+export const RESERVED_SLUGS = ["travel-experiences", "author", "rss", "feed"];
 
 export function slugifyTitle(title: string) {
   return title
@@ -28,7 +30,12 @@ const googleFields = { mapsQuery: googleText, imagesQuery: googleText };
 export const postInputSchema = z.object({
   id: z.uuid().optional(),
   title: z.string().trim().min(3, "Title is too short").max(160),
-  slug: z.string().trim().max(90).regex(slugRe, "Use lowercase letters, numbers and hyphens"),
+  slug: z
+    .string()
+    .trim()
+    .max(90)
+    .regex(slugRe, "Use lowercase letters, numbers and hyphens")
+    .refine((s) => !RESERVED_SLUGS.includes(s), "This web address is used by a page on the site. Pick another one"),
   excerpt: z.string().trim().max(320).default(""),
   contentJson: z.record(z.string(), z.unknown()).refine((d) => d.type === "doc", "Invalid document"),
   coverUrl: optionalText(500).refine((v) => !v || /^https:\/\//.test(v) || v.startsWith("/images/"), "Cover must be an https or /images URL"),

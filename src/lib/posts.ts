@@ -57,7 +57,16 @@ export interface PostSummary {
   category: string | null;
   authorName: string;
   authorSlug: string | null;
+  /** Real view count (post_view_counts), or null when counts can't be read (migration 0010 not run). */
+  views: number | null;
 }
+
+/** Blogs → Travel Experiences subtab (v18): posts with this category live there, not in the main list. */
+export const TRAVEL_CATEGORY = "travel-experiences";
+/** Placeholder posts carry this tag: shown in the layout, but kept out of RSS, the sitemap and search engines. */
+export const SAMPLE_TAG = "sample";
+export const isSamplePost = (p: Pick<PostSummary, "tags">) => p.tags.includes(SAMPLE_TAG);
+export const isTravelPost = (p: Pick<PostSummary, "category">) => p.category === TRAVEL_CATEGORY;
 
 export interface Post extends PostSummary {
   html: string;
@@ -122,7 +131,18 @@ function toSummary(r: Row): PostSummary {
     category: (r.category as string) ?? null,
     authorName: toAuthor(r.authors)?.name ?? String(r.author ?? "Kanpur Ki Kahaani"),
     authorSlug: toAuthor(r.authors)?.slug ?? null,
+    views: null,
   };
+}
+
+/** Adds the real view counts to a list of posts (one query). Leaves null if the table isn't there. */
+export async function withViews<T extends PostSummary>(posts: T[]): Promise<T[]> {
+  const db = createPublicClient();
+  if (!db || posts.length === 0) return posts;
+  const { data, error } = await db.from("post_view_counts").select("post_id, views").in("post_id", posts.map((p) => p.id));
+  if (error) return posts;
+  const byId = new Map((data ?? []).map((r) => [String(r.post_id), Number(r.views)]));
+  return posts.map((p) => ({ ...p, views: byId.get(p.id) ?? 0 }));
 }
 
 /**
@@ -174,10 +194,12 @@ export interface PostQuery {
   author?: string;
   q?: string;
   page?: number;
+  /** Leave out one category (the main Blogs list leaves out Travel Experiences). */
+  excludeCategory?: string;
 }
 
 /** Published posts, newest first, with optional filters. RLS hides drafts and future posts. */
-export async function getPublishedPosts({ city, tag, category, author, q, page = 1 }: PostQuery = {}) {
+export async function getPublishedPosts({ city, tag, category, author, q, page = 1, excludeCategory }: PostQuery = {}) {
   const db = createPublicClient();
   const from = (page - 1) * POSTS_PER_PAGE;
   // Posts only ever come from the admin-written `posts` table.
@@ -195,20 +217,23 @@ export async function getPublishedPosts({ city, tag, category, author, q, page =
     if (!a) return { posts: [], total: 0 };
     query = query.eq("author_id", a.id);
   }
-  if (q) {
-    const safe = q.replace(/[%_,()]/g, " ").trim();
-    if (safe) query = query.or(`title.ilike.%${safe}%,excerpt.ilike.%${safe}%`);
-  }
+  const safe = q ? q.replace(/[%_,()]/g, " ").trim() : "";
+  const search = safe ? `or(title.ilike.%${safe}%,excerpt.ilike.%${safe}%)` : "";
+  // `category <> x` alone would also drop posts with no category (SQL NULL), hence the explicit null check.
+  const exclude = excludeCategory ? `or(category.is.null,category.neq.${excludeCategory})` : "";
+  if (search && exclude) query = query.or(`and(${exclude},${search})`);
+  else if (search || exclude) query = query.or((search || exclude).replace(/^or\((.*)\)$/, "$1"));
   const { data, count, error } = await query;
   if (error) {
     console.error("[posts] list failed:", error.message);
     return { posts: [], total: 0 };
   }
-  return { posts: (data ?? []).map(toSummary), total: count ?? 0 };
+  return { posts: await withViews((data ?? []).map(toSummary)), total: count ?? 0 };
 }
 
+/** Newest stories for the home page (Travel Experiences have their own subtab). */
 export async function getLatestPosts(n = 3) {
-  const { posts } = await getPublishedPosts();
+  const { posts } = await getPublishedPosts({ excludeCategory: TRAVEL_CATEGORY });
   return posts.slice(0, n);
 }
 
@@ -247,7 +272,8 @@ export async function getAllPublished(): Promise<Post[]> {
 
 /** Same city or shared tag first, then newest. */
 export async function getRelatedPosts(post: PostSummary, n = 3) {
-  const all = (await getAllPublished()).filter((p) => p.slug !== post.slug);
+  // Stay within the same subtab: stories suggest stories, Travel Experiences suggest Travel Experiences.
+  const all = (await getAllPublished()).filter((p) => p.slug !== post.slug && isTravelPost(p) === isTravelPost(post));
   const score = (p: PostSummary) => (p.city && p.city === post.city ? 2 : 0) + p.tags.filter((t) => post.tags.includes(t)).length;
   return all.sort((a, b) => score(b) - score(a) || b.publishedAt.localeCompare(a.publishedAt)).slice(0, n);
 }
@@ -255,7 +281,7 @@ export async function getRelatedPosts(post: PostSummary, n = 3) {
 /** Distinct tags across published posts (for filter pills). */
 export async function getAllTags() {
   const all = await getAllPublished();
-  return [...new Set(all.flatMap((p) => p.tags))].sort();
+  return [...new Set(all.flatMap((p) => p.tags))].filter((t) => t !== SAMPLE_TAG).sort();
 }
 
 export async function getAuthor(slug: string): Promise<Author | null> {
@@ -274,7 +300,7 @@ export async function getAllAuthors(): Promise<Author[]> {
 
 /** Previous (older) and next (newer) published posts around this one. */
 export async function getAdjacentPosts(post: PostSummary) {
-  const all = await getAllPublished();
+  const all = (await getAllPublished()).filter((p) => isTravelPost(p) === isTravelPost(post));
   const i = all.findIndex((p) => p.slug === post.slug);
   return { newer: i > 0 ? all[i - 1] : null, older: i >= 0 && i < all.length - 1 ? all[i + 1] : null };
 }

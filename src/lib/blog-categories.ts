@@ -6,6 +6,8 @@ export const BLOG_CATEGORIES = [
   { slug: "travel", name: "Travel" },
   { slug: "city-life", name: "City Life" },
   { slug: "people", name: "People" },
+  /** Shown under Blogs → Travel Experiences (/blogs/travel-experiences), not in the main list. */
+  { slug: "travel-experiences", name: "Travel Experiences" },
 ] as const;
 
 export function categoryName(slug?: string | null) {

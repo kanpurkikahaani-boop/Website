@@ -33,7 +33,7 @@ export default function MetroLinesPage() {
         eyebrow="Discover & Stay"
         title="Kanpur Metro Lines"
         subtitle="A traveller's guide to the Kanpur Metro: the map, timings, tickets and what to see near every station."
-        crumbs={[{ name: "Discover & Stay", href: "/discover-stay", tKey: "nav.discover" }, { name: "Metro Lines", tKey: "nav.metro" }]}
+        crumbs={[{ name: "Discover & Stay", tKey: "nav.discover" }, { name: "Metro Lines", tKey: "nav.metro" }]}
       />
       <MetroGuide />
       <JsonLd data={ld} />

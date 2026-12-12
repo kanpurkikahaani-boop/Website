@@ -44,10 +44,23 @@ const briefs: Record<string, string> = JSON.parse(readFileSync(path.join(__dirna
 const slug = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const cityName = (c: string) => c.charAt(0).toUpperCase() + c.slice(1);
 
+/**
+ * Slots where the team chose a representative photo (v18) — shown with a "Representative image"
+ * caption. The home "Every Corner" tiles stand for a whole category (Food & Night Life, Shopping…),
+ * not one place; the two named places below have no photo of their own yet.
+ */
+const TEAM_REPRESENTATIVE_OK = /^home\.(corner\.|about$)|^tourism\.place\.arya-nagar-food-lane$|^outdoor\.bithoor-boating$/;
+
 export function collectSlots(): Slot[] {
   const out: Slot[] = [];
   const add = (s: Omit<Slot, "minWidth" | "aspect" | "brief"> & { brief?: string }) =>
-    out.push({ ...s, minWidth: MIN[s.kind], aspect: ASPECT[s.kind], brief: s.brief ?? briefs[s.currentImage] ?? s.adjacentTitle });
+    out.push({
+      ...s,
+      representativeOk: s.representativeOk || TEAM_REPRESENTATIVE_OK.test(s.slotId),
+      minWidth: MIN[s.kind],
+      aspect: ASPECT[s.kind],
+      brief: s.brief ?? briefs[s.currentImage] ?? s.adjacentTitle,
+    });
 
   // ── Home ──
   heroSlides.forEach((h) =>

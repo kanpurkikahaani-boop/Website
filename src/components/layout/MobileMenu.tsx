@@ -125,10 +125,21 @@ export function MobileMenu({ open, onClose, pathname }: { open: boolean; onClose
             aria-current={pathname === "/blogs" ? "page" : undefined}
             className={cn(
               "mt-1 block rounded-xl px-4 py-3 text-base font-semibold",
-              pathname.startsWith("/blogs") ? "bg-primary-soft text-primary" : "text-ink",
+              pathname.startsWith("/blogs") && pathname !== "/blogs/travel-experiences" ? "bg-primary-soft text-primary" : "text-ink",
             )}
           >
             {t(blogsLink.key, undefined, blogsLink.label)}
+          </Link>
+          <Link
+            href="/blogs/travel-experiences"
+            aria-current={pathname === "/blogs/travel-experiences" ? "page" : undefined}
+            data-mobile-travel
+            className={cn(
+              "ms-3 block rounded-lg px-4 py-2.5 text-[15px]",
+              pathname === "/blogs/travel-experiences" ? "bg-primary-soft font-semibold text-primary" : "text-muted hover:text-primary",
+            )}
+          >
+            {t("nav.travelExperiences", undefined, "Travel Experiences")}
           </Link>
           <Link
             href={teamLink.href}

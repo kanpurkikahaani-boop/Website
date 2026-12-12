@@ -34,7 +34,7 @@ import { KANPUR_TRANSPORT, kanpurLinks, tileLinks } from "@/lib/googleQueries";
 import { GoogleLinks } from "@/components/GoogleLinks";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Kanpur – City, Stories & More | Kanpur Ki Kahaani",
+  title: "Kanpur Tourism Guide - Places to Visit, Food & Itineraries",
   description:
     "Kanpur Ki Kahaani tells the stories of Kanpur, India: its history, heritage, food and festivals, plus local news, events, live weather, blogs and nearby trips.",
   path: "/",
@@ -235,6 +235,7 @@ export default async function HomePage() {
                 title={p.title}
                 description={p.excerpt}
                 chips={[formatDate(p.publishedAt.slice(0, 10)), `${p.readingMinutes} min read`]}
+                views={p.views}
                 href={`/blogs/${p.slug}`}
               />
             </FadeUp>

@@ -81,9 +81,24 @@ const credits = [
   "Rules for every photo (update v5): a real photograph — never AI-generated or AI-edited; legally licensed (Public domain, CC0, CC BY, CC BY-SA, Unsplash or Pexels licence; never NC/ND); it shows exactly what its card names; only technical changes (resizing, format conversion, metadata removal).",
   "",
   credited.length
-    ? ["| Image | Subject | Author | Source | Licence | Changes |", "|---|---|---|---|---|---|", ...credited.map(([k, p]) => `| \`${k}\` | ${p.subject}${p.representative ? " *(representative)*" : ""} | ${p.authorUrl ? `[${p.author}](${p.authorUrl})` : p.author} | ${p.sourcePageUrl ? `[${p.source}](${p.sourcePageUrl})` : p.source} | ${p.licenseUrl ? `[${p.license}](${p.licenseUrl})` : p.license} | ${p.changes ?? ""} |`)].join("\n")
+    ? ["| Image | Subject | Author | Source | Licence | Changes |", "|---|---|---|---|---|---|", ...credited.map(([k, p]) => `| \`${k}\` | ${p.subject}${p.representative ? " *(representative)*" : ""} | ${p.authorUrl ? `[${p.author}](${p.authorUrl})` : (p.author ?? (p.source === "team-supplied" ? "Kanpur Ki Kahaani team (supplied)" : ""))} | ${p.sourcePageUrl ? `[${p.source}](${p.sourcePageUrl})` : p.source} | ${p.licenseUrl ? `[${p.license}](${p.licenseUrl})` : p.license} | ${p.changes ?? ""} |`)].join("\n")
     : "_No photos credited yet — every slot shows the illustrated fallback tile. See `reports/missing-images.md` for the full shot list._",
   "",
+  ...(() => {
+    const noted = credited.filter(([, p]) => p.aiCheck?.includes("reviewer note:"));
+    return noted.length
+      ? [
+          "## Review notes on team-supplied photos",
+          "",
+          "The team supplied these photos and asked for them to be used. On review we found the concerns below, which go against the v5 rules above (real photo, shows exactly what the card names, licence known). They are credited as team-supplied, not as the team's own work. Replace them when better photos are available.",
+          "",
+          ...noted.map(([k, p]) => `- \`${k}\` (${p.subject}): ${p.aiCheck!.split("reviewer note: ")[1]}`),
+          "",
+          "Not used: the \"Kamla Club Sports Grounds\" photo — it carries an Unsplash+ watermark (a paid-licence preview) and shows an American football field, not Kamla Club.",
+          "",
+        ]
+      : [];
+  })(),
   "Team portraits (`/images/team/*`) are the team's own photos (© Kanpur Ki Kahaani team, used with permission) and are not listed here.",
   "",
 ].join("\n");

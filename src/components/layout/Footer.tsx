@@ -18,7 +18,7 @@ export function Footer() {
             <T k="footer.description" fallback={site.description} />
           </p>
         </div>
-        <FooterCol title="Home" titleKey="nav.home" links={[{ label: "Home", key: "nav.home", href: "/" }, { label: "How to Reach", key: "footer.reach", href: "/#reach" }, { label: "Blogs", key: "nav.blogs", href: "/blogs" }, { label: "Meet the Team", key: "footer.team", href: "/team" }, { label: "Contact & Feedback", key: "nav.contactFull", href: "/contact" }, { label: "City Playlist", key: "nav.playlist", href: "/playlist", spotify: true }, { label: "Newsletter", key: "footer.newsletter", href: "/#newsletter" }]} />
+        <FooterCol title="Home" titleKey="nav.home" links={[{ label: "Home", key: "nav.home", href: "/" }, { label: "How to Reach", key: "footer.reach", href: "/#reach" }, { label: "Blogs", key: "nav.blogs", href: "/blogs" }, { label: "Travel Experiences", key: "nav.travelExperiences", href: "/blogs/travel-experiences" }, { label: "Meet the Team", key: "footer.team", href: "/team" }, { label: "Contact & Feedback", key: "nav.contactFull", href: "/contact" }, { label: "City Playlist", key: "nav.playlist", href: "/playlist", spotify: true }, { label: "Newsletter", key: "footer.newsletter", href: "/#newsletter" }]} />
         {navGroups.map((g) => (
           <FooterCol key={g.id} title={g.label} titleKey={g.key} links={g.items} />
         ))}

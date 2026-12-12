@@ -444,3 +444,10 @@ Until it is run:
 
 ### 3. Approving reviews
 See **ADMIN_GUIDE.md → 8a. Approving visitor reviews**.
+
+## Update v18 — Travel Experiences, Kio, removed pages
+
+1. **Supabase → SQL Editor:** run `supabase/migrations/0016_travel_experiences.sql`. It adds three published **sample** Travel Experience posts (no schema change). Safe to re-run.
+2. Nothing else to configure: no new environment variables or services. Team access to add Travel Experiences is the existing `/admin` login (see README → "How to upload a post").
+3. Old links keep working: `/updates` → `/events`, `/discover-stay` and `/discover-stay/overview` → `/discover-stay/accommodation` (308 redirects in `next.config.ts`).
+

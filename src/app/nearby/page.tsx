@@ -12,7 +12,6 @@ import { IconBadge } from "@/components/ui/IconBadge";
 import { TagChip } from "@/components/ui/TagChip";
 import { FadeUp } from "@/components/ui/FadeUp";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { CiteThisPage } from "@/components/seo/CiteThisPage";
 import { absoluteUrl } from "@/data/site";
 import { cities } from "@/data/cities";
 import { buildMetadata, touristDestinationJsonLd } from "@/lib/seo";
@@ -137,7 +136,6 @@ export default function NearbyPage() {
         )}
       />
       <div className="container-site max-w-[900px] pb-4">
-        <CiteThisPage url={absoluteUrl("/nearby")} title="Weekend Trips from Kanpur: Lucknow, Agra, Prayagraj, Varanasi & Ayodhya" />
       </div>
       <FaqSection title={faqPageInfo.nearby.title} items={faqs.nearby} />
     </>

@@ -2,6 +2,7 @@ import { FaqSection } from "@/components/faq/FaqSection";
 import { faqPageInfo, faqs } from "@/data/faqs";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { SaveButton } from "@/components/saved/SaveButton";
 import { Search } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
@@ -9,11 +10,13 @@ import { Section } from "@/components/ui/Section";
 import { ImageCard } from "@/components/ui/ImageCard";
 import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
 import { TagChip } from "@/components/ui/TagChip";
+import { ViewsChipText } from "@/components/blog/ViewsChip";
 import { InlineSignup } from "@/components/sections/InlineSignup";
 import { socials } from "@/data/site";
 import { BLOG_CATEGORIES } from "@/lib/blog-categories";
 import { CITY_OPTIONS, cityName } from "@/lib/city-names";
-import { getAllTags, getPublishedPosts, POSTS_PER_PAGE } from "@/lib/posts";
+import { getAllTags, getPublishedPosts, POSTS_PER_PAGE, TRAVEL_CATEGORY } from "@/lib/posts";
+import { BlogSubtabs } from "@/components/blog/BlogSubtabs";
 import { buildMetadata } from "@/lib/seo";
 import { cn, formatDate } from "@/lib/utils";
 
@@ -35,13 +38,15 @@ const str = (v: string | string[] | undefined) => (typeof v === "string" ? v.tri
 
 export default async function BlogsPage({ searchParams }: PageProps<"/blogs">) {
   const sp = await searchParams;
+  // Travel Experiences have their own subtab.
+  if (str(sp.category) === TRAVEL_CATEGORY) redirect("/blogs/travel-experiences");
   const city = CITY_OPTIONS.some((c) => c.slug === str(sp.city)) ? str(sp.city) : "";
   const tag = str(sp.tag).slice(0, 40);
   const category = BLOG_CATEGORIES.some((c) => c.slug === str(sp.category)) ? str(sp.category) : "";
   const author = /^[a-z0-9-]{1,80}$/.test(str(sp.author)) ? str(sp.author) : "";
   const q = str(sp.q).slice(0, 80);
   const page = Math.max(1, Math.floor(Number(sp.page)) || 1);
-  const [{ posts, total }, tags] = await Promise.all([getPublishedPosts({ city, tag, category, author, q, page }), getAllTags()]);
+  const [{ posts, total }, tags] = await Promise.all([getPublishedPosts({ city, tag, category, author, q, page, excludeCategory: category ? undefined : TRAVEL_CATEGORY }), getAllTags()]);
   const pages = Math.max(1, Math.ceil(total / POSTS_PER_PAGE));
   const isFiltered = Boolean(city || tag || q || category || author);
   const featured = !isFiltered && page === 1 ? posts[0] : undefined;
@@ -64,6 +69,7 @@ export default async function BlogsPage({ searchParams }: PageProps<"/blogs">) {
         subtitle="Travel journals and deep-dives from writers who love this city"
         crumbs={[{ name: "Blogs", tKey: "nav.blogs" }]}
       />
+      <BlogSubtabs />
       {/* Empty mount point: the admin's "+ New post" button is added here in the browser, for the admin only. */}
       <div id="admin-slot-blogs" className="container-site empty:hidden" />
       <Section labelledBy="blog-list-title">
@@ -88,6 +94,12 @@ export default async function BlogsPage({ searchParams }: PageProps<"/blogs">) {
               <p className="mt-3">{featured.excerpt}</p>
               <p className="mt-4 text-sm">
                 {formatDate(featured.publishedAt.slice(0, 10))} · {featured.readingMinutes} min read
+                {featured.views != null && (
+                  <>
+                    {" · "}
+                    <ViewsChipText n={featured.views} />
+                  </>
+                )}
               </p>
               <span className="mt-5 text-sm font-semibold text-primary">Read the story →</span>
             </div>
@@ -138,6 +150,7 @@ export default async function BlogsPage({ searchParams }: PageProps<"/blogs">) {
                   title={p.title}
                   description={p.excerpt}
                   chips={[formatDate(p.publishedAt.slice(0, 10)), `${p.readingMinutes} min read`]}
+                  views={p.views}
                   href={`/blogs/${p.slug}`}
                   save={{ type: "blog", id: p.slug, title: p.title, city: p.city ?? "", href: `/blogs/${p.slug}`, image: p.coverUrl ?? undefined }}
                 />

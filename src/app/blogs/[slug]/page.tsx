@@ -6,7 +6,7 @@ import { createPublicClient } from "@/lib/supabase/public";
 import { getPostTranslationLangs } from "@/lib/translate/posts";
 import { absoluteUrl } from "@/data/site";
 import { categoryName } from "@/lib/blog-categories";
-import { getAdjacentPosts, getAllPublished, getPostBySlug, getRedirectSlug, getRelatedPosts } from "@/lib/posts";
+import { getAdjacentPosts, getAllPublished, getPostBySlug, getRedirectSlug, getRelatedPosts, isSamplePost } from "@/lib/posts";
 import { buildMetadata } from "@/lib/seo";
 
 // ISR: prebuilt at deploy, refreshed on publish via revalidatePath, and every 5 minutes at most.
@@ -45,6 +45,8 @@ export async function generateMetadata({ params }: PageProps<"/blogs/[slug]">): 
       section: categoryName(post.category) || undefined,
       tags: post.tags.map(tagLabel),
     },
+    // Placeholder posts show the layout only: keep them out of search results.
+    ...(isSamplePost(post) ? { robots: { index: false, follow: true } } : {}),
   };
 }
 

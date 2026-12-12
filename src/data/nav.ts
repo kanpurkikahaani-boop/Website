@@ -2,7 +2,8 @@
  * Single source of truth for the navbar and footer. Add or rename pages here.
  * Labels are English fallbacks; `key` points at the translation (src/i18n/*.json → nav.*).
  * "Discover & Stay" (formerly "Stay & Live", /accommodation and /campus → redirected) holds
- * Accommodation, Campus Life and the Metro Lines guide.
+ * Accommodation, Campus Life and the Metro Lines guide. Since v18 there is no Overview page:
+ * /discover-stay opens Accommodation (redirect in next.config.ts). Live no longer has Daily Updates.
  */
 export interface NavLink {
   label: string;
@@ -71,12 +72,11 @@ export const navGroups: NavGroup[] = [
     key: "nav.live",
     id: "live",
     eyebrow: "Live",
-    match: ["/events", "/weather", "/news", "/updates"],
+    match: ["/events", "/weather", "/news"],
     items: [
       { label: "Upcoming Events", href: "/events", key: "nav.events" },
       { label: "Weather", href: "/weather", key: "nav.weather" },
       { label: "News", href: "/news", key: "nav.news" },
-      { label: "Daily Updates", href: "/updates", key: "nav.updates" },
     ],
   },
   {
@@ -86,7 +86,6 @@ export const navGroups: NavGroup[] = [
     eyebrow: "Discover & Stay",
     match: ["/discover-stay"],
     items: [
-      { label: "Overview", key: "nav.discoverOverview", href: "/discover-stay" },
       { label: "Accommodation", key: "nav.accommodation", href: "/discover-stay/accommodation" },
       { label: "Campus Life", key: "nav.campus", href: "/discover-stay/campus" },
       { label: "Metro Lines", key: "nav.metro", href: "/discover-stay/metro-lines" },

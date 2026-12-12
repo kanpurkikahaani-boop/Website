@@ -48,9 +48,8 @@ test.describe("distance guide", () => {
     expect(dataset.distribution[0].contentUrl).toMatch(/\/guides\/distances-from-kanpur\.csv$/);
     expect(dataset.license).toBe("https://creativecommons.org/licenses/by/4.0/");
 
-    await expect(page.getByRole("heading", { name: "Cite or link to this page" })).toBeVisible();
-    await expect(page.getByLabel("Link (HTML)")).toHaveValue(/^<a href="https?:\/\/[^"]+\/guides\/distances-from-kanpur">Distances from Kanpur/);
-    await expect(page.getByLabel("Citation")).toHaveValue(/Kanpur Ki Kahaani \(2026\)\. Distances from Kanpur.*\(accessed \d{1,2} \w+ \d{4}\)/);
+    // v18: the "Cite or link to this page" box was removed site-wide
+    await expect(page.getByRole("heading", { name: "Cite or link to this page" })).toHaveCount(0);
   });
 
   test("mobile: no sideways page scroll (the table scrolls inside its box)", async ({ browser }) => {
@@ -63,13 +62,13 @@ test.describe("distance guide", () => {
     await ctx.close();
   });
 
-  test("Nearby links to the guide; guides and stories offer a cite box", async ({ page }) => {
+  test("Nearby links to the guide; no cite box anywhere (removed in v18)", async ({ page }) => {
     await page.goto("/nearby");
     await expect(page.getByRole("link", { name: "Distances from Kanpur" }).first()).toHaveAttribute("href", "/guides/distances-from-kanpur");
     for (const path of ["/nearby", "/celebrations", "/culture-history", "/blogs/navaratri-in-kanpur"]) {
       await page.goto(path);
-      await expect(page.getByRole("heading", { name: "Cite or link to this page" }), path).toBeVisible();
-      await expect(page.getByLabel("Link (HTML)"), path).toHaveValue(new RegExp(`href="https?://[^"]+${path.replace(/\//g, "\\/")}"`));
+      await expect(page.getByRole("heading", { name: "Cite or link to this page" }), path).toHaveCount(0);
+      await expect(page.getByText("quote it with a link back"), path).toHaveCount(0);
     }
   });
 });

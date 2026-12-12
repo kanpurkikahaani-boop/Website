@@ -20,7 +20,7 @@ export function AdminIsland() {
   const path = usePathname();
   const [me, setMe] = useState<Me | null>(null);
   const [slot, setSlot] = useState<HTMLElement | null>(null);
-  const slug = path.startsWith("/blogs/") && !path.startsWith("/blogs/author/") ? path.slice(7).split("/")[0] : null;
+  const slug = path.startsWith("/blogs/") && !path.startsWith("/blogs/author/") && path !== "/blogs/travel-experiences" ? path.slice(7).split("/")[0] : null;
   const skip = path.startsWith("/admin") || path.startsWith("/preview");
 
   useEffect(() => {
@@ -59,11 +59,15 @@ export function AdminIsland() {
           ✎ Edit this post
         </Link>
       )}
-      {path === "/blogs" &&
+      {(path === "/blogs" || path === "/blogs/travel-experiences") &&
         slot &&
         createPortal(
           <div className="flex justify-end pt-6">
-            <Link href="/admin/blogs/new" className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-hover">+ New post</Link>
+            {path === "/blogs" ? (
+              <Link href="/admin/blogs/new" className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-hover">+ New post</Link>
+            ) : (
+              <Link href="/admin/blogs/new?category=travel-experiences" className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-hover">+ New travel experience</Link>
+            )}
           </div>,
           slot,
         )}

@@ -53,14 +53,20 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // v18: Discover & Stay has no Overview page any more; it opens on its first subtab.
+      { source: "/discover-stay", destination: "/discover-stay/accommodation", permanent: true },
+      { source: "/discover-stay/overview", destination: "/discover-stay/accommodation", permanent: true },
+      // v18: the Daily Updates page (Live tab) was removed; old links land on Upcoming Events.
+      { source: "/updates", destination: "/events", permanent: true },
+      { source: "/updates/rss.xml", destination: "/rss.xml", permanent: true },
       { source: "/blog", destination: "/blogs", permanent: true },
       { source: "/blog/rss.xml", destination: "/blogs/rss.xml", permanent: true },
       { source: "/blog/:slug*", destination: "/blogs", permanent: true },
       // "Stay & Live" was renamed "Discover & Stay" (v12): old URLs keep working.
       { source: "/accommodation", destination: "/discover-stay/accommodation", permanent: true },
       { source: "/campus", destination: "/discover-stay/campus", permanent: true },
-      { source: "/stay-and-live", destination: "/discover-stay", permanent: true },
-      { source: "/stay-live", destination: "/discover-stay", permanent: true },
+      { source: "/stay-and-live", destination: "/discover-stay/accommodation", permanent: true },
+      { source: "/stay-live", destination: "/discover-stay/accommodation", permanent: true },
       { source: "/metro", destination: "/discover-stay/metro-lines", permanent: true },
       // Old production domain → canonical custom domain (308, path and query preserved).
       // /api/* is excluded so Vercel Cron, which may call the deployment domain, keeps working.

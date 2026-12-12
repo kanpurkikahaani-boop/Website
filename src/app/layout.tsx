@@ -59,7 +59,7 @@ const nastaliq = Noto_Nastaliq_Urdu({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `Kanpur – City, Stories & More | ${site.name}`,
+    default: "Kanpur Tourism Guide - Places to Visit, Food & Itineraries",
     template: `%s | ${site.name}`,
   },
   description: site.description,

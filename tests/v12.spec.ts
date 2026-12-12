@@ -296,7 +296,7 @@ test.describe("Part B — languages", () => {
 
 test.describe("Part C — Discover & Stay, Metro Lines", () => {
   test("old URLs redirect permanently", async ({ request }) => {
-    for (const [from, to] of [["/accommodation", "/discover-stay/accommodation"], ["/campus", "/discover-stay/campus"], ["/stay-and-live", "/discover-stay"], ["/metro", "/discover-stay/metro-lines"]]) {
+    for (const [from, to] of [["/accommodation", "/discover-stay/accommodation"], ["/campus", "/discover-stay/campus"], ["/stay-and-live", "/discover-stay/accommodation"], ["/discover-stay", "/discover-stay/accommodation"], ["/discover-stay/overview", "/discover-stay/accommodation"], ["/updates", "/events"], ["/metro", "/discover-stay/metro-lines"]]) {
       const r = await request.get(from, { maxRedirects: 0 });
       expect(r.status(), from).toBe(308);
       expect(r.headers()["location"]).toBe(to);

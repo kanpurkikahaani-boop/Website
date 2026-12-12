@@ -25,7 +25,7 @@ export default function AccommodationPage() {
         eyebrow="Discover & Stay"
         title="Accommodation"
         subtitle="Search stays across six cities by dates, budget and type, then compare prices on Booking.com, MakeMyTrip and Airbnb."
-        crumbs={[{ name: "Discover & Stay", href: "/discover-stay", tKey: "nav.discover" }, { name: "Accommodation", tKey: "nav.accommodation" }]}
+        crumbs={[{ name: "Discover & Stay", tKey: "nav.discover" }, { name: "Accommodation", tKey: "nav.accommodation" }]}
       />
       <Section labelledBy="stays-title" className="!pt-8">
         <h2 id="stays-title" className="sr-only">

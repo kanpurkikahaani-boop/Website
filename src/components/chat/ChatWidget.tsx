@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, MessageCircle, Minus, Send, X } from "lucide-react";
+import { ArrowUpRight, Minus, Send, X } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { LogoMark } from "@/components/layout/Logo";
+import { KioMascot } from "./KioMascot";
 import { useI18n } from "@/i18n/LanguageProvider";
 import { loadContent, tx, useContentVersion } from "@/i18n/content";
 import { withLang } from "@/i18n/url";
@@ -194,13 +194,12 @@ export function ChatWidget() {
           className="chat-pop fixed inset-x-0 bottom-0 top-[108px] z-[65] flex flex-col overflow-hidden border-t border-border bg-bg shadow-[0_24px_60px_-20px_rgba(40,20,10,0.55)] sm:inset-x-auto sm:bottom-24 sm:end-5 sm:top-auto sm:h-[min(600px,calc(100vh-150px))] sm:w-[380px] sm:rounded-3xl sm:border"
         >
           <header className="flex items-center gap-3 bg-dark px-4 py-3 text-cream">
-            <span className="relative">
-              <LogoMark size={36} />
+            <span className="kio-avatar relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cream">
+              <KioMascot size={34} variant="head" title={t("chat.mascotAlt")} />
               <span aria-hidden className="absolute -bottom-0.5 -end-0.5 h-3 w-3 rounded-full border-2 border-dark bg-[#3bb36b]" />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="font-display text-[17px] font-bold leading-tight text-white">{t("chat.title")}</p>
-              <p className="text-[12px] text-cream/75">{t("chat.subtitle")}</p>
+              <p className="font-display text-[17px] font-bold leading-tight text-white" data-chat-title>{t("chat.title")}</p>
             </div>
             <button type="button" onClick={() => setOpen(false)} aria-label={t("chat.minimise")} className="inline-flex h-10 w-10 items-center justify-center rounded-full hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent" data-chat-minimise>
               <Minus size={18} aria-hidden />
@@ -213,6 +212,12 @@ export function ChatWidget() {
           <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto px-3 py-4" aria-live="polite" data-chat-log>
             {messages.map((m) => (
               <div key={m.id} className={cn("flex flex-col", m.from === "user" ? "items-end" : "items-start")} data-chat-msg={m.from}>
+                <div className={cn("flex max-w-full items-end gap-1.5", m.from === "user" && "justify-end")}>
+                {m.from === "bot" && (
+                  <span className="mb-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border bg-cream" data-kio-avatar>
+                    <KioMascot size={24} variant="head" />
+                  </span>
+                )}
                 <div className={cn("max-w-[85%] rounded-2xl px-3.5 py-2.5 text-[14.5px] leading-snug", m.from === "user" ? "rounded-ee-md bg-primary text-white" : "rounded-es-md border border-border bg-surface text-ink")}>
                   {m.from === "bot" ? <span data-no-translate>{L(m.text, m.translate)}</span> : <span data-no-translate>{m.text as string}</span>}
                   {m.link && (
@@ -229,9 +234,10 @@ export function ChatWidget() {
                     </div>
                   )}
                 </div>
-                <span className="mt-0.5 px-1 text-[10.5px] text-muted">{time(m.at)}</span>
+                </div>
+                <span className={cn("mt-0.5 px-1 text-[10.5px] text-muted", m.from === "bot" && "ms-8")}>{time(m.at)}</span>
                 {m.chips && m.chips.length > 0 && m.id === messages[messages.length - 1]?.id && (
-                  <div className="mt-1.5 flex flex-wrap gap-1.5" data-chat-chips>
+                  <div className="mt-1.5 ms-8 flex flex-wrap gap-1.5" data-chat-chips>
                     {m.chips.map((c) => (
                       <button key={c.query} type="button" onClick={() => send(c.query)} data-no-translate className="min-h-9 rounded-full border border-primary/40 bg-surface px-3 text-[13px] font-medium text-primary transition hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral">
                         {L(c.label)}
@@ -286,12 +292,12 @@ export function ChatWidget() {
         aria-label={open ? t("chat.minimise") : t("chat.open")}
         data-chat-button
         className={cn(
-          "fixed bottom-5 end-4 z-[66] inline-flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-[0_12px_30px_-8px_rgba(142,43,30,0.7)] transition hover:scale-105 hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-coral/60 sm:end-5",
-          open && "max-sm:hidden",
+          "kio-launcher fixed bottom-5 end-4 z-[66] inline-flex h-16 w-16 items-center justify-center rounded-full border-2 border-primary shadow-[0_12px_30px_-8px_rgba(142,43,30,0.7)] transition hover:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-coral/60 sm:end-5",
+          open ? "bg-primary text-white hover:bg-primary-hover max-sm:hidden" : "bg-cream",
         )}
       >
-        {open ? <X size={24} aria-hidden /> : <MessageCircle size={26} aria-hidden />}
-        {!open && messages.length > 0 && <span aria-hidden className="absolute end-1 top-1 h-3 w-3 rounded-full border-2 border-primary bg-accent" />}
+        {open ? <X size={24} aria-hidden /> : <KioMascot size={50} />}
+        {!open && messages.length > 0 && <span aria-hidden className="absolute end-0.5 top-0.5 h-3.5 w-3.5 rounded-full border-2 border-cream bg-primary" />}
       </button>
     </div>
   );

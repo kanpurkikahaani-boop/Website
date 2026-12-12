@@ -170,6 +170,33 @@ src/lib/                  itinerary.ts (planner engine), weather.ts (Open-Meteo 
 
 ---
 
+## How to upload a post (Blogs and Travel Experiences)
+
+Team members add, edit and delete posts in the browser — no code, no GitHub. The same editor is used for normal stories (Blogs → Stories) and for **Travel Experiences** (Blogs → Travel Experiences).
+
+**One-time: get a team login** (done once per person by whoever runs Supabase)
+1. Supabase → **Authentication → Users → Add user**: enter the team member's email and a strong password (or send an invite). The email must be **verified**.
+2. Supabase → **SQL Editor**: `insert into public.admins (email) values ('their-email@example.com');`
+3. Nothing else: there are no passwords in the code or in `.env`. Sign-in is Supabase Auth; only verified emails listed in `admins` can write (enforced by Row Level Security, with rate-limited sign-in). To remove someone: `delete from public.admins where email = '…';`
+
+**Add a Travel Experience**
+1. Go to `/admin` and sign in (2-step verification if you've turned it on).
+2. Either open `/blogs/travel-experiences` while signed in and click **+ New travel experience**, or in the dashboard click **Blogs → + New post** and set **Category** to **Travel Experiences**.
+3. Write the title, a one-line **excerpt** (shown on the card), and the story. Paste from Word/Google Docs or use **Import .docx**.
+4. **Cover image** (settings panel): upload a JPG/PNG/WebP (ideally 1600 px wide or more), click the most important part of the photo (focal point) and write the **alt text** — a short description of what's in the photo. Use the toolbar's image button to add photos inside the story.
+5. Pick the **Author** (or **Add author** if you're not listed yet), the **City**, and a few **tags**.
+6. Click **Preview ↗**, then **Publish** (or set a future date to **Schedule** it). The card appears on Blogs → Travel Experiences within a minute, with the author, date, cover, excerpt and view count.
+
+**Edit or delete**
+- Open the post on the site while signed in and click **✎ Edit this post**, or find it in `/admin → Blogs`.
+- **Delete** (you type the title to confirm) moves it to **Blogs → Trash**; **Restore** brings it back within 30 days (ADMIN_GUIDE.md §7).
+
+**The three sample posts** (titles starting "[Sample]", badge "Sample post") are placeholders from migration `0016_travel_experiences.sql`. They're kept out of the RSS feed, the sitemap and search engines. Delete them in `/admin → Blogs` once your real posts are up.
+
+Full walkthrough with screenshots: [ADMIN_GUIDE.md](ADMIN_GUIDE.md).
+
+---
+
 ## 7. Defaults and decisions
 
 These are the choices I made without asking.
@@ -192,3 +219,14 @@ These are the choices I made without asking.
 - **Booking links** go to a Booking.com search for the stay's area with UTM tags and `rel="sponsored noopener"`. Sample hotels emit no structured data.
 - **Privacy page.** A short `/privacy` page was added for the footer link.
 - **No Relocating Guide.** There is no route, nav or footer entry for one, per the brief.
+
+## Update v18 — Kio, Travel Experiences, view counts, new photos
+
+- **Site title** is now "Kanpur Tourism Guide - Places to Visit, Food & Itineraries" (also og:title / twitter:title; translated in `src/i18n/overrides/*.json`).
+- **Chatbot is "Kio"**, with a Sarus crane mascot (`src/components/chat/KioMascot.tsx`, inline SVG, no image request) on the launcher, the chat header and Kio's messages. The "Usually replies instantly" line is gone.
+- **Blogs → Travel Experiences** (`/blogs/travel-experiences`): posts with category `travel-experiences`. See "How to upload a post" above. The main Blogs list ("Stories") leaves them out.
+- **View counts** (eye icon + "N views") on every blog card and post, from the real counter (`post_view_counts`, migration 0010) — no made-up numbers.
+- **Removed**: the "Cite or link to this page" box; Live → Daily Updates (`/updates` → `/events`); Discover & Stay → Overview (`/discover-stay` → Accommodation). Old URLs redirect (308). Daily Updates can still be written in `/admin` and go out in the email digest only.
+- **New photos** from the team: WebP, resized, listed in `scripts/images/apply-team-photos.ts` and `IMAGE_CREDITS.md` (with review notes).
+- Speed: `reports/perf/speed-v18.md`.
+

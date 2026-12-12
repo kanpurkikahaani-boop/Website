@@ -25,6 +25,10 @@ interface Entry {
   objectPosition?: string;
   /** Shows the dish/area rather than the exact named business. */
   representative?: boolean;
+  /** Reviewer's note on the photo (e.g. "looks AI-generated"), appended to aiCheck. */
+  note?: string;
+  /** Converted to WebP + resized by us before adding (v18). */
+  converted?: boolean;
 }
 
 export const TEAM_PHOTOS: Entry[] = [
@@ -71,6 +75,26 @@ export const TEAM_PHOTOS: Entry[] = [
   { file: "kachori-subzi-and-jalebi.jpg", original: "kachori subzi and jalebi.jfif", alt: "Kachori-Sabzi & Jalebi, Kanpur", subject: "Kachori, sabzi and jalebi", keys: ["/images/kanpur/kachori-sabzi.jpg"], representative: true },
   // ── Blogs (default cover for posts without their own) ──
   { file: "blog.avif", original: "Blog.jpg", alt: "Notebook, coffee and laptop — Kanpur Ki Kahaani blog", subject: "Writing desk", keys: ["/images/kanpur/blog-cover.jpg"] },
+  // ── v18 (Dec 2026): second batch from the team, converted to WebP (q78) and resized to the slot
+  //    size before adding. Concerns found on review are recorded in `note` and IMAGE_CREDITS.md;
+  //    the team asked for them to be used anyway. Kamla Club photo NOT used (Unsplash+ watermark).
+  { file: "block-print-fabrics.webp", original: "(pasted image 9)", alt: "Hand block-printed cotton fabrics in red, indigo and ochre — a nod to Kanpur's textile past", subject: "Block-printed fabrics", keys: ["/images/kanpur/about-kanpur.jpg"], representative: true, converted: true, note: "Generic textile photo, not taken in Kanpur" },
+  { file: "ram-ki-paidi-ayodhya.webp", original: "Tourism and Itinery Planner", alt: "Ram ki Paidi ghats on the Saryu in Ayodhya, lit up in the evening", subject: "Ram ki Paidi, Ayodhya", keys: ["/images/kanpur/explore-tourism.jpg", "/images/ayodhya/ram-ki-paidi.jpg"], converted: true, note: "Shows Ayodhya, used for the Tourism & Itinerary Planner card as the team named it" },
+  { file: "antique-map-compass.webp", original: "(pasted image 5)", alt: "An old map and a brass compass — Culture & History", subject: "Antique map and compass", keys: ["/images/kanpur/explore-culture.jpg"], representative: true, converted: true },
+  { file: "sky-lanterns-celebrations.webp", original: "(pasted image 4)", alt: "Paper sky lanterns rising into the night sky during a festival", subject: "Sky lanterns at night", keys: ["/images/kanpur/explore-celebrations.jpg"], representative: true, converted: true, note: "Appears to show the Yi Peng lantern festival in Thailand, not Kanpur" },
+  { file: "food-night-life-dining.webp", original: "Food & Night Life", alt: "A softly lit restaurant dining room set for dinner", subject: "Restaurant dining room at night", keys: ["/images/kanpur/explore-food.jpg"], representative: true, converted: true },
+  { file: "jhumka-stall.webp", original: "(pasted image 12)", alt: "Rows of jhumka earrings hanging at a market stall", subject: "Jhumka earring stall", keys: ["/images/kanpur/explore-shopping.jpg"], representative: true, converted: true },
+  { file: "street-cricket.webp", original: "(pasted image 10)", alt: "Children playing cricket in a street", subject: "Street cricket", keys: ["/images/kanpur/explore-outdoor.jpg"], representative: true, converted: true },
+  { file: "kanpur-sangrahalaya.webp", original: "(pasted image 8)", alt: "Kanpur Sangrahalaya, the cream domed museum building with its clock tower", subject: "Kanpur Sangrahalaya (museum)", keys: ["/images/kanpur/kanpur-sangrahalaya.jpg"], converted: true },
+  { file: "arya-nagar-food-lane-thali.webp", original: "Arya Nagar Food Lane", alt: "A tray of naan, curries and sides — food from the Arya Nagar lanes", subject: "Thali with naan and curries", keys: ["/images/kanpur/arya-nagar-food-lane.jpg"], representative: true, converted: true },
+  { file: "diwali-diyas.webp", original: "(pasted image 6)", alt: "Rows of lit clay diyas for Diwali", subject: "Diwali diyas", keys: ["/images/kanpur/diwali.jpg"], representative: true, converted: true, note: "Looks AI-generated (smooth, repeated flame shapes)" },
+  { file: "green-park-stadium.webp", original: "(pasted image 7)", alt: "Green Park Stadium, Kanpur — the cricket ground and stands", subject: "Green Park Stadium", keys: ["/images/kanpur/green-park-stadium.jpg"], converted: true },
+  { file: "bithoor-riverfront.webp", original: "(pasted image 3)", alt: "Brick ghats on the Ganga at sunset — Bithoor riverfront", subject: "Riverside ghats at sunset", keys: ["/images/kanpur/bithoor-boating.jpg"], representative: true, converted: true, note: "Looks AI-generated (melted brickwork, impossible reflections)" },
+  { file: "taj-mahal-agra.webp", original: "(pasted image 1)", alt: "The Taj Mahal, Agra, seen across its gardens", subject: "Taj Mahal", keys: ["/images/agra/taj-mahal.jpg"], converted: true },
+  { file: "ram-mandir-ayodhya.webp", original: "(pasted image 2)", alt: "Shri Ram Janmabhoomi Mandir, Ayodhya", subject: "Ram Mandir, Ayodhya", keys: ["/images/ayodhya/ram-janmabhoomi-mandir.jpg"], converted: true, note: "Looks like a news/press photo (dignitaries in frame); rights not confirmed" },
+  { file: "bara-imambara-lucknow.webp", original: "Lucknow", alt: "Bara Imambara, Lucknow", subject: "Bara Imambara", keys: ["/images/lucknow/bara-imambara.jpg"], converted: true },
+  { file: "varanasi-riverside-palace.webp", original: "(pasted image 11)", alt: "A riverside palace and boats on the Ganga at Varanasi", subject: "Varanasi riverfront", keys: ["/images/varanasi/about.jpg"], converted: true },
+  { file: "prayagraj-ghat-sunrise.webp", original: "(pasted image 13)", alt: "A sadhu walking along a ghat at sunrise in Prayagraj", subject: "Ghat at sunrise, Prayagraj", keys: ["/images/prayagraj/about.jpg"], converted: true },
 ];
 
 /** In the folder but no slide or card has a matching title. */
@@ -97,8 +121,8 @@ async function main() {
         representative: !!e.representative,
         source: "team-supplied",
         license: TEAM_SUPPLIED,
-        changes: e.original.endsWith(".jfif") ? "Renamed (.jfif → .jpg); otherwise unchanged" : e.original === "durga puja.avif" ? "Converted AVIF → JPEG (the AVIF could not be decoded by the image optimiser); no other changes" : "Renamed; otherwise unchanged",
-        aiCheck: `Supplied by the team as "${e.original}"`,
+        changes: e.converted ? "Converted to WebP (q78) and resized to fit the slot; no cropping or edits; metadata removed" : e.original.endsWith(".jfif") ? "Renamed (.jfif → .jpg); otherwise unchanged" : e.original === "durga puja.avif" ? "Converted AVIF → JPEG (the AVIF could not be decoded by the image optimiser); no other changes" : "Renamed; otherwise unchanged",
+        aiCheck: `Supplied by the team as "${e.original}"${e.note ? ` — reviewer note: ${e.note}` : ""}`,
         credit: true,
       };
     }

@@ -21,13 +21,13 @@ export const heroSlides: Slide[] = [
 ];
 
 export const sectionImages = {
-  aboutKanpur: { image: "/images/kanpur/about-kanpur.jpg" as ImagePath, alt: "Kanpur's riverfront and city skyline along the Ganga", label: "The Manchester of the East" },
-  exploreTourism: { image: "/images/kanpur/explore-tourism.jpg" as ImagePath, alt: "Visitors at the Bithoor ghats near Kanpur", label: "Tourism & Itinerary Planner" },
-  exploreCulture: { image: "/images/kanpur/explore-culture.jpg" as ImagePath, alt: "Lal Imli mill clock tower, Kanpur", label: "Culture & History" },
-  exploreCelebrations: { image: "/images/kanpur/explore-celebrations.jpg" as ImagePath, alt: "Colour-filled streets during Ganga Mela in Kanpur", label: "Celebrations" },
-  exploreFood: { image: "/images/kanpur/explore-food.jpg" as ImagePath, alt: "Plate of chaat in Kanpur", label: "Food & Night Life" },
-  exploreShopping: { image: "/images/kanpur/explore-shopping.jpg" as ImagePath, alt: "Bangle stalls at Gumti No. 5, Kanpur", label: "Shopping Streets" },
-  exploreOutdoor: { image: "/images/kanpur/explore-outdoor.jpg" as ImagePath, alt: "Green Park Stadium, Kanpur", label: "Outdoor & Sports" },
+  aboutKanpur: { image: "/images/kanpur/about-kanpur.jpg" as ImagePath, alt: "Hand block-printed cotton fabrics — a nod to Kanpur's textile past", label: "The Manchester of the East" },
+  exploreTourism: { image: "/images/kanpur/explore-tourism.jpg" as ImagePath, alt: "Ram ki Paidi ghats on the Saryu in Ayodhya, lit up in the evening", label: "Tourism & Itinerary Planner" },
+  exploreCulture: { image: "/images/kanpur/explore-culture.jpg" as ImagePath, alt: "An old map and a brass compass — Culture & History", label: "Culture & History" },
+  exploreCelebrations: { image: "/images/kanpur/explore-celebrations.jpg" as ImagePath, alt: "Paper sky lanterns rising into the night sky during a festival", label: "Celebrations" },
+  exploreFood: { image: "/images/kanpur/explore-food.jpg" as ImagePath, alt: "A softly lit restaurant dining room set for dinner", label: "Food & Night Life" },
+  exploreShopping: { image: "/images/kanpur/explore-shopping.jpg" as ImagePath, alt: "Rows of jhumka earrings hanging at a market stall", label: "Shopping Streets" },
+  exploreOutdoor: { image: "/images/kanpur/explore-outdoor.jpg" as ImagePath, alt: "Children playing cricket in a street", label: "Outdoor & Sports" },
 };
 
 import photoData from "./photos.json";

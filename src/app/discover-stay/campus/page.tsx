@@ -32,7 +32,7 @@ export default function CampusPage() {
         eyebrow="Discover & Stay"
         title="Campus Life"
         subtitle="Kanpur teaches as well as it trades — home to IIT Kanpur and a constellation of colleges that keep the city young."
-        crumbs={[{ name: "Discover & Stay", href: "/discover-stay", tKey: "nav.discover" }, { name: "Campus Life", tKey: "nav.campus" }]}
+        crumbs={[{ name: "Discover & Stay", tKey: "nav.discover" }, { name: "Campus Life", tKey: "nav.campus" }]}
       />
       <Section labelledBy="inst-title">
         <SectionHeader id="inst-title" eyebrow="Institutions" title="Colleges & Universities" intro="From a world-class IIT to colleges older than the mills." />

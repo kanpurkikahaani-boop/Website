@@ -127,8 +127,9 @@ export async function digestItems(db: SupabaseClient, now = new Date()) {
   return (data ?? []) as UpdateItem[];
 }
 
+/** Where an update in the digest links to: its own link, if it has one (the Daily Updates page was removed in v18). */
 export function updateHref(u: UpdateItem) {
-  return u.link || `/updates#update-${u.id}`;
+  return u.link || null;
 }
 
 export function digestEmail(items: UpdateItem[], date: string, email: string, test = false) {
@@ -136,9 +137,10 @@ export function digestEmail(items: UpdateItem[], date: string, email: string, te
   const nice = new Date(`${date}T12:00:00+05:30`).toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" });
   const rows = items
     .map((u) => {
-      const href = utm(updateHref(u), campaign, u.id.slice(0, 8));
+      const target = updateHref(u);
+      const href = target ? utm(target, campaign, u.id.slice(0, 8)) : null;
       const tag = [CATEGORY[u.category] ?? u.category, u.city ? CITY[u.city] : null].filter(Boolean).join(" · ");
-      return `<tr><td style="padding:14px 0;border-bottom:1px solid #efe4da"><p style="margin:0 0 4px;font-size:11px;font-weight:bold;letter-spacing:.12em;text-transform:uppercase;color:#855a14">${esc(tag)}</p><a href="${esc(href)}" style="font-family:Georgia,serif;font-size:18px;font-weight:bold;color:#2a1e1a;text-decoration:none">${esc(u.title)}</a><p style="margin:4px 0 6px">${esc(u.summary)}</p><a href="${esc(href)}" style="color:#8e2b1e;font-weight:bold;font-size:14px">Read more →</a></td></tr>`;
+      return `<tr><td style="padding:14px 0;border-bottom:1px solid #efe4da"><p style="margin:0 0 4px;font-size:11px;font-weight:bold;letter-spacing:.12em;text-transform:uppercase;color:#855a14">${esc(tag)}</p>${href ? `<a href="${esc(href)}" style="font-family:Georgia,serif;font-size:18px;font-weight:bold;color:#2a1e1a;text-decoration:none">${esc(u.title)}</a>` : `<span style="font-family:Georgia,serif;font-size:18px;font-weight:bold;color:#2a1e1a">${esc(u.title)}</span>`}<p style="margin:4px 0 6px">${esc(u.summary)}</p>${href ? `<a href="${esc(href)}" style="color:#8e2b1e;font-weight:bold;font-size:14px">Read more →</a>` : ""}</td></tr>`;
     })
     .join("");
   return {
@@ -148,7 +150,7 @@ export function digestEmail(items: UpdateItem[], date: string, email: string, te
       campaign,
       preheader: items.map((u) => u.title).join(" · ").slice(0, 140),
       heading: `Your daily update · ${nice}`,
-      body: `<table role="presentation" width="100%" cellspacing="0" cellpadding="0">${rows}</table>` + button("See all updates", utm("/updates", campaign, "all")),
+      body: `<table role="presentation" width="100%" cellspacing="0" cellpadding="0">${rows}</table>` + button("See upcoming events", utm("/events", campaign, "all")),
       unsubscribeUrl: unsubscribeUrl(email),
       note: "You're receiving this because you subscribed to daily updates on kanpurkikahaani.site.",
     }),

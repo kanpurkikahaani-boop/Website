@@ -20,14 +20,15 @@ test.describe("Team tab", () => {
     });
   }
 
-  test("mobile menu: Blogs → Team → City Playlist", async ({ page }) => {
+  test("mobile menu: Blogs → Travel Experiences → Team → City Playlist", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 800 });
     await page.goto("/");
     await page.getByRole("button", { name: /menu/i }).first().click();
     const rows = await page.locator('[role="dialog"] nav a').evaluateAll((as) => as.map((a) => a.textContent?.trim()));
     const b = rows.indexOf("Blogs");
-    expect(rows[b + 1]).toBe("Team");
-    expect(rows.slice(b + 2, b + 4).join(" ")).toContain("City Playlist"); // Contact may sit between
+    expect(rows[b + 1]).toBe("Travel Experiences"); // Blogs subtab (v18)
+    expect(rows[b + 2]).toBe("Team");
+    expect(rows.slice(b + 3, b + 5).join(" ")).toContain("City Playlist"); // Contact may sit between
   });
 
   test("every member shows the right photo, name, role and alt text", async ({ page }) => {
