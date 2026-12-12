@@ -7,6 +7,8 @@ import { displayStatus } from "@/lib/admin/post-status";
 import { supabaseServiceKey } from "@/lib/supabase/config";
 import { createSessionClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
+import { TRAVEL_CATEGORY } from "@/lib/posts";
+import { indexedPhoto } from "@/lib/photo-index";
 
 export const metadata = { title: "Blogs" };
 
@@ -28,13 +30,17 @@ export default async function AdminBlogsPage({ searchParams }: PageProps<"/admin
   const statusFilter = (["draft", "scheduled", "published"] as const).find((s) => s === sp.status) ?? "all";
   const sort = (Object.keys(SORTS) as (keyof typeof SORTS)[]).find((s) => s === sp.sort) ?? "updated";
   const trash = sp.view === "trash";
+  // Blogs → Stories vs Blogs → Travel Experiences (category "travel-experiences").
+  const section = sp.section === "travel" ? "travel" : sp.section === "stories" ? "stories" : "all";
   const notice = sp.notice === "password" ? "Your new password is saved." : null;
 
   const db = await createSessionClient();
   let query = db!
     .from("posts")
-    .select("id, slug, title, status, published_at, updated_at, deleted_at, cover_url, author, authors(name), content_html, plan_visit, glossary, further_reading, link_report");
+    .select("id, slug, title, category, status, published_at, updated_at, deleted_at, cover_url, author, authors(name), content_html, plan_visit, glossary, further_reading, link_report");
   query = trash ? query.not("deleted_at", "is", null) : query.is("deleted_at", null);
+  if (section === "travel") query = query.eq("category", TRAVEL_CATEGORY);
+  if (section === "stories") query = query.or(`category.is.null,category.neq.${TRAVEL_CATEGORY}`);
   if (q) query = query.ilike("title", `%${q.replace(/[%_,()]/g, " ")}%`);
   query =
     sort === "title"
@@ -64,7 +70,7 @@ export default async function AdminBlogsPage({ searchParams }: PageProps<"/admin
 
   const qs = (patch: Record<string, string | undefined>) => {
     const u = new URLSearchParams();
-    const merged = { q: q || undefined, status: statusFilter === "all" ? undefined : statusFilter, sort: sort === "updated" ? undefined : sort, view: trash ? "trash" : undefined, ...patch };
+    const merged = { section: section === "all" ? undefined : section, q: q || undefined, status: statusFilter === "all" ? undefined : statusFilter, sort: sort === "updated" ? undefined : sort, view: trash ? "trash" : undefined, ...patch };
     Object.entries(merged).forEach(([k, v]) => v && u.set(k, v));
     const s = u.toString();
     return `/admin/blogs${s ? `?${s}` : ""}`;
@@ -75,16 +81,26 @@ export default async function AdminBlogsPage({ searchParams }: PageProps<"/admin
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="eyebrow">Admin</p>
-          <h1 className="mt-1 text-[32px] font-bold text-primary">{trash ? "Trash" : "Blogs"}</h1>
+          <h1 className="mt-1 text-[32px] font-bold text-primary">{trash ? "Trash" : section === "travel" ? "Travel Experiences" : "Blogs"}</h1>
+          {section === "travel" && !trash && (
+            <p className="mt-1 max-w-xl text-sm">
+              Posts shown on Blogs → Travel Experiences (<a href="/blogs/travel-experiences" target="_blank" rel="noopener" className="text-primary underline">view page ↗</a>). Click a title to edit it, or <strong>New travel experience</strong> to add one.
+            </p>
+          )}
           {trash && <p className="mt-1 text-sm">Posts here are hidden from the site and deleted for good after 30 days.</p>}
         </div>
         <div className="flex flex-wrap gap-2">
           <Link href={trash ? "/admin/blogs" : "/admin/blogs?view=trash"} className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2.5 text-sm font-semibold text-ink hover:border-primary hover:text-primary">
             {trash ? "← All posts" : <><Trash2 size={15} aria-hidden /> Trash ({trashCount ?? 0})</>}
           </Link>
-          <Link href="/admin/blogs/new" className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-hover">
-            <Plus size={16} aria-hidden /> New post
+          <Link href="/admin/blogs/new?category=travel-experiences" data-new-travel className={cn("inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold", section === "travel" ? "bg-primary text-white hover:bg-primary-hover" : "border border-primary text-primary hover:bg-primary-soft")}>
+            <Plus size={16} aria-hidden /> New travel experience
           </Link>
+          {section !== "travel" && (
+            <Link href="/admin/blogs/new" className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-hover">
+              <Plus size={16} aria-hidden /> New post
+            </Link>
+          )}
         </div>
       </div>
       {notice && <p role="status" className="mt-4 rounded-xl bg-[#e3f1e6] px-4 py-3 text-sm text-[#21603a]">{notice}</p>}
@@ -92,6 +108,14 @@ export default async function AdminBlogsPage({ searchParams }: PageProps<"/admin
 
       <form role="search" className="mt-6 flex flex-wrap items-end gap-3" action="/admin/blogs">
         {trash && <input type="hidden" name="view" value="trash" />}
+        <label className="text-xs font-semibold text-muted">
+          Section
+          <select name="section" defaultValue={section} className="mt-1 block h-10 rounded-full border border-border bg-white px-4 text-sm text-ink">
+            <option value="all">All posts</option>
+            <option value="stories">Stories</option>
+            <option value="travel">Travel Experiences</option>
+          </select>
+        </label>
         <label className="text-xs font-semibold text-muted">
           Search titles
           <input name="q" defaultValue={q} placeholder="e.g. Navaratri" className="mt-1 block h-10 w-64 rounded-full border border-border bg-white px-4 text-sm text-ink" />
@@ -112,7 +136,7 @@ export default async function AdminBlogsPage({ searchParams }: PageProps<"/admin
           </select>
         </label>
         <button className="h-10 rounded-full bg-dark px-5 text-sm font-semibold text-cream">Apply</button>
-        {(q || statusFilter !== "all" || sort !== "updated") && <Link href={qs({ q: undefined, status: undefined, sort: undefined })} className="h-10 px-2 text-sm leading-10 text-primary">Clear</Link>}
+        {(q || statusFilter !== "all" || sort !== "updated" || section !== "all") && <Link href={qs({ q: undefined, status: undefined, sort: undefined, section: undefined })} className="h-10 px-2 text-sm leading-10 text-primary">Clear</Link>}
       </form>
 
       {error && <p role="alert" className="mt-6 text-primary">Couldn&apos;t load posts: {error.message}</p>}
@@ -131,13 +155,14 @@ export default async function AdminBlogsPage({ searchParams }: PageProps<"/admin
                 <td className="w-[76px] py-3 pl-4">
                   {p.cover_url ? (
                     // eslint-disable-next-line @next/next/no-img-element -- small admin thumbnail
-                    <img src={p.cover_url} alt="" width={60} height={40} className="h-10 w-[60px] rounded-md object-cover" />
+                    <img src={p.cover_url.startsWith("/") ? (indexedPhoto(p.cover_url)?.src ?? p.cover_url) : p.cover_url} alt="" width={60} height={40} className="h-10 w-[60px] rounded-md object-cover" />
                   ) : (
                     <span className="block h-10 w-[60px] rounded-md bg-bg-alt" aria-hidden />
                   )}
                 </td>
                 <td className="px-4 py-3">
                   <Link href={`/admin/blogs/${p.id}/edit`} className="font-semibold text-ink hover:text-primary">{p.title}</Link>
+                  {p.category === TRAVEL_CATEGORY && <span className="ms-2 rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-semibold text-accent-ink" data-travel-chip>Travel Experience</span>}
                   <p className="text-xs text-muted">/blogs/{p.slug}</p>
                   <LinkBadge report={p.report} />
                 </td>

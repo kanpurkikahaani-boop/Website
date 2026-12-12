@@ -38,12 +38,16 @@ export default async function TravelExperiencesPage() {
         crumbs={[{ name: "Blogs", href: "/blogs", tKey: "nav.blogs" }, { name: "Travel Experiences", tKey: "nav.travelExperiences" }]}
       />
       <BlogSubtabs />
-      {/* Admin-only "+ New post" button is mounted here in the browser. */}
-      <div id="admin-slot-blogs" className="container-site empty:hidden" />
       <Section labelledBy="travel-list-title">
         <h2 id="travel-list-title" className="sr-only">
           <T k="pages.travel.title" fallback="Travel Experiences" />
         </h2>
+        <div className="mb-6 flex">
+          {/* Visible to everyone; /admin asks for the team sign-in, then opens the editor with the category set. */}
+          <a href="/admin/blogs/new?category=travel-experiences" rel="nofollow" data-travel-team-add className="ms-auto inline-flex min-h-11 items-center gap-2 rounded-full border border-primary px-5 text-sm font-semibold text-primary hover:bg-primary-soft">
+            <T k="blog.teamAdd" fallback="Team member? Sign in to add your travel experience" /> →
+          </a>
+        </div>
         {posts.length === 0 ? (
           <p className="rounded-2xl border border-dashed border-border p-10 text-center" data-travel-empty>
             <T k="blog.travelEmpty" fallback="No travel experiences yet. The first ones are on their way." />

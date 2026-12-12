@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { cn } from "@/lib/utils";
 
 const links = [
   { href: "/admin/blogs", label: "Blogs" },
+  { href: "/admin/blogs?section=travel", label: "Travel Experiences" },
   { href: "/admin/syndication", label: "Syndication" },
   { href: "/admin/authors", label: "Authors" },
   { href: "/admin/events", label: "Events" },
@@ -19,10 +20,13 @@ const links = [
 
 export function AdminNav() {
   const path = usePathname();
+  const travel = useSearchParams().get("section") === "travel";
   return (
     <nav aria-label="Admin" className="flex flex-wrap gap-0.5">
       {links.map((l) => {
-        const active = path === l.href || path.startsWith(`${l.href}/`);
+        const [base, query] = l.href.split("?");
+        // "Blogs" and "Travel Experiences" share /admin/blogs; ?section=travel picks the second.
+        const active = (path === base || path.startsWith(`${base}/`)) && (base !== "/admin/blogs" || Boolean(query) === travel);
         return (
           <Link
             key={l.href}

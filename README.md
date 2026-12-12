@@ -181,14 +181,17 @@ Team members add, edit and delete posts in the browser — no code, no GitHub. T
 
 **Add a Travel Experience**
 1. Go to `/admin` and sign in (2-step verification if you've turned it on).
-2. Either open `/blogs/travel-experiences` while signed in and click **+ New travel experience**, or in the dashboard click **Blogs → + New post** and set **Category** to **Travel Experiences**.
+2. Any of these opens the editor with **Category** already set to *Travel Experiences*:
+   - on the public page `/blogs/travel-experiences`, click **Team member? Sign in to add your travel experience →** (it asks you to sign in first);
+   - in the dashboard's top bar, click **Travel Experiences**, then **+ New travel experience** (that view lists only Travel Experience posts, each with **Edit · Preview · View · Unpublish · Duplicate · Delete**);
+   - or **Blogs → + New post** and pick *Travel Experiences* in **Category**.
 3. Write the title, a one-line **excerpt** (shown on the card), and the story. Paste from Word/Google Docs or use **Import .docx**.
 4. **Cover image** (settings panel): upload a JPG/PNG/WebP (ideally 1600 px wide or more), click the most important part of the photo (focal point) and write the **alt text** — a short description of what's in the photo. Use the toolbar's image button to add photos inside the story.
 5. Pick the **Author** (or **Add author** if you're not listed yet), the **City**, and a few **tags**.
 6. Click **Preview ↗**, then **Publish** (or set a future date to **Schedule** it). The card appears on Blogs → Travel Experiences within a minute, with the author, date, cover, excerpt and view count.
 
 **Edit or delete**
-- Open the post on the site while signed in and click **✎ Edit this post**, or find it in `/admin → Blogs`.
+- Open the post on the site while signed in and click **✎ Edit this post**, or go to `/admin` → **Travel Experiences** and click the title or **Edit**.
 - **Delete** (you type the title to confirm) moves it to **Blogs → Trash**; **Restore** brings it back within 30 days (ADMIN_GUIDE.md §7).
 
 **The three sample posts** (titles starting "[Sample]", badge "Sample post") are placeholders from migration `0016_travel_experiences.sql`. They're kept out of the RSS feed, the sitemap and search engines. Delete them in `/admin → Blogs` once your real posts are up.

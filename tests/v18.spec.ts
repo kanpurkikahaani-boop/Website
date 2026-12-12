@@ -131,3 +131,6 @@ test("10. new photos load in their slots (no fallback tile, real alt text)", asy
       .toBe(true);
   }
 });
+
+// The team flow (public link → sign in → add/edit/delete a Travel Experience) is in admin.spec.ts,
+// before that file changes the test password and turns on 2-step sign-in.

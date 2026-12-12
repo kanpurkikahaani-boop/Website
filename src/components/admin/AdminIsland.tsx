@@ -59,15 +59,12 @@ export function AdminIsland() {
           ✎ Edit this post
         </Link>
       )}
-      {(path === "/blogs" || path === "/blogs/travel-experiences") &&
+      {/* /blogs/travel-experiences has its own always-visible "add" link (team sign-in). */}
+      {path === "/blogs" &&
         slot &&
         createPortal(
           <div className="flex justify-end pt-6">
-            {path === "/blogs" ? (
-              <Link href="/admin/blogs/new" className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-hover">+ New post</Link>
-            ) : (
-              <Link href="/admin/blogs/new?category=travel-experiences" className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-hover">+ New travel experience</Link>
-            )}
+            <Link href="/admin/blogs/new" className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-hover">+ New post</Link>
           </div>,
           slot,
         )}

@@ -285,6 +285,60 @@ test.describe("admin shortcuts on the live site", () => {
   });
 });
 
+test.describe("travel experiences (team)", () => {
+  test("v18 Travel Experiences: public link → sign in → new post → live → edit → delete public link → sign in → new Travel Experience → live → edit → delete", async ({ page, request }) => {
+    test.setTimeout(150_000);
+    const title = `Travel E2E ${Date.now().toString().slice(-6)}`;
+    // Visible to everyone on the Travel Experiences page.
+    await page.goto("/blogs/travel-experiences");
+    const add = page.locator("[data-travel-team-add]");
+    await expect(add).toBeVisible();
+    await add.click();
+    await expect(page).toHaveURL(/\/admin\/login\?next=%2Fadmin%2Fblogs%2Fnew%3Fcategory%3Dtravel-experiences/);
+    await page.fill("input[name=email]", ADMIN.email);
+    await page.fill("input[name=password]", ADMIN.password);
+    await page.click('button:has-text("Sign in with email")');
+    // Back on the editor, with the category already set.
+    await expect(page).toHaveURL(/\/admin\/blogs\/new\?category=travel-experiences/);
+    await expect(page.locator("#post-category")).toHaveValue("travel-experiences");
+    await page.fill("#post-title", title);
+    await page.getByLabel("Post body").click();
+    await page.keyboard.type("We took the early train and reached the ghats by sunrise. ");
+    await expect(page).toHaveURL(/\/admin\/blogs\/[0-9a-f-]+\/edit/, { timeout: 45_000 });
+    const editUrl = page.url();
+    await page.getByRole("button", { name: "Publish", exact: true }).click();
+    await expect(page.getByText("Published — it's live on the site.")).toBeVisible();
+    await expect((await request.get("/blogs/travel-experiences")).text()).resolves.toContain(title);
+    await expect((await request.get("/blogs")).text()).resolves.not.toContain(title);
+
+    // Admin top bar → Travel Experiences lists it (with a chip) and offers "New travel experience".
+    await page.goto("/admin/blogs");
+    await page.getByRole("navigation", { name: "Admin" }).getByRole("link", { name: "Travel Experiences" }).click();
+    await expect(page).toHaveURL(/section=travel/);
+    await expect(page.getByRole("heading", { name: "Travel Experiences" })).toBeVisible();
+    await expect(page.locator("[data-new-travel]")).toBeVisible();
+    const row = page.locator("tr", { hasText: title });
+    await expect(row.locator("[data-travel-chip]")).toBeVisible();
+    await expect(page.locator("tr", { hasText: "Navaratri" })).toHaveCount(0);
+
+    // Edit.
+    await page.goto(editUrl);
+    await page.getByLabel("Post body").getByText("We took the early train").click();
+    await page.keyboard.press("End");
+    await page.keyboard.type(" EDITED-TRAVEL");
+    await page.getByRole("button", { name: "Update", exact: true }).click();
+    await expect(page.getByText(/Updated — the live post/)).toBeVisible();
+
+    // Delete.
+    await page.goto(`/admin/blogs?section=travel&q=${encodeURIComponent(title)}`);
+    await page.getByRole("button", { name: "Delete" }).click();
+    await page.getByRole("dialog").getByRole("textbox").fill(title);
+    await page.getByRole("button", { name: "Move to Trash" }).click();
+    await expect(page.getByText("No posts match.")).toBeVisible();
+    await expect((await request.get("/blogs/travel-experiences")).text()).resolves.not.toContain(title);
+  });
+});
+
 test.describe("password reset and 2-step verification", () => {
   test("forgot password → email link → new password works", async ({ page }) => {
     await page.goto("/admin/login");

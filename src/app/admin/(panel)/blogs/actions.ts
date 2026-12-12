@@ -19,6 +19,7 @@ const NOT_CONFIGURED = { ok: false as const, error: "Supabase is not configured"
 
 function revalidatePost(slug?: string, authorSlug?: string | null) {
   revalidatePath("/blogs");
+  revalidatePath("/blogs/travel-experiences");
   revalidatePath("/");
   revalidatePath("/sitemap.xml");
   revalidatePath("/blogs/rss.xml");
