@@ -41,7 +41,7 @@ test.describe("Team tab", () => {
       await expect(card.getByText(m.role, { exact: true })).toBeVisible();
       const img = card.locator("img");
       await expect(img).toHaveAttribute("alt", `Portrait of ${m.name}, ${m.role} at Kanpur Ki Kahaani`);
-      expect(decodeURIComponent((await img.getAttribute("src")) ?? "")).toContain(m.photo);
+      expect(decodeURIComponent((await img.getAttribute("src")) ?? "")).toContain(m.photo.replace(/\.jpg$/, ".avif"));
     }
   });
 
@@ -63,7 +63,7 @@ test.describe("Team tab", () => {
     const ld = await page.locator('script[type="application/ld+json"]').evaluateAll((s) => s.map((x) => JSON.parse(x.textContent ?? "{}")));
     const about = ld.find((d) => d["@type"] === "AboutPage");
     expect(about.mainEntity.member).toHaveLength(7);
-    for (const p of about.mainEntity.member) expect(p.image).toMatch(/^https?:\/\/.+\/images\/team\/.+\.jpg$/);
+    for (const p of about.mainEntity.member) expect(p.image).toMatch(/^https?:\/\/.+\/images\/team\/.+\.avif$/);
     expect(ld.some((d) => d["@type"] === "BreadcrumbList")).toBe(true);
     expect(await (await request.get("/sitemap.xml")).text()).toContain("/team</loc>");
 

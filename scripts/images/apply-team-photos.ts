@@ -9,7 +9,7 @@
  *
  * Files with no matching slide or card are listed in TEAM_UNUSED and left unused.
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import sharp from "sharp";
 import { TEAM_SUPPLIED, type Photo } from "../../src/data/images";
 import { collectSlots } from "./slots";
@@ -98,12 +98,16 @@ export const TEAM_PHOTOS: Entry[] = [
 ];
 
 /** In the folder but no slide or card has a matching title. */
-export const TEAM_UNUSED = ["accomodation.avif", "campus-life.jpg", "events.jpg", "news.avif", "weather.avif"];
+/** (Stored as .avif since v19.) */
+export const TEAM_UNUSED = ["accomodation.avif", "campus-life.avif", "events.avif", "news.avif", "weather.avif"];
 
 async function main() {
   const manifest: Record<string, Photo> = JSON.parse(readFileSync("src/data/photos.json", "utf8"));
   const slotKeys = new Set(collectSlots().map((s) => s.currentImage));
   for (const e of TEAM_PHOTOS) {
+    // Since v19 images:optimize stores every photo as AVIF (photo.jpg → photo.avif).
+    const avif = e.file.replace(/\.(jpe?g|png|webp)$/i, ".avif");
+    if (!existsSync(`public/images/${e.file}`) && existsSync(`public/images/${avif}`)) e.file = avif;
     const file = `public/images/${e.file}`;
     const meta = await sharp(file).metadata();
     const tiny = await sharp(file).resize(16).jpeg({ quality: 50 }).toBuffer();

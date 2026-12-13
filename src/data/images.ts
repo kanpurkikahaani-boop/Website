@@ -97,7 +97,8 @@ const OWN = "© Kanpur Ki Kahaani team, used with permission";
 const team = (file: string, width: number, height: number, name: string, role: string): [string, Photo] => [
   `/images/team/${file}.jpg`,
   {
-    src: `/images/team/${file}.jpg`,
+    // Key stays .jpg (team.ts, author avatars); the file itself is AVIF since v19 (images:optimize).
+    src: `/images/team/${file}.avif`,
     width,
     height,
     alt: `Portrait of ${name}, ${role} at Kanpur Ki Kahaani`,
@@ -106,7 +107,7 @@ const team = (file: string, width: number, height: number, name: string, role: s
     representative: false,
     source: "own",
     license: OWN,
-    changes: "None (served by next/image)",
+    changes: "Resized and converted to AVIF (v19); no cropping or edits; metadata removed",
     aiCheck: "Team's own photograph, supplied by the team",
     credit: false,
   },
@@ -114,12 +115,12 @@ const team = (file: string, width: number, height: number, name: string, role: s
 
 export const teamPhotoEntries: [string, Photo][] = [
   team("monisha-ms", 413, 531, "Monisha MS", "Blog Editor"),
-  team("chinmayi-srinivasan", 534, 800, "Chinmayi Srinivasan", "Web Designer"),
-  team("piyusha-taunk", 800, 800, "Piyusha Taunk", "Content Strategist"),
-  team("rakshaa-mukesh", 800, 533, "Rakshaa Mukesh", "Reddit & Medium Lead"),
-  team("lakshmi-gayathri", 600, 800, "Lakshmi Gayathri", "Instagram & Facebook Lead"),
-  team("aksheet-dhanvijay", 723, 800, "Aksheet Dhanvijay", "Outreach Lead"),
-  team("kallu-hasika-reddy", 691, 800, "Kallu Hasika Reddy", "SEO & Promotions Lead"),
+  team("chinmayi-srinivasan", 374, 560, "Chinmayi Srinivasan", "Web Designer"),
+  team("piyusha-taunk", 560, 560, "Piyusha Taunk", "Content Strategist"),
+  team("rakshaa-mukesh", 560, 373, "Rakshaa Mukesh", "Reddit & Medium Lead"),
+  team("lakshmi-gayathri", 420, 560, "Lakshmi Gayathri", "Instagram & Facebook Lead"),
+  team("aksheet-dhanvijay", 506, 560, "Aksheet Dhanvijay", "Outreach Lead"),
+  team("kallu-hasika-reddy", 484, 560, "Kallu Hasika Reddy", "SEO & Promotions Lead"),
 ];
 
 /** Every photo, keyed by image path. Site photos come from photos.json (generated); team photos above. */

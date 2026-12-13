@@ -12,7 +12,8 @@ import { TeamCard } from "@/components/team/TeamCard";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { absoluteUrl, site, socials } from "@/data/site";
-import { team } from "@/data/team";
+import { photoFor } from "@/data/images";
+import { team as teamData } from "@/data/team";
 import { hasLogo } from "@/lib/assets";
 import { buildMetadata } from "@/lib/seo";
 
@@ -30,6 +31,8 @@ const STATS = ["7 storytellers", "6 cities", "1 kahaani", "5 platforms"];
 
 /** Photos are checked at build time: a missing file shows an initials avatar instead of a broken image. */
 const hasPhoto = (src: string) => existsSync(path.join(process.cwd(), "public", src));
+// team.ts keeps the manifest key (/images/team/x.jpg); the file itself is AVIF since v19.
+const team = teamData.map((m) => ({ ...m, photo: photoFor(m.photo)?.src ?? m.photo }));
 
 export default function TeamPage() {
   const instagram = socials.find((s) => s.platform === "instagram")!.url;

@@ -36,7 +36,9 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     // Photos are stored at most 1600 px wide (heroes) — no 2048/3840 variants needed.
     deviceSizes: [640, 750, 828, 1080, 1200, 1600, 1920],
-    qualities: [75],
+    // v19: 50 instead of the default 75 — about 40% fewer image bytes for no visible difference
+    // at the sizes we serve. Every <Image> uses it (an unlisted quality is coerced to the nearest).
+    qualities: [50],
     // Optimised images are cached for a week (a replaced photo gets a new file name anyway).
     minimumCacheTTL: 604800,
     // Blog cover and inline images uploaded through the admin editor

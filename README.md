@@ -233,3 +233,10 @@ These are the choices I made without asking.
 - **New photos** from the team: WebP, resized, listed in `scripts/images/apply-team-photos.ts` and `IMAGE_CREDITS.md` (with review notes).
 - Speed: `reports/perf/speed-v18.md`.
 
+## Update v19 — images ~79% smaller
+
+- **Site photos are AVIF.** `npm run build` (prebuild → `scripts/images/optimize.ts`) resizes each photo to its largest display size (heroes and covers 1280 px, about/inline 1024 px, cards 640 px, team portraits 560 px) and saves AVIF, lowering quality step by step (33 → 24) until the file is at most 25% of the old one. No crops or edits; metadata is removed. Total: 68 files, 5.2 MB → 1.06 MB (−79%); 59 files are ≥ 75% smaller, the other 9 were already small and stop at the quality floor.
+- **Originals are kept** in `images-original/` (not served). Add a new `.jpg`/`.png`/`.webp` photo as before; the next build converts it.
+- **Keys stay the same.** `photos.json` / `images.ts` keys (e.g. `/images/kanpur/jk-temple.jpg`, `/images/team/x.jpg`) are unchanged; only `src` points at the `.avif`. Author avatars saved in the DB with an old `.jpg` path are resolved to the `.avif` automatically (`src/lib/posts.ts`).
+- **next/image quality 50** (`next.config.ts`, was the default 75); the logo is a 256 px palette PNG (407 KB → 13 KB).
+- **Speed:** image bytes per page −52% (home 146 → 67 KB desktop). Full numbers and why this doesn't cut seconds: `reports/perf/speed-v19.md`.

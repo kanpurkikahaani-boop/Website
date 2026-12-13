@@ -2,6 +2,8 @@ import "server-only";
 import type { JSONContent } from "@tiptap/core";
 import { renderPostContent } from "@/lib/content/render";
 import { createPublicClient } from "@/lib/supabase/public";
+import { imageExists } from "@/lib/assets";
+import { indexedPhoto } from "@/lib/photo-index";
 
 export type CitySlug = "kanpur" | "lucknow" | "agra" | "prayagraj" | "varanasi" | "ayodhya";
 
@@ -97,6 +99,18 @@ const SUMMARY_COLS = `id, slug, title, excerpt, cover_url, cover_alt, city, tags
 const NEW_COLS = /, (audio_url|cover_focal)/g;
 export const FULL_COLS = `${SUMMARY_COLS}, content_html, seo_title, seo_description, updated_at, standfirst, title_emphasis, pull_quote, cover_caption, cover_credit, audio_url, key_facts, further_reading, glossary, plan_visit`;
 
+/**
+ * Site photos saved in the DB by their old path (e.g. /images/team/x.jpg) keep working after v19
+ * re-encoded the files to AVIF: use the manifest entry, else the .avif sibling that exists.
+ */
+function localPhoto(url: string | null): string | null {
+  if (!url || !url.startsWith("/images/") || imageExists(url)) return url;
+  const indexed = indexedPhoto(url)?.src;
+  if (indexed) return indexed;
+  const avif = url.replace(/\.(jpe?g|png|webp)$/i, ".avif");
+  return imageExists(avif) ? avif : url;
+}
+
 function toAuthor(a: unknown): Author | null {
   const r = (Array.isArray(a) ? a[0] : a) as Row | null | undefined;
   if (!r) return null;
@@ -105,7 +119,7 @@ function toAuthor(a: unknown): Author | null {
     slug: String(r.slug),
     name: String(r.name),
     bio: String(r.bio ?? ""),
-    avatarUrl: (r.avatar_url as string) ?? null,
+    avatarUrl: localPhoto((r.avatar_url as string) ?? null),
     website: (r.website as string) ?? null,
     instagram: (r.instagram as string) ?? null,
     title: (r.title as string) ?? null,
