@@ -76,7 +76,7 @@ export function LanguageSwitcher() {
   const pick = (l: Lang) => {
     setLang(l);
     markPrompted();
-    track("language_change", { lang: l, from: "header" });
+    track("language_change", { language: l, from: "header" });
     setOpen(false);
     btnRef.current?.focus();
   };
@@ -151,7 +151,7 @@ export function LanguagePopup() {
   const pick = (l: Lang) => {
     setLang(l);
     markPrompted();
-    track("language_change", { lang: l, from: "popup" });
+    track("language_change", { language: l, from: "popup" });
     setClosed(true);
   };
   return (

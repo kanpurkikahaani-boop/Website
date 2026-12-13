@@ -129,7 +129,7 @@ Go to Vercel → your project → **Settings → Environment Variables**. Add ea
 | `CRON_SECRET` | from step 5 |
 | `UNSUBSCRIBE_SECRET` | from step 5 |
 | `PREVIEW_SECRET` | from step 5 |
-| `NEXT_PUBLIC_GA_ID` | optional, GA4 ID |
+| `NEXT_PUBLIC_GA_ID` | optional; defaults to `G-9ETCEQM9X7` |
 | `NEXT_PUBLIC_META_PIXEL_ID` | optional, Meta Pixel ID |
 
 ## 7. Deploy and check the daily jobs
@@ -306,11 +306,37 @@ These follow each platform's developer pages as of Nov 2026. This build session 
 Every automatic copy starts with *“Originally published on Kanpur Ki Kahaani”* linking to the post, and every attempt (including failures, with the reason, never the key) is saved in the tracker at **/admin/syndication**.
 
 ### 4. Google Analytics 4
-1. analytics.google.com → Admin → *Create property* → *Web* data stream for `https://kanpurkikahaani.site`.
-2. Copy the Measurement ID (`G-…`) into `NEXT_PUBLIC_GA_ID` and redeploy.
-3. Leave **Enhanced measurement** on (default): it records page views, including moving between pages inside the site.
-4. Events we send: `blog_read` (reader reached the end of a story; `post_slug`, `post_title`) and `outbound_click` (a link to another website; `link_url`, `link_domain`, `link_text`). To see them as columns in reports, register `post_slug`, `link_domain` as custom dimensions (Admin → Custom definitions).
-5. Check it works: Reports → Realtime while you browse the site.
+The tag is built in: Measurement ID `G-9ETCEQM9X7` (in `src/lib/analytics-config.ts`; `NEXT_PUBLIC_GA_ID` overrides it). Code: `src/components/seo/GoogleAnalytics.tsx`.
+
+- **Where it loads:** only on `kanpurkikahaani.site` / `www.kanpurkikahaani.site`. Not on localhost, `next dev`, Vercel preview URLs, `/admin`, `/auth` or draft previews. `NEXT_PUBLIC_GA_ENABLED=1` forces it on for a local test, `=0` turns it off.
+- **Page views — sent by the site, one per page** (`send_page_view: false` + a `page_view` on every route change, first load included). `page_location` keeps `?lang=`, `?city=`, `utm_*` etc.; one-time tokens (`token`, `code`, `preview`) are removed. Switching language is not a page view.
+- **⚠ In GA4 turn OFF:** Admin → Data streams → (your web stream) → Enhanced measurement ⚙ → **Page changes based on browser history events**. Leave the rest of Enhanced measurement on. If it stays on, in-site navigation is counted twice.
+- **Debug:** open any page with `?ga_debug=1` → Admin → **DebugView** shows that browser live (it stays on for the tab; `?ga_debug=0` turns it off).
+
+**Events**
+
+| Event | When | Parameters |
+|---|---|---|
+| `chatbot_open` | Kio chat opened | `auto` (true = opened by itself) |
+| `chatbot_question` | a question sent to Kio | `match` (answer topic), `city`, `question_length` — never the text |
+| `chatbot_link_click` | a link in Kio's answer | `link_url` |
+| `booking_partner_click` | Book on Booking.com / MakeMyTrip / Airbnb, or a partner offer | `partner` (`booking.com`, `makemytrip`, `airbnb`), `city`, `stay` or `offer` |
+| `newsletter_signup` | newsletter form sent | `source`, `result` |
+| `contact_form_submit` | contact form sent | `kind` |
+| `review_submit` | review sent for moderation | `item_type`, `item_id`, `rating` |
+| `save_item` | ♡ Save (adding only) | `item_type`, `city`, `item_id` |
+| `language_change` | language picked | `language` (`en`/`hi`/`bho`/`ur`), `from` |
+| `blog_audio_play` | Listen on a story | `language`, `mp3` |
+| `social_click` | social icon (Instagram, Substack, …) | `platform`, `location` |
+| `contact_link_click` | WhatsApp, phone or email link | `method` (`whatsapp`/`phone`/`email`) — never the number or address |
+| `outbound_click` | any link to another website | `link_url`, `link_domain`, `link_text` |
+| `blog_read` | reader reached the end of a story | `post_slug`, `post_title` |
+
+Also: `hero_cta_click`, `city_card_click`, `share_click`, `stay_search`, `video_play`, `itinerary_generated`, `metro_map_download`, `bms_city_click`, `bms_event_click`, `district_event_click`, `google_maps_click`, `google_images_click`.
+
+To use a parameter in reports, register it once: Admin → Custom definitions → *Create custom dimension* (event scope), e.g. `partner`, `city`, `language`, `method`, `platform`, `item_type`, `match`. To count actions as conversions: Admin → Events → mark e.g. `booking_partner_click`, `newsletter_signup`, `contact_form_submit` as **key events**.
+
+**Check it works:** Reports → **Realtime** while you browse the live site (within ~30 s); Admin → **DebugView** with `?ga_debug=1`; or Google **Tag Assistant** (tagassistant.google.com or the Chrome extension) → connect `https://www.kanpurkikahaani.site` → it shows the `G-9ETCEQM9X7` tag firing and each `page_view`/event.
 
 ### 5. Google Search Console
 1. search.google.com/search-console → *Add property* → **URL prefix** `https://kanpurkikahaani.site/`.

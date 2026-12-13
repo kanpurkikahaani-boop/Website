@@ -113,7 +113,7 @@ export function ChatWidget() {
           void welcome().then((w) => {
             setMessages((m) => (m.length ? m : [w]));
             setOpen(true);
-            track("chat_open", { auto: true });
+            track("chatbot_open", { auto: true });
           });
         }, AUTO_OPEN_MS);
       }
@@ -153,7 +153,7 @@ export function ChatWidget() {
       const r = reply(q, ctxRef.current);
       ctxRef.current = { city: r.city ?? ctxRef.current.city, pending: r.pending };
       setCtx(ctxRef.current);
-      track("chat_message", { match: r.match });
+      track("chatbot_question", { match: r.match, city: r.city ?? ctxRef.current.city ?? "", question_length: q.length });
       setTimeout(() => {
         setTyping(false);
         setMessages((m) => [...m, { id: uid(), from: "bot", text: r.text, translate: r.translate, link: r.link, chips: r.chips, at: new Date().toISOString() }]);
@@ -163,7 +163,7 @@ export function ChatWidget() {
 
   const toggle = () => {
     if (open) return setOpen(false);
-    track("chat_open", { auto: false });
+    track("chatbot_open", { auto: false });
     if (messages.length) return setOpen(true);
     void welcome().then((w) => {
       setMessages((m) => (m.length ? m : [w]));
@@ -227,7 +227,7 @@ export function ChatWidget() {
                         label={L(m.link.label, m.translate)}
                         lang={lang}
                         onClick={() => {
-                          track("chat_link_click", { href: m.link!.href });
+                          track("chatbot_link_click", { link_url: m.link!.href });
                           if (m.link!.setLang) setLang(m.link!.setLang);
                         }}
                       />

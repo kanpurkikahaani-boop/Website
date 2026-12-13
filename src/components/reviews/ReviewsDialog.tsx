@@ -4,6 +4,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { CheckCircle2, Languages, Star, ThumbsUp, X } from "lucide-react";
 import { useI18n } from "@/i18n/LanguageProvider";
 import { BODY_MAX, BODY_MIN, EMPTY_STATS, REVIEW_SORTS, reviewInputSchema, fieldErrors, type PublicReview, type ReviewSort, type ReviewStats, type ReviewSubmitResult, type ReviewType } from "@/lib/reviews/shared";
+import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { Stars } from "./Stars";
 
@@ -262,7 +263,10 @@ function ReviewForm({ type, id, name, onCancel }: { type: ReviewType; id: string
     setState("sending");
     const res = await fetch("/api/reviews", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(input) }).catch(() => null);
     const d = (await res?.json().catch(() => null)) as ReviewSubmitResult | null;
-    if (d?.status === "pending") return setState("done");
+    if (d?.status === "pending") {
+      track("review_submit", { item_type: type, item_id: id, rating });
+      return setState("done");
+    }
     if (d?.status === "duplicate") return setState("duplicate");
     setState("idle");
     if (d?.status === "error" && d.fields) setErrors(d.fields);

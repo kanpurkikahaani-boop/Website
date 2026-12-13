@@ -206,7 +206,7 @@ function OffersStrip({ today }: { today: string }) {
             <p className="mt-2 font-semibold leading-snug text-ink">{o.title}</p>
             <p className="mt-1 text-[13px] leading-relaxed text-muted">{o.details}</p>
             <p className="mt-2 text-[11.5px] text-muted">{t("stays.offers.validTill", { date: new Date(`${o.validTill}T12:00:00+05:30`).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" }) })}</p>
-            <a href={o.url} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex items-center gap-1 pt-3 text-sm font-semibold text-primary hover:text-primary-hover">
+            <a href={o.url} target="_blank" rel="noopener noreferrer" onClick={() => track("booking_partner_click", { partner: o.partner.toLowerCase(), city: "", offer: o.id })} className="mt-auto inline-flex items-center gap-1 pt-3 text-sm font-semibold text-primary hover:text-primary-hover">
               {t("stays.offers.view")} <ArrowUpRight size={15} aria-hidden />
               <span className="sr-only"> — {o.partner} ({t("common.newTab")})</span>
             </a>
@@ -763,6 +763,9 @@ function StayCard({ stay: s, q, nights, today }: { stay: Stay; q: Search; nights
   );
 }
 
+/** GA4 `partner` values for booking_partner_click. */
+const PARTNER_NAME: Record<string, string> = { booking: "booking.com", makemytrip: "makemytrip", airbnb: "airbnb" };
+
 function BookLink({ href, label, stay, partner, primary }: { href: string; label: string; stay: Stay; partner: string; primary?: boolean }) {
   const { t } = useI18n();
   return (
@@ -770,7 +773,7 @@ function BookLink({ href, label, stay, partner, primary }: { href: string; label
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={() => track("book_stay_click", { stay: stay.id, city: stay.city, partner })}
+      onClick={() => track("booking_partner_click", { partner: PARTNER_NAME[partner] ?? partner, city: stay.city, stay: stay.id })}
       data-book={partner}
       className={cn(
         "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full px-4 text-[13px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2",

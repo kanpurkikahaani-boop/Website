@@ -152,7 +152,7 @@ export function AudioPlayer({ audioUrl, wordCount }: { audioUrl?: string | null;
 
   const start = () => {
     setOpen(true);
-    track("audio_play", { lang, mp3 });
+    track("blog_audio_play", { language: lang, mp3 });
     if (mp3) {
       void audioRef.current?.play();
       return;

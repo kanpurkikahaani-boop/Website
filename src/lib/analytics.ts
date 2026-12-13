@@ -1,13 +1,16 @@
 /**
- * Minimal analytics helper. Sends events to GA4 (gtag) and Meta Pixel (fbq)
- * when they are loaded — i.e. only when NEXT_PUBLIC_GA_ID / NEXT_PUBLIC_META_PIXEL_ID are set.
+ * Minimal analytics helper. Sends events to GA4 (gtag) and Meta Pixel (fbq) when they are
+ * loaded — GA4 only on the live site (src/lib/analytics-config.ts), the Pixel only when
+ * NEXT_PUBLIC_META_PIXEL_ID is set. Nothing is sent from admin/sign-in/preview pages.
  * Safe to call anywhere on the client; it is a no-op on the server.
  */
+import { gaPrivatePath } from "@/lib/analytics-config";
+
 export type AnalyticsEvent =
   | "hero_cta_click"
   | "itinerary_generated"
   | "newsletter_signup"
-  | "book_stay_click"
+  | "booking_partner_click"
   | "video_play"
   | "city_card_click"
   | "share_click"
@@ -16,11 +19,14 @@ export type AnalyticsEvent =
   | "bms_event_click"
   | "district_event_click"
   | "stay_search"
-  | "chat_open"
-  | "chat_message"
-  | "chat_link_click"
-  | "contact_submit"
-  | "audio_play"
+  | "chatbot_open"
+  | "chatbot_question"
+  | "chatbot_link_click"
+  | "contact_form_submit"
+  | "blog_audio_play"
+  | "review_submit"
+  | "save_item"
+  | "contact_link_click"
   | "language_change"
   | "metro_map_download"
   | "blog_read"
@@ -40,12 +46,13 @@ declare global {
 
 const pixelMap: Partial<Record<AnalyticsEvent, string>> = {
   newsletter_signup: "Lead",
-  book_stay_click: "InitiateCheckout",
+  booking_partner_click: "InitiateCheckout",
   itinerary_generated: "CustomizeProduct",
 };
 
 export function track(event: AnalyticsEvent, params: Params = {}) {
   if (typeof window === "undefined") return;
+  if (gaPrivatePath(location.pathname, location.search)) return;
   try {
     window.gtag?.("event", event, params);
     const std = pixelMap[event];

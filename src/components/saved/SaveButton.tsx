@@ -3,6 +3,7 @@
 import { Heart } from "lucide-react";
 import { useI18n } from "@/i18n/LanguageProvider";
 import { announceSaved, sameItem, toggleSaved, useSaved, type SavedItem } from "@/lib/saved";
+import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 /**
@@ -23,7 +24,9 @@ export function SaveButton({ item, variant = "overlay", className }: { item: Omi
       onClick={(e) => {
         e.preventDefault();
         e.stopPropagation();
-        announceSaved(toggleSaved(item), item.title);
+        const added = toggleSaved(item);
+        if (added) track("save_item", { item_type: item.type, city: item.city, item_id: item.id });
+        announceSaved(added, item.title);
       }}
       className={cn(
         "relative z-20 inline-flex items-center justify-center gap-1.5 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2",

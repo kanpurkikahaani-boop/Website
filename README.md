@@ -133,10 +133,11 @@ Copy `.env.example` to `.env.local` (locally) or add these in your host's dashbo
 | `CRON_SECRET` | For v2 features | Protects `/api/cron/refresh-news` (Vercel Cron sends it automatically) |
 | `UNSUBSCRIBE_SECRET` | For v2 features | Signs newsletter unsubscribe links |
 | `NEXT_PUBLIC_SITE_URL` | Recommended | Public URL. Used for canonical URLs, sitemap, robots, JSON-LD and share links. Defaults to `https://kanpurkikahaani.site` |
-| `NEXT_PUBLIC_GA_ID` | Optional | GA4 measurement ID (`G-XXXX`). GA loads **only** if this is set |
+| `NEXT_PUBLIC_GA_ID` | Optional | GA4 Measurement ID. Defaults to the site's stream `G-9ETCEQM9X7` (`src/lib/analytics-config.ts`). GA loads **only on the live domain** — never on localhost, `next dev`, Vercel previews or admin pages |
+| `NEXT_PUBLIC_GA_ENABLED` | Optional | `1` forces GA on (e.g. local testing), `0` turns it off everywhere |
 | `NEXT_PUBLIC_META_PIXEL_ID` | Optional | Meta Pixel ID. The pixel loads **only** if this is set |
 
-**Tracked events** (via `track()` in `src/lib/analytics.ts`): `hero_cta_click`, `itinerary_generated`, `newsletter_signup`, `book_stay_click`, `video_play`, `city_card_click`, `share_click`.
+**Tracked events** (via `track()` in `src/lib/analytics.ts`; full list and parameters in SETUP.md → Google Analytics 4): `chatbot_open`, `chatbot_question`, `chatbot_link_click`, `booking_partner_click`, `newsletter_signup`, `contact_form_submit`, `review_submit`, `save_item`, `language_change`, `blog_audio_play`, `social_click`, `contact_link_click`, `outbound_click`, `blog_read` and more. Page views are sent manually (one per page, see SETUP.md).
 
 ---
 

@@ -44,7 +44,7 @@ export function ContactForm() {
       if (data.status === "sent") {
         setState("sent");
         setValues({ name: "", email: "", phone: "", kind: "feedback", message: "", website: "" });
-        track("contact_submit", { kind: values.kind });
+        track("contact_form_submit", { kind: values.kind });
         return;
       }
       setState("error");
