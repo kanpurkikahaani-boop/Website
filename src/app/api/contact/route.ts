@@ -35,7 +35,7 @@ export async function POST(req: Request) {
   }
   const m = parsed.data;
   const db = createServiceClient();
-  if (!db) return json({ status: "error", message: "The form isn't open yet — please email or WhatsApp us instead." }, 503);
+  if (!db) return json({ status: "error", message: "The form isn't open yet — please email us instead." }, 503);
 
   const { data: row, error } = await db
     .from("contact_messages")
@@ -62,7 +62,7 @@ export async function POST(req: Request) {
     text: `${KIND_LABEL[m.kind]} from ${m.name} <${m.email}> ${m.phone ?? ""}\n\n${m.message}`,
     tags: ["contact"],
   });
-  if (noTable && !sent.ok) return json({ status: "error", message: "The form isn't open yet — please email or WhatsApp us instead." }, 503);
+  if (noTable && !sent.ok) return json({ status: "error", message: "The form isn't open yet — please email us instead." }, 503);
   if (sent.ok && row) await db.from("contact_messages").update({ emailed_at: new Date().toISOString() }).eq("id", row.id);
 
   // Everyone who writes to us joins the newsletter list (double opt-in; no duplicates).

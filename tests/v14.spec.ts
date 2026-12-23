@@ -118,22 +118,23 @@ test.describe("2. Contact & Feedback", () => {
   test.describe.configure({ mode: "serial" });
   const who = `visitor${Date.now()}@example.com`;
 
-  test("Contact tab in the menu; details, WhatsApp and email links", async ({ page }) => {
+  test("Contact tab in the menu; email link, no phone number or WhatsApp", async ({ page }) => {
     await page.goto("/");
     await page.locator("header nav").getByRole("link", { name: "Contact" }).click();
     await expect(page).toHaveURL(/\/contact$/);
     await expect(page.locator("h1")).toHaveText("Contact & Feedback");
     const details = page.locator("main [data-contact-details]");
-    await expect(details.locator('[data-contact="phone"]')).toHaveAttribute("href", "tel:+918977525801");
-    await expect(details.locator('[data-contact="whatsapp"]')).toHaveAttribute("href", "https://wa.me/918977525801?text=Hi%20Kanpur%20Ki%20Kahaani!");
     await expect(details.locator('[data-contact="email"]')).toHaveAttribute("href", "mailto:kanpurkikahaani@gmail.com");
+    // The owner's phone number was removed from the site: no tel: or WhatsApp-chat links anywhere on the page.
+    await expect(page.locator('a[href^="tel:"], a[href^="https://wa.me/9"]')).toHaveCount(0);
+    expect(await page.content()).not.toContain("89775");
   });
 
   test("footer on every page: contact block, socials incl. Substack, newsletter box", async ({ page }) => {
     for (const path of ["/", "/events", "/discover-stay/accommodation", "/blogs"]) {
       await page.goto(path);
       const f = page.locator("footer");
-      await expect(f.locator('[data-contact="phone"]'), path).toHaveAttribute("href", "tel:+918977525801");
+      await expect(f.locator('a[href^="tel:"]'), path).toHaveCount(0);
       await expect(f.locator('[data-contact="email"]')).toHaveAttribute("href", "mailto:kanpurkikahaani@gmail.com");
       await expect(f.locator('a[href="https://open.substack.com/pub/kanpurkikahaani"]')).toHaveCount(1);
       await expect(f.locator('[data-newsletter-mini="footer"]')).toBeVisible();

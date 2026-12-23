@@ -39,7 +39,7 @@ ${body}
 </td></tr>
 <tr><td style="padding:18px 26px 24px;border-top:1px solid ${C.border};font-family:Arial,Helvetica,sans-serif;font-size:12.5px;line-height:1.7;color:${C.muted}">
 <p style="margin:0 0 8px">${social}</p>
-<p style="margin:0 0 8px">📞 <a href="${contact.phoneHref}" style="color:${C.muted}">${contact.phone}</a> &nbsp;·&nbsp; 💬 <a href="${esc(contact.whatsappHref)}" style="color:${C.muted}">WhatsApp</a> &nbsp;·&nbsp; ✉️ <a href="${contact.emailHref}" style="color:${C.muted}">${contact.email}</a></p>
+<p style="margin:0 0 8px">✉️ <a href="${contact.emailHref}" style="color:${C.muted}">${contact.email}</a></p>
 ${note ? `<p style="margin:0 0 8px">${note}</p>` : ""}
 <p style="margin:0">${esc(site.name)} · Kanpur, Uttar Pradesh, India${unsubscribeUrl ? ` &nbsp;·&nbsp; <a href="${esc(unsubscribeUrl)}" style="color:${C.primary};font-weight:bold">Unsubscribe</a>` : ""}</p>
 </td></tr></table></td></tr></table></body></html>`;

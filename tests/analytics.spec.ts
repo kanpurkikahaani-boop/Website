@@ -143,6 +143,15 @@ test("key actions are sent as GA4 events with their parameters", async ({ page }
   await expect.poll(() => events("save_item").then((e) => e.length)).toBe(1);
   expect(Object.keys((await events("save_item"))[0]).sort()).toEqual(["city", "item_id", "item_type"]);
 
+  // The site publishes no phone number any more, so phone/WhatsApp links (e.g. in a blog post) are added here to test the tracking.
+  await page.evaluate(() => {
+    for (const href of ["tel:+910000000000", "https://wa.me/910000000000"]) {
+      const a = document.createElement("a");
+      a.href = href;
+      a.textContent = "test link";
+      document.querySelector("main")!.append(a);
+    }
+  });
   for (const [sel, method] of [['a[href^="tel:"]', "phone"], ['a[href^="mailto:"]', "email"], ['a[href^="https://wa.me/"]', "whatsapp"]] as const) {
     await page.locator(sel).first().dispatchEvent("click");
     await expect.poll(() => events("contact_link_click").then((e) => e.map((x) => x.method))).toContain(method);

@@ -9,7 +9,7 @@
 | Missing city → asks with city chips | 4/4 |
 | Chips lead to an answer | 226/226 |
 | Translations (en/hi/bho/ur, right script) | all present |
-| Links/anchors exist on the site | 163/163 |
+| Links/anchors exist on the site | not run (use --links) |
 
 ## Paraphrases that missed
 
